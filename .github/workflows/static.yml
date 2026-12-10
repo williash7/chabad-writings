@@ -28,8 +28,13 @@ jobs:
           for src in [0-9]*-*.zip [0-9]*-*.css [0-9]*-*.js; do
             cp -- "$src" "_site/${src#*-}"
           done
-          cp -- 49-index.html _site/index.html
-          test -s _site/index-oFbDs3iz.js
+          for src in [0-9]*-release-*.html; do
+            cp -- "$src" "_site/${src#*-}"
+          done
+          latest=$(find _site -maxdepth 1 -name 'release-*.html' -print | LC_ALL=C sort | tail -1)
+          cp -- "${latest:-49-index.html}" _site/index.html
+          script=$(grep -oE 'src="[.]/index-[A-Za-z0-9_-]+[.]js"' _site/index.html | cut -d'"' -f2)
+          test -s "_site/$script"
           test -s _site/index-CiosQR0A.css
           test -s _site/orhatorah-C6L85YrS.zip
       - uses: actions/upload-pages-artifact@v4
