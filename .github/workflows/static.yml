@@ -1,0 +1,39 @@
+name: Publish Chabad writings
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/configure-pages@v5
+      - name: Assemble site
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir _site
+          shopt -s nullglob
+          for src in [0-9]*-*.zip [0-9]*-*.css [0-9]*-*.js; do
+            cp -- "$src" "_site/${src#*-}"
+          done
+          cp -- 49-index.html _site/index.html
+          test -s _site/index-oFbDs3iz.js
+          test -s _site/index-CiosQR0A.css
+          test -s _site/orhatorah-C6L85YrS.zip
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
+        id: deploy
