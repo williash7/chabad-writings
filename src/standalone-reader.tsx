@@ -26,25 +26,25 @@ function fragment(html:string):DocumentFragment{
 function style(css:string){const e=document.createElement('style');if(safeStyle(css))e.textContent=css;return e;}
 export function StandaloneReader({book}:{book:Book}){
  const loc=useLocation(),navigate=useNavigate(),root=useRef<HTMLDivElement>(null),go=useRef(navigate);go.current=navigate;
- const query=new URLSearchParams(loc.search),key=query.get('page'),r=key?book.records.find(x=>x.id===key):null,html=r?r.shell:book.reader.menu;
+ const query=new URLSearchParams(loc.search),key=query.get('page'),r=key?book.records.find(x=>x.id===key):null,menu=key&&book.reader.menuPages?.[key],html=r?r.shell:menu||book.reader.menu;
  useLayoutEffect(()=>{
   const e=root.current;if(!e||!html)return;
   const shell=fragment(html);const hostName=book.reader.host;
   if(r&&controls.test(hostName)){
    const host=shell.querySelector(`[${hostName}]`),shadow=host?.attachShadow({mode:'open'});
-   if(shadow)shadow.replaceChildren(style(book.reader.shadowCss),fragment(book.reader.wrap?'<article>'+r.html+'</article>':r.html));
+   if(shadow)shadow.replaceChildren(style(book.reader.shadowStyles?.[r.styleKey]??book.reader.shadowCss??''),fragment(book.reader.wrap?'<article>'+r.html+'</article>':r.html));
   }
   e.replaceChildren(style(book.reader.chromeCss),shell);
-  if(key&&!r){e.querySelector('section')?.querySelectorAll('ul,form').forEach(n=>n.remove());const msg=document.createElement('p');msg.textContent=book.reader.missingMessage??'העמוד אינו זמין בחוברת זו.';msg.setAttribute('role','status');e.querySelector('section')?.append(msg);}
+  if(key&&!r&&!menu){e.querySelector('section')?.querySelectorAll('ul,form').forEach(n=>n.remove());const msg=document.createElement('p');msg.textContent=book.reader.missingMessage??'העמוד אינו זמין בחוברת זו.';msg.setAttribute('role','status');e.querySelector('section')?.append(msg);}
   const jump=book.reader.jump,form=e.querySelector('form');
   const submit=(ev:Event)=>{ev.preventDefault();if(!jump)return;const v=form?.querySelector('input')?.value??'';const id=jump.prefix+Number(v);if(/^\d+$/.test(v)&&book.records.some(x=>x.id===id))go.current('/'+book.id+'?page='+encodeURIComponent(id));};
   form?.addEventListener('submit',submit);return()=>form?.removeEventListener('submit',submit);
- },[book,r,html,key]);
+ },[book,r,html,key,menu]);
  useLayoutEffect(()=>{
   const hostName=book.reader.host,shadow=controls.test(hostName)?root.current?.querySelector(`[${hostName}]`)?.shadowRoot:null;
   const at=query.get('at'),target=at?shadow?.getElementById(at):null;
   shadow?.querySelector('[data-active]')?.removeAttribute('data-active');target?.setAttribute('data-active','');
-  const frame=requestAnimationFrame(()=>{if(target){target.scrollIntoView({block:'center'});if(book.reader.wrap)target.focus({preventScroll:true});}else window.scrollTo(0,0);});return()=>cancelAnimationFrame(frame);
+  const frame=requestAnimationFrame(()=>{if(target){target.scrollIntoView({block:book.reader.anchorBlock??'center'});if(book.reader.wrap||book.reader.anchorFocus)target.focus({preventScroll:true});}else window.scrollTo(0,0);});return()=>cancelAnimationFrame(frame);
  },[book,loc.key,loc.search]);
  return <div ref={root} data-standalone-reader={book.id} style={{display:'contents'}}/>;
 }

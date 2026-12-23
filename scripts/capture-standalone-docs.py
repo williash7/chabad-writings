@@ -28,4 +28,4 @@ async def main():
   if isinstance(e,Exception):print(k,repr(e),flush=True)
  if any(isinstance(e,Exception) for e in v):raise SystemExit(1)
  (out/'report.json').write_text(dump(dict(v)))
-asyncio.run(main())
+if __name__=="__main__":asyncio.run(main())
