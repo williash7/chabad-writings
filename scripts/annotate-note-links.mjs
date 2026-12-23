@@ -5,6 +5,7 @@ import {gunzipSync} from 'node:zlib';
 const [archive,root,...only]=process.argv.slice(2), dir=path.join(root,'content/books');
 const pack=JSON.parse(fs.readFileSync(path.join(archive,'literals.json')));
 const targets=JSON.parse(gunzipSync(fs.readFileSync(path.join(archive,'lt-Bj4K4KnT.zip')))).map(r=>r.pid);
+const localLT=new Map(process.env.WRITINGS_LOCAL_LT==='1'?fs.readFileSync(path.join(dir,'lt','records.jsonl'),'utf8').split('\n').filter(Boolean).map((l,i)=>[String(JSON.parse(l).pid),i+1]):[]);
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const rs=`[א-ת"׳']`, letter='אבגדהוזחטיכלמנסעפצקרשת', numeral=[1,2,3,4,5,6,7,8,9,10,20,30,40,50,60,70,80,90,100,200,300,400];
 const oh=['oh1','oh2','oh3','oh4'];const sa=read(path.join(dir,'sa','reader.json')).parts;
@@ -20,7 +21,7 @@ const rules=[
  [/(?<!ד"ה |ביאורי |ספר )תניא\s+(?:ליקוטי אמרים\s+)?(?:ח"א\s+)?פ(?:רק\s+|"|')?([א-ת"]{1,4})(?![א-ת])/g,m=>chapter('t1',m)],
  [/(?:תניא\s+)?אגה"ק\s+(?:סי'|סימן)\s*([א-ת"]{1,4})(?![א-ת])/g,m=>chapter('ik',m)],
  [/(?:תניא\s+)?אגה"ת\s+(?:פ"|פרק\s+|פ')\s*([א-ת"]{1,4})(?![א-ת])/g,m=>chapter('it',m)],
- [quote(pack['lt-refs'],'לקו"ת|לקוטי תורה'),m=>{const i=pack['lt-refs'][m[1]]?.[normalized(m[2])+'|'+m[3]];return targets[i]?'https://pnimi.org/page/'+targets[i]:null;}],
+ [quote(pack['lt-refs'],'לקו"ת|לקוטי תורה'),m=>{const i=pack['lt-refs'][m[1]]?.[normalized(m[2])+'|'+m[3]];const local=localLT.get(String(targets[i]));return local?`/lt?entry=${local}`:targets[i]?'https://pnimi.org/page/'+targets[i]:null;}],
  [quote(pack['to-refs'],'תו"א|תורה אור'),m=>{const i=pack['to-refs'][m[1]]?.[normalized(m[2])+'|'+m[3]];return i===undefined?null:`/torahor?entry=${i+1}`;}],
 ];
 function matches(s,ctx){const raw=[];for(const [re,to,c] of rules){if(c&&ctx!==c)continue;re.lastIndex=0;for(const m of s.matchAll(re)){const href=to(m);if(href)raw.push([m.index,m.index+m[0].length,href]);}}

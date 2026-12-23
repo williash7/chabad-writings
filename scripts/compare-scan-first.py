@@ -25,13 +25,24 @@ async def check(b,k,m):
     if r['edition'] not in editions:selected.add(i);editions.add(r['edition'])
   families=reader.get('openOcrProfile',{}).get('families',{}); labels=reader.get('citationLabels',{});selected.update(i for i,r in enumerate(rs) if str(r.get('scanPage')) in labels); seen={rs[i].get('source','') for i in selected}
   for family in sorted(set(families)-seen):selected.add(next(i for i,r in enumerate(rs) if r.get('source','')==family))
+  if reader.get('openOcrProfile',{}).get('annotated'):
+   for kind in ('notes','looseNotes'):
+    witness=next((i for i,r in enumerate(rs) if r.get(kind)),None)
+    if witness is not None and not any(rs[i].get(kind) for i in selected):selected.add(witness)
   for width in (360,1280):
    for p in (a,c):await p.set_viewport_size({'width':width,'height':880});p.set_default_timeout(10000)
+   checked_marker=False
    for i in sorted(selected):
     r=rs[i];await toc.nth(0).select_option(value=r['sec'],force=True);await toc.nth(1).select_option(value=str(i),force=True);await c.goto(local+'/'+k+('?'+'scan='+str(r.get('scanPage')) if reader['folioMode']=='scan' else '?pid='+r['pid'] if reader['folioMode']=='pid' else '?entry='+str(i+1)),wait_until='domcontentloaded');await expect(c.locator('[data-record]')).to_have_attribute('data-record',str(i));await expect(a.locator('section h2').first).to_have_text(r['sec']+' · '+labels.get(str(r.get('scanPage')),r['pg']));x,y=await a.evaluate(snap),await c.evaluate(snap);assert x['open']==bool(reader.get('openOcrProfile') and not (reader.get('closedEditionSubstring') and reader['closedEditionSubstring'] in r.get('edition','')))==y['open'],(k,width,i,x['open'],y['open']);
     if x['toc']!=y['toc']:
      print(k,i,'toc',[(u[0],v[0],len(u[1]),len(v[1]),[(p,q) for p,q in zip(u[1],v[1]) if p!=q][:8]) for u,v in zip(x['toc'],y['toc'])],flush=True)
     assert x==y,(k,width,i,[(j,str(x[j])[:400],str(y[j])[:400]) for j in x if x[j]!=y[j]]);
+    if reader.get('openOcrProfile',{}).get('annotated') and x['marks'] and not checked_marker:
+     for t in (a,c):await t.locator('.chs-mark').first.click();await t.locator('.chs-inline-note').wait_for()
+     assert await a.locator('.chs-inline-note').inner_text()==await c.locator('.chs-inline-note').inner_text(),(k,i,'inline-note')
+     for t,who in [(a,'live'),(c,'split')]:
+      await t.screenshot(path=str(out/f'{k}-{i}-{width}-{who}-inline.png'),animations='disabled');await t.locator('.chs-mark').first.click()
+     checked_marker=True
     if i==n//2 and (not reader.get('openOcrProfile') or r.get('igNotes')):
      for t,who in [(a,'live'),(c,'split')]:
       d=t.locator('section > details').last if r.get('igNotes') else t.locator('.chs-ocr-fallback');await d.locator('summary').click();await expect(d).to_have_attribute('open','');

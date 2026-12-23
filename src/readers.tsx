@@ -1,3 +1,4 @@
+import {DigitalNotes} from './digital-notes';
 import {physicalLabel,printFragments,PrintedApparatus} from './printed-apparatus';
 import React,{useEffect,useState} from 'react';
 import {useLocation} from 'react-router-dom';
@@ -35,10 +36,12 @@ export function PageReader({book,card,bookLinks,loadNoteLinks}:{book:Book;card:C
   <Group heading label={<>{row.sec} · {label(row)}</>}><p className="chs-nav">{i>0?<button type="button" className="file-button is-compact" data-variant="secondary" onClick={()=>go(i-1)}>הקודם</button>:<span/>}{i<list.length-1?<button type="button" className="file-button is-compact" data-variant="secondary" onClick={()=>go(i+1)}>הבא</button>:<span/>}</p>{!hasOpen&&<Callout title="לקריאה, פתחו את הסריקה המקורית">{book.reader.scanWarning||`${book.reader.proof}. ה־OCR עשוי להיות משובש.`} <a href={scanHref} target="_blank" rel="noopener noreferrer">{book.reader.scanPageLabel} {row.scanPage}</a>. {row.edition}.</Callout>}
   {book.reader.scanPermalink&&<p><Link className="chs-link" to={pageURL(i)}>קישור קבוע לעמוד</Link></p>}
   {profile?.sourceBefore&&sourceParagraph}
+  {profile?.annotated?<DigitalNotes key={i} row={row} index={i} links={links?.[i]} ensureLinks={getNoteLinks}/>:<>
   <details className={hasOpen?"chs-ocr-normal":"chs-ocr-fallback"} open={hasOpen||undefined} key={i}><summary hidden={hasOpen}>הצגת טקסט OCR משובש (לא מוגה)</summary>{body}</details>
   {!profile?.sourceBefore&&sourceParagraph}
   {openLine&&<p className="kit-p">{openLine[0].replace('{page}',row.pg).replace('{scan}',String(row.scanPage))}<a href={openLine[2].replace('{scan}',String(row.scanPage))} target="_blank" rel="noopener noreferrer">{openLine[1]}</a>{openLine[3]}</p>}
   {notes.length>0&&<details key={'notes-'+i} id="page-notes"><summary>כל הערות העמוד ({notes.length})</summary><ul className="pilot-notes raw-note-labels">{notes.map((v:string,j:number)=><li id={`page-note-${j}`} tabIndex={-1} key={j}><RichNote text={v}/></li>)}</ul></details>}
+  </>}
   {!!row.igNotes?.length&&<details key={'ig-'+i}><summary>הערות המהדורה ({row.igNotes.length})</summary>{row.igNotes.map((v:string,j:number)=><p key={j} className="chs-footnote-text" dir="auto">{v}</p>)}</details>}
   </Group>{bottom&&<Callout title={bottom[0]}>{bottom[1]}</Callout>}</>;
  }
