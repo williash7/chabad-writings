@@ -1,0 +1,897 @@
+{
+  "basedOn": "8ecad4ebcc737c1617dc8abe8cb85e4d9d69af00",
+  "static": {
+    "postingReferences": 28471238,
+    "terms": 750168,
+    "destinations": 105603,
+    "destinationFiles": 826,
+    "nonSearchAssetsUnchanged": 1393,
+    "oldShards": 58,
+    "newShards": 401,
+    "oldLargestPostingBytes": 22217222,
+    "oldTotalPostingBytes": 181740681,
+    "newLargestExpandedBytes": 524288,
+    "newLargestGzipBytes": 222126,
+    "newTotalPostingBytes": 74316506,
+    "manifestBytes": 6605
+  },
+  "browser": {
+    "coldMobileNetwork": {
+      "width": 390,
+      "height": 844,
+      "downloadMbps": 10,
+      "latencyMs": 80,
+      "cache": "disabled"
+    },
+    "cases": [
+      {
+        "query": "הוא",
+        "name": "common",
+        "throttled": true,
+        "phone": true,
+        "before": {
+          "latencySeconds": 17.187,
+          "searchPayloadBytes": 20575881,
+          "files": [
+            [
+              "/search/index.json",
+              200,
+              345
+            ],
+            [
+              "/search/5d4.json",
+              200,
+              20562950
+            ],
+            [
+              "/search/pages/0.json",
+              200,
+              12586
+            ]
+          ],
+          "status": "78508 תוצאות",
+          "visibleLinks": 50,
+          "followedLink": null
+        },
+        "after": {
+          "latencySeconds": 0.482,
+          "searchPayloadBytes": 211138,
+          "files": [
+            [
+              "/search/index.json",
+              200,
+              6605
+            ],
+            [
+              "/search/postings/5d4-9.json.gz",
+              200,
+              191947
+            ],
+            [
+              "/search/pages/0.json",
+              200,
+              12586
+            ]
+          ],
+          "status": "78508 תוצאות",
+          "visibleLinks": 50,
+          "followedLink": null
+        },
+        "matchingOrderedLinks": 50
+      },
+      {
+        "query": "דבר תורה",
+        "name": "conjunction",
+        "throttled": true,
+        "phone": true,
+        "before": {
+          "latencySeconds": 10.288,
+          "searchPayloadBytes": 12149955,
+          "files": [
+            [
+              "/search/index.json",
+              200,
+              345
+            ],
+            [
+              "/search/5d3.json",
+              200,
+              7522204
+            ],
+            [
+              "/search/5ea.json",
+              200,
+              4432396
+            ],
+            [
+              "/search/pages/1.json",
+              200,
+              12802
+            ],
+            [
+              "/search/pages/0.json",
+              200,
+              12586
+            ],
+            [
+              "/search/pages/2.json",
+              200,
+              14891
+            ],
+            [
+              "/search/pages/3.json",
+              200,
+              18054
+            ],
+            [
+              "/search/pages/4.json",
+              200,
+              18191
+            ],
+            [
+              "/search/pages/5.json",
+              200,
+              19283
+            ],
+            [
+              "/search/pages/6.json",
+              200,
+              18347
+            ],
+            [
+              "/search/pages/7.json",
+              200,
+              17371
+            ],
+            [
+              "/search/pages/8.json",
+              200,
+              17765
+            ],
+            [
+              "/search/pages/9.json",
+              200,
+              20307
+            ],
+            [
+              "/search/pages/10.json",
+              200,
+              25413
+            ]
+          ],
+          "status": "6947 תוצאות",
+          "visibleLinks": 50,
+          "followedLink": null
+        },
+        "after": {
+          "latencySeconds": 0.897,
+          "searchPayloadBytes": 597389,
+          "files": [
+            [
+              "/search/index.json",
+              200,
+              6605
+            ],
+            [
+              "/search/postings/5d3-2.json.gz",
+              200,
+              197471
+            ],
+            [
+              "/search/postings/5ea-1.json.gz",
+              200,
+              198303
+            ],
+            [
+              "/search/pages/0.json",
+              200,
+              12586
+            ],
+            [
+              "/search/pages/1.json",
+              200,
+              12802
+            ],
+            [
+              "/search/pages/2.json",
+              200,
+              14891
+            ],
+            [
+              "/search/pages/3.json",
+              200,
+              18054
+            ],
+            [
+              "/search/pages/4.json",
+              200,
+              18191
+            ],
+            [
+              "/search/pages/5.json",
+              200,
+              19283
+            ],
+            [
+              "/search/pages/6.json",
+              200,
+              18347
+            ],
+            [
+              "/search/pages/7.json",
+              200,
+              17371
+            ],
+            [
+              "/search/pages/8.json",
+              200,
+              17765
+            ],
+            [
+              "/search/pages/9.json",
+              200,
+              20307
+            ],
+            [
+              "/search/pages/10.json",
+              200,
+              25413
+            ]
+          ],
+          "status": "6947 תוצאות",
+          "visibleLinks": 50,
+          "followedLink": "#/bz?entry=11"
+        },
+        "matchingOrderedLinks": 50
+      },
+      {
+        "query": "שבת",
+        "name": "shabbat",
+        "throttled": true,
+        "phone": true,
+        "before": {
+          "latencySeconds": 14.05,
+          "searchPayloadBytes": 16762433,
+          "files": [
+            [
+              "/search/index.json",
+              200,
+              345
+            ],
+            [
+              "/search/5e9.json",
+              200,
+              16666281
+            ],
+            [
+              "/search/pages/0.json",
+              200,
+              12586
+            ],
+            [
+              "/search/pages/1.json",
+              200,
+              12802
+            ],
+            [
+              "/search/pages/3.json",
+              200,
+              18054
+            ],
+            [
+              "/search/pages/2.json",
+              200,
+              14891
+            ],
+            [
+              "/search/pages/5.json",
+              200,
+              19283
+            ],
+            [
+              "/search/pages/4.json",
+              200,
+              18191
+            ]
+          ],
+          "status": "16273 תוצאות",
+          "visibleLinks": 50,
+          "followedLink": null
+        },
+        "after": {
+          "latencySeconds": 0.555,
+          "searchPayloadBytes": 288779,
+          "files": [
+            [
+              "/search/index.json",
+              200,
+              6605
+            ],
+            [
+              "/search/postings/5e9-5.json.gz",
+              200,
+              186367
+            ],
+            [
+              "/search/pages/0.json",
+              200,
+              12586
+            ],
+            [
+              "/search/pages/1.json",
+              200,
+              12802
+            ],
+            [
+              "/search/pages/2.json",
+              200,
+              14891
+            ],
+            [
+              "/search/pages/3.json",
+              200,
+              18054
+            ],
+            [
+              "/search/pages/4.json",
+              200,
+              18191
+            ],
+            [
+              "/search/pages/5.json",
+              200,
+              19283
+            ]
+          ],
+          "status": "16273 תוצאות",
+          "visibleLinks": 50,
+          "followedLink": null
+        },
+        "matchingOrderedLinks": 50
+      },
+      {
+        "query": "דָּבָר",
+        "name": "pointed",
+        "throttled": false,
+        "phone": false,
+        "before": {
+          "latencySeconds": 0.272,
+          "searchPayloadBytes": 7535135,
+          "files": [
+            [
+              "/search/index.json",
+              200,
+              345
+            ],
+            [
+              "/search/5d3.json",
+              200,
+              7522204
+            ],
+            [
+              "/search/pages/0.json",
+              200,
+              12586
+            ]
+          ],
+          "status": "26027 תוצאות",
+          "visibleLinks": 50,
+          "followedLink": null
+        },
+        "after": {
+          "latencySeconds": 0.114,
+          "searchPayloadBytes": 216662,
+          "files": [
+            [
+              "/search/index.json",
+              200,
+              6605
+            ],
+            [
+              "/search/postings/5d3-2.json.gz",
+              200,
+              197471
+            ],
+            [
+              "/search/pages/0.json",
+              200,
+              12586
+            ]
+          ],
+          "status": "26027 תוצאות",
+          "visibleLinks": 50,
+          "followedLink": null
+        },
+        "matchingOrderedLinks": 50
+      },
+      {
+        "query": "דבר דבר תורה",
+        "name": "repeated",
+        "throttled": false,
+        "phone": true,
+        "before": {
+          "latencySeconds": 0.399,
+          "searchPayloadBytes": 12149955,
+          "files": [
+            [
+              "/search/index.json",
+              200,
+              345
+            ],
+            [
+              "/search/5d3.json",
+              200,
+              7522204
+            ],
+            [
+              "/search/5ea.json",
+              200,
+              4432396
+            ],
+            [
+              "/search/pages/0.json",
+              200,
+              12586
+            ],
+            [
+              "/search/pages/1.json",
+              200,
+              12802
+            ],
+            [
+              "/search/pages/3.json",
+              200,
+              18054
+            ],
+            [
+              "/search/pages/2.json",
+              200,
+              14891
+            ],
+            [
+              "/search/pages/5.json",
+              200,
+              19283
+            ],
+            [
+              "/search/pages/4.json",
+              200,
+              18191
+            ],
+            [
+              "/search/pages/6.json",
+              200,
+              18347
+            ],
+            [
+              "/search/pages/7.json",
+              200,
+              17371
+            ],
+            [
+              "/search/pages/8.json",
+              200,
+              17765
+            ],
+            [
+              "/search/pages/9.json",
+              200,
+              20307
+            ],
+            [
+              "/search/pages/10.json",
+              200,
+              25413
+            ]
+          ],
+          "status": "6947 תוצאות",
+          "visibleLinks": 50,
+          "followedLink": null
+        },
+        "after": {
+          "latencySeconds": 0.183,
+          "searchPayloadBytes": 597389,
+          "files": [
+            [
+              "/search/index.json",
+              200,
+              6605
+            ],
+            [
+              "/search/postings/5d3-2.json.gz",
+              200,
+              197471
+            ],
+            [
+              "/search/postings/5ea-1.json.gz",
+              200,
+              198303
+            ],
+            [
+              "/search/pages/0.json",
+              200,
+              12586
+            ],
+            [
+              "/search/pages/1.json",
+              200,
+              12802
+            ],
+            [
+              "/search/pages/2.json",
+              200,
+              14891
+            ],
+            [
+              "/search/pages/3.json",
+              200,
+              18054
+            ],
+            [
+              "/search/pages/4.json",
+              200,
+              18191
+            ],
+            [
+              "/search/pages/5.json",
+              200,
+              19283
+            ],
+            [
+              "/search/pages/7.json",
+              200,
+              17371
+            ],
+            [
+              "/search/pages/10.json",
+              200,
+              25413
+            ],
+            [
+              "/search/pages/9.json",
+              200,
+              20307
+            ],
+            [
+              "/search/pages/8.json",
+              200,
+              17765
+            ],
+            [
+              "/search/pages/6.json",
+              200,
+              18347
+            ]
+          ],
+          "status": "6947 תוצאות",
+          "visibleLinks": 50,
+          "followedLink": null
+        },
+        "matchingOrderedLinks": 50
+      },
+      {
+        "query": "דבר דוד",
+        "name": "same-letter",
+        "throttled": false,
+        "phone": true,
+        "before": {
+          "latencySeconds": 0.407,
+          "searchPayloadBytes": 15264957,
+          "files": [
+            [
+              "/search/index.json",
+              200,
+              345
+            ],
+            [
+              "/search/5d3.json",
+              200,
+              7522204
+            ],
+            [
+              "/search/5d3.json",
+              200,
+              7522204
+            ],
+            [
+              "/search/pages/0.json",
+              200,
+              12586
+            ],
+            [
+              "/search/pages/1.json",
+              200,
+              12802
+            ],
+            [
+              "/search/pages/2.json",
+              200,
+              14891
+            ],
+            [
+              "/search/pages/3.json",
+              200,
+              18054
+            ],
+            [
+              "/search/pages/4.json",
+              200,
+              18191
+            ],
+            [
+              "/search/pages/5.json",
+              200,
+              19283
+            ],
+            [
+              "/search/pages/6.json",
+              200,
+              18347
+            ],
+            [
+              "/search/pages/7.json",
+              200,
+              17371
+            ],
+            [
+              "/search/pages/8.json",
+              200,
+              17765
+            ],
+            [
+              "/search/pages/9.json",
+              200,
+              20307
+            ],
+            [
+              "/search/pages/10.json",
+              200,
+              25413
+            ],
+            [
+              "/search/pages/11.json",
+              200,
+              25194
+            ]
+          ],
+          "status": "1701 תוצאות",
+          "visibleLinks": 50,
+          "followedLink": null
+        },
+        "after": {
+          "latencySeconds": 0.156,
+          "searchPayloadBytes": 626059,
+          "files": [
+            [
+              "/search/index.json",
+              200,
+              6605
+            ],
+            [
+              "/search/postings/5d3-2.json.gz",
+              200,
+              197471
+            ],
+            [
+              "/search/postings/5d3-5.json.gz",
+              200,
+              201779
+            ],
+            [
+              "/search/pages/1.json",
+              200,
+              12802
+            ],
+            [
+              "/search/pages/0.json",
+              200,
+              12586
+            ],
+            [
+              "/search/pages/2.json",
+              200,
+              14891
+            ],
+            [
+              "/search/pages/3.json",
+              200,
+              18054
+            ],
+            [
+              "/search/pages/4.json",
+              200,
+              18191
+            ],
+            [
+              "/search/pages/5.json",
+              200,
+              19283
+            ],
+            [
+              "/search/pages/7.json",
+              200,
+              17371
+            ],
+            [
+              "/search/pages/6.json",
+              200,
+              18347
+            ],
+            [
+              "/search/pages/8.json",
+              200,
+              17765
+            ],
+            [
+              "/search/pages/9.json",
+              200,
+              20307
+            ],
+            [
+              "/search/pages/10.json",
+              200,
+              25413
+            ],
+            [
+              "/search/pages/11.json",
+              200,
+              25194
+            ]
+          ],
+          "status": "1701 תוצאות",
+          "visibleLinks": 50,
+          "followedLink": null
+        },
+        "matchingOrderedLinks": 50
+      },
+      {
+        "query": "זחזחזחזח",
+        "name": "no-hit",
+        "throttled": false,
+        "phone": true,
+        "before": {
+          "latencySeconds": 0.115,
+          "searchPayloadBytes": 2507040,
+          "files": [
+            [
+              "/search/index.json",
+              200,
+              345
+            ],
+            [
+              "/search/5d6.json",
+              200,
+              2506695
+            ]
+          ],
+          "status": "לא נמצאו תוצאות בפיילוט.",
+          "visibleLinks": 0,
+          "followedLink": null
+        },
+        "after": {
+          "latencySeconds": 0.083,
+          "searchPayloadBytes": 204658,
+          "files": [
+            [
+              "/search/index.json",
+              200,
+              6605
+            ],
+            [
+              "/search/postings/5d6-3.json.gz",
+              200,
+              198053
+            ]
+          ],
+          "status": "לא נמצאו תוצאות בפיילוט.",
+          "visibleLinks": 0,
+          "followedLink": null
+        },
+        "matchingOrderedLinks": 0
+      },
+      {
+        "query": "א!",
+        "name": "too-short",
+        "throttled": false,
+        "phone": true,
+        "before": {
+          "latencySeconds": 0.052,
+          "searchPayloadBytes": 0,
+          "files": [],
+          "status": "הזינו מילה לחיפוש.",
+          "visibleLinks": 0,
+          "followedLink": null
+        },
+        "after": {
+          "latencySeconds": 0.058,
+          "searchPayloadBytes": 0,
+          "files": [],
+          "status": "הזינו מילה לחיפוש.",
+          "visibleLinks": 0,
+          "followedLink": null
+        },
+        "matchingOrderedLinks": 0
+      }
+    ]
+  },
+  "deepLinks": [
+    {
+      "url": "#/bz?entry=11",
+      "sameReaderState": true
+    },
+    {
+      "url": "#/orvayikra?page=iii-notes-3",
+      "sameReaderState": true
+    },
+    {
+      "url": "#/orvayikra?pid=23816000002",
+      "sameReaderState": true
+    },
+    {
+      "url": "#/orbereishitv?page=opening",
+      "sameReaderState": true
+    },
+    {
+      "url": "#/chanukahor?page=1842",
+      "sameReaderState": true
+    },
+    {
+      "url": "#/orbereishitvi?leaf=5",
+      "sameReaderState": true
+    },
+    {
+      "url": "#/ornach3?scan=8",
+      "sameReaderState": true
+    },
+    {
+      "url": "#/read/1600100601",
+      "sameReaderState": true
+    },
+    {
+      "url": "#/reshimos2004v4?page=p502",
+      "sameReaderState": true
+    },
+    {
+      "url": "#/reshimos2004v5?page=refs-187",
+      "sameReaderState": true
+    },
+    {
+      "url": "#/tm52?front=iv",
+      "sameReaderState": true
+    },
+    {
+      "url": "#/tm1-legacy?unit=5",
+      "sameReaderState": true
+    },
+    {
+      "url": "#/orsiddur?index=388",
+      "sameReaderState": true
+    }
+  ],
+  "visual": {
+    "pointed": {
+      "size": [
+        1280,
+        900
+      ],
+      "byteEquivalentPixels": true
+    },
+    "conjunction": {
+      "size": [
+        390,
+        844
+      ],
+      "byteEquivalentPixels": true
+    }
+  },
+  "routes": {
+    "candidateAndCanonicalReaders": 341,
+    "tested": 342,
+    "nestedReaders": 79,
+    "priorSplitReaderStatesUnchanged": 342,
+    "canonicalFallbackOnly": [
+      "/hemshech5672iii"
+    ]
+  },
+  "release": "Local candidate only; Hemshech III remains pending. The paired r587 route census measures opening, not whole-page equivalence."
+}

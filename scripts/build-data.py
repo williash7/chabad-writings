@@ -81,10 +81,27 @@ for folder in sorted((C/'books').glob('*/')):
    k=a['kind'];n=a['page'];url=f'/{id}/facsimiles?page={n}' if k=='facsimiles' else f'/{id}?{k}={n}'
    index(card['name'],a.get('title') or a.get('folio') or f'PDF {n}',url,a)
 put(O/'catalog.json',sorted(cards,key=lambda c:c['order']))
-chunk=128; (O/'search/pages').mkdir()
-put(O/'search/index.json',{'pageChunkSize':chunk,'shards':sorted(shards)})
+chunk=128; (O/'search/pages').mkdir();(O/'search/postings').mkdir()
 for i in range(0,len(pages),chunk):put(O/f'search/pages/{i//chunk}.json',pages[i:i+chunk])
-for k,v in sorted(shards.items()):put(O/f'search/{k}.json',v)
+# Inclusive last term per lexical block. A query only fetches its terms' blocks.
+# Keep blocks small before decompression too; a single term is never split.
+max_postings_bytes=512*1024
+bounds={}
+for letter,postings in sorted(shards.items()):
+ limits=[];entries=[];size=3
+ def emit():
+  raw=b'{'+b','.join(item for _,item in entries)+b'}\n'
+  (O/f'search/postings/{letter}-{len(limits)}.json.gz').write_bytes(gzip.compress(raw,compresslevel=6,mtime=0))
+  limits.append(entries[-1][0])
+ for term,ids in sorted(postings.items()):
+  prop=json.dumps(term,ensure_ascii=False).encode('utf8')+b':'+json.dumps(ids,separators=(',',':')).encode('ascii')
+  n=len(prop)+(1 if entries else 0)
+  if entries and size+n>max_postings_bytes:
+   emit();entries=[];size=3;n=len(prop)
+  entries.append((term,prop));size+=n
+ if entries:emit()
+ bounds[letter]=limits
+put(O/'search/index.json',{'pageChunkSize':chunk,'postingsBounds':bounds})
 manifest={p.relative_to(O).as_posix():sha256(p.read_bytes()).hexdigest()[:20] for p in sorted(O.rglob('*')) if p.is_file() and p.name!='asset-versions.json'}
 put(O/'asset-versions.json',manifest)
-print(f'{len(cards)} cards; {sum(c["available"] for c in cards)} local books; {len(pages)} search destinations; {len(shards)} search shards')
+print(f'{len(cards)} cards; {sum(c["available"] for c in cards)} local books; {len(pages)} search destinations; {sum(map(len,bounds.values()))} search postings shards')

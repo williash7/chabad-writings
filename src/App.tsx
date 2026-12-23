@@ -22,14 +22,29 @@ function manifest(){return versions??=json(local('asset-versions.json'),{cache:'
 const stamped=(p:string,m:Record<string,string>)=>local(p)+(m[p]?'?v='+encodeURIComponent(m[p]):'');
 const transport=(p:string)=>p.endsWith('.jsonl')?p+'.gz':p;
 const hasData=(m:Record<string,string>,p:string)=>!!m[transport(p)];
-export async function load(p:string){const key=transport(p),url=stamped(key,await manifest());if(!p.endsWith('.jsonl'))return json(url);const r=await fetch(url);if(!r.ok||!r.body)throw Error('Missing data '+p);const plain=r.body.pipeThrough(new DecompressionStream('gzip'));return (await new Response(plain).text()).split('\n').filter(Boolean).map(line=>JSON.parse(line));}
+export async function load(p:string){const key=transport(p),url=stamped(key,await manifest()),lines=p.endsWith('.jsonl');if(!lines&&!p.endsWith('.json.gz'))return json(url);const r=await fetch(url);if(!r.ok||!r.body)throw Error('Missing data '+p);const plain=new Response(r.body.pipeThrough(new DecompressionStream('gzip')));return lines?(await plain.text()).split('\n').filter(Boolean).map(line=>JSON.parse(line)):plain.json();}
 export const sharedData=(name:'data'|'tanya'|'verseidx'|'vl')=>load(`shared/${name}.json`);
 const general=<>מקורות הטקסט לפי הספר: <TextLink href="https://pnimi.org">ספריית פנימי</TextLink>, <TextLink href="https://chabadlibrary.org/books/3601330001">ספריית חב״ד</TextLink>, סריקות חב״דפדיה ו־<TextLink href="https://hebrewbooks.org/20661">HebrewBooks מס׳ 20661 (ביאורי הזהר)</TextLink>. המקור המדויק מופיע בעמוד הקריאה. מצב ההגהה מצוין בעמוד הקריאה. הטקסטים אינם מהדורה רשמית; לעיון וללימוד בלבד. הזכויות שמורות לבעליהן.</>;
 const normalization=(s:string)=>s.normalize('NFKD').replace(/\p{M}/gu,'').replace(/[׳״'\"]/g,'').replace(/[ךםןףץ]/g,c=>({'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'}[c]!)).toLowerCase().match(/[א-תa-z0-9]{2,}/g)??[];
+type SearchIndex={pageChunkSize:number;postingsBounds:Record<string,string[]>};
+function postingAsset(term:string,meta:SearchIndex){
+ const letter=term.charCodeAt(0).toString(16),ends=meta.postingsBounds[letter];if(!ends)return null;
+ let lo=0,hi=ends.length;
+ while(lo<hi){const mid=(lo+hi)>>>1;if(ends[mid]<term)lo=mid+1;else hi=mid;}
+ return lo<ends.length?`search/postings/${letter}-${lo}.json.gz`:null;
+}
 function Search(){const [q,setQ]=useState(''),[items,setItems]=useState<string[][]>([]),[state,setState]=useState('');const use=useLocation();
  useEffect(()=>{setItems([]);setState('');},[use.pathname]);
  async function find(e:React.FormEvent){e.preventDefault();const tokens=[...new Set(normalization(q))];setItems([]);if(!tokens.length){setState('הזינו מילה לחיפוש.');return;}setState('מחפש…');
-  try{const meta=await load('search/index.json'),keys=tokens.map(a=>a.charCodeAt(0).toString(16));const docs=await Promise.all(keys.map(k=>meta.shards.includes(k)?load(`search/${k}.json`):{}));const hits=(docs[0][tokens[0]]??[]).filter((i:number)=>tokens.every((t,j)=>(docs[j][t]??[]).includes(i)));const top:number[]=hits.slice(0,50), chunk=(i:number)=>Math.floor(i/meta.pageChunkSize), blocks=await Promise.all([...new Set(top.map(chunk))].map(async n=>[n,await load(`search/pages/${n}.json`)] as const)), byChunk=new Map(blocks);setItems(top.map(i=>byChunk.get(chunk(i))[i%meta.pageChunkSize]));setState(hits.length?`${hits.length} תוצאות`:'לא נמצאו תוצאות בפיילוט.');}catch{setState('לא ניתן לטעון את מפתח החיפוש.');}}
+  try{
+   const meta:SearchIndex=await load('search/index.json'),assets=tokens.map(term=>postingAsset(term,meta)),pending=new Map<string,Promise<Record<string,number[]>>>();
+   for(const asset of assets)if(asset&&!pending.has(asset))pending.set(asset,load(asset));
+   const lists=await Promise.all(assets.map(async (asset,i)=>{const data=asset?await pending.get(asset):undefined;return data&&Object.hasOwn(data,tokens[i])?data[tokens[i]]:[];}));
+   const other=lists.slice(1).map(list=>new Set(list));
+   const hits=lists[0].filter(id=>other.every(ids=>ids.has(id))),top=hits.slice(0,50),chunk=(i:number)=>Math.floor(i/meta.pageChunkSize);
+   const blocks=await Promise.all([...new Set(top.map(chunk))].map(async n=>[n,await load(`search/pages/${n}.json`)] as const)),byChunk=new Map(blocks);
+   setItems(top.map(i=>byChunk.get(chunk(i))[i%meta.pageChunkSize]));setState(hits.length?`${hits.length} תוצאות`:'לא נמצאו תוצאות בפיילוט.');
+  }catch{setState('לא ניתן לטעון את מפתח החיפוש.');}}
  return <Group heading label="חיפוש בפיילוט"><form onSubmit={find}><label>מילות חיפוש <input value={q} onChange={e=>setQ(e.target.value)} type="search"/></label> <button type="submit">חיפוש</button></form><p role="status">{state}</p>{!!items.length&&<ul>{items.map(([n,p,u],i)=><li key={i}><Link to={u}>{n} · {p}</Link></li>)}</ul>}</Group>;
 }
 function Catalog({cards}:{cards:Card[]}){return <><Header title="מאגר כתבי חסידות חב״ד"/><p>תצוגת בדיקה לענף split. רק הספרים המסומנים עברו למבנה החדש; שאר הכרטיסים מפנים ל־r587 החי.</p><Search/>{[...new Set(cards.map(c=>c.author))].map(author=><Group key={author} heading label={author}><div className="chs-books">{cards.filter(c=>c.author===author).map(c=>{const inner=<><span><strong className="file-hover-underline">{c.name}</strong><small>{c.countLabel}{c.available?' · פיילוט':''}</small></span><span aria-hidden>‹</span></>;return c.available?<Link key={c.href} className="chs-book" to={c.href.slice(1)}>{inner}</Link>:<a key={c.href} className="chs-book" href={'https://williash7.github.io/chabad-writings/'+c.href}>{inner}</a>;})}</div></Group>)}</>;}
