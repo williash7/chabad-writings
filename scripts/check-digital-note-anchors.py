@@ -8,7 +8,7 @@ async def work(b,key):
  async def read(a,i):
   src=rs[i];await a.locator('.chs-reader-tools select').nth(0).select_option(value=src['sec'],force=True);await a.locator('.chs-reader-tools select').nth(1).select_option(value=str(i),force=True)
   await expect(a.locator('section h2').first).to_have_text(src['sec']+' · '+src['pg']);
-  return await a.locator('section > details').filter(has=a.locator('summary',has_text='כל הערות העמוד')).locator('p.chs-footnote-text').evaluate_all('ns=>ns.map(p=>[...p.querySelectorAll("a,button.chs-link")].map(a=>[a.textContent,a.getAttribute("href")]))')
+  return await a.locator('section > details').filter(has=a.locator('summary',has_text='הערות ומראי מקומות' if key=='kst' else 'כל הערות העמוד')).locator('p.chs-footnote-text').evaluate_all('ns=>ns.map(p=>[...p.querySelectorAll("a,button.chs-link")].map(a=>[a.textContent,a.getAttribute("href")]))')
  a=await b.new_page();await a.goto(prefix+key,wait_until='domcontentloaded');await a.locator('.chs-ocr-normal').wait_for()
  for i,spans in sorted(notes.items(),key=lambda t:int(t[0])):
   i=int(i);dom=await read(a,i);assert len(dom)==len(rs[i]['notes']);
