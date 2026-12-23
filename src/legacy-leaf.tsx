@@ -1,0 +1,50 @@
+import {useEffect,useLayoutEffect,useRef,useState} from 'react';
+import {useLocation} from 'react-router-dom';
+import {Link} from './kit';
+
+type NodeData=string|[string,Record<string,string>,NodeData[]];
+type Leaf={key:string,title:string,heading:string,text:string,tree:NodeData[],css:string};
+const tags=new Set('abbr a article aside b bdi bdo br button caption col colgroup dd details div dl dt em figcaption figure h1 h2 h3 h4 h5 header hr i img label li nav ol p section small span strong sub summary sup table tbody td th thead tr u ul'.split(' '));
+const attrs=new Set('alt aria-current aria-describedby aria-expanded aria-hidden aria-label class colspan disabled height href id lang loading open rel role rowspan scope src style tabindex target title type width dir'.split(' '));
+const unsafeCss=/url\s*\(|@import|expression\s*\(|\\|<!--|<\/style/i;
+const trustedMedia=/@leaf-media\/([a-f0-9]{64}\.png)/g;
+function element(part:NodeData,asset:(p:string)=>string):Node{
+ if(typeof part==='string')return document.createTextNode(part);
+ const [tag,properties,children]=part;if(!tags.has(tag))throw Error('Unsupported leaf element');
+ const el=document.createElement(tag);
+ for(const [name,val] of Object.entries(properties)){
+  if(!attrs.has(name)&&!/^data-[a-z0-9-]+$/.test(name))continue;
+  if(name==='href'&&(tag!=='a'||!(/^(?:#\/|https:\/\/)/.test(val))||/[\r\n\t]/.test(val)))continue;
+  if(name==='src'){
+   if(tag!=='img'||!/^@leaf-media\/[a-f0-9]{64}\.png$/.test(val))continue;
+   el.setAttribute('src',asset(val.slice('@leaf-media/'.length)));continue;
+  }
+  if(name==='style'){
+   if(!unsafeCss.test(val.replace(/url\(["']?@leaf-media\/[a-f0-9]{64}\.png["']?\)/ig,'')))
+    el.setAttribute(name,val.replace(trustedMedia,(_,p)=>asset(p)));
+   continue;
+  }
+  el.setAttribute(name,val);
+ }
+ if(tag==='a'&&el.getAttribute('target')==='_blank')el.setAttribute('rel','noopener noreferrer');
+ if(tag==='button'){
+  el.setAttribute('type','button');
+  const aria=el.getAttribute('aria-label')??'',match=/^(להערה|חזרה מהערה) ([0-9]+\*?)$/.exec(aria);
+  if(match)el.addEventListener('click',()=>{const target=document.getElementById(`preface-${match[1]==='להערה'?'note':'marker'}-${match[2]}`);target?.focus({preventScroll:true});target?.scrollIntoView({block:'center'});});
+ }
+ el.append(...children.map(c=>element(c,asset)));return el;
+}
+export function LegacyLeaf({book,leaf,load,manifest,media}:{book:string,leaf:string,load:(p:string)=>Promise<any>,manifest:()=>Promise<Record<string,string>>,media:(p:string,v:Record<string,string>)=>string}){
+ const {search}=useLocation(),root=useRef<HTMLDivElement>(null), [state,setState]=useState<{rows:Leaf[],versions:Record<string,string>}>(),[err,setErr]=useState(false);
+ useEffect(()=>{let alive=true;Promise.all([load(`books/${book}/leaves/${leaf}.jsonl`),manifest()]).then(([rows,versions])=>{if(alive)setState({rows,versions});}).catch(()=>{if(alive)setErr(true);});return()=>{alive=false;};},[book,leaf,load,manifest]);
+ const qs=new URLSearchParams(search).getAll('page'),page=state?.rows.find(r=>qs.length===1&&r.key===qs[0])??state?.rows[0];
+ useLayoutEffect(()=>{
+  if(!page||!root.current||!state)return;
+  try{
+   const nodes=page.tree.map(n=>element(n,name=>media(`books/${book}/leaf-media/${name}`,state.versions)));
+   if(page.css&&!unsafeCss.test(page.css)){const style=document.createElement('style');style.textContent=`@scope ([data-legacy-leaf]) { ${page.css} }`;nodes.unshift(style);}
+   root.current.replaceChildren(...nodes);window.scrollTo(0,0);
+  }catch{setErr(true);}
+ },[page,book,media,state]);
+ return <><nav className="chs-back"><Link to="/">חזרה לספרייה →</Link></nav>{err?<p role="alert">לא ניתן לטעון את דפי הספר.</p>:!page?<p role="status">טוען את הטקסט…</p>:<div ref={root} data-legacy-leaf={leaf} data-leaf-page={page.key}/>}</>;
+}

@@ -29,7 +29,9 @@ for folder in sorted((C/'books').glob('*/')):
  id=folder.name; assert re.fullmatch(r'[a-z0-9-]+',id);card=read(folder/'card.json');assert card['id']==id
  reader=folder/'reader.json';card['available']=reader.is_file();cards.append(card)
  if not reader.is_file():continue
- m=read(reader);dest=O/'books'/id;shutil.copytree(folder,dest,ignore=shutil.ignore_patterns('*.jsonl'))
+ m=read(reader);leaves=sorted((folder/'leaves').glob('*.jsonl'));
+ if leaves:card['localLeaves']=[leaf.stem for leaf in leaves]
+ dest=O/'books'/id;shutil.copytree(folder,dest,ignore=shutil.ignore_patterns('*.jsonl'))
  for file in sorted(folder.rglob('*.jsonl')):
   target=dest/(file.relative_to(folder).as_posix()+'.gz');target.parent.mkdir(parents=True,exist_ok=True)
   with target.open('wb') as out:
@@ -52,6 +54,11 @@ for folder in sorted((C/'books').glob('*/')):
    if m['kind']=='chapters':url=f'/{id}/{r["n"]}'
    if m['kind']=='document':url=f'/{id}?page={r["anchor"]}'
    index(card['name'],label,url,{k:r[k] for k in ('paras','notes','igNotes','looseNotes','body','title','biur') if k in r})
+ for leaf in leaves:
+  leaf_pages=lines(leaf);indexed={a['text'] for a in leaf_pages if a['key']}
+  for a in leaf_pages:
+   if not a['key'] and a['text'] in indexed:continue
+   index(card['name'],a['heading'] or a['title'],f'/{id}/{leaf.stem}'+(f'?page={a["key"]}' if a['key'] else ''),a['text'])
  if (folder/'legacy-source.jsonl').exists():
   for j,a in enumerate(lines(folder/'legacy-source.jsonl'),1):
    index(card['name']+' · נוסח האתר הקודם',a['sec']+' · '+a['pg'],f'/{id}-legacy?unit={j}',{k:a[k] for k in ('paras','notes','looseNotes') if k in a})

@@ -5,7 +5,7 @@ import {useLocation} from 'react-router-dom';
 import {Callout,Group, Link} from './kit';
 import {RichNote} from './notes';
 export type Book={id:string;records:any[];[name:string]:any};
-export type Card={id:string;name:string;author:string;available:boolean;countLabel:string;source:string|null;proof:string|null;href:string};
+export type Card={id:string;name:string;author:string;available:boolean;countLabel:string;source:string|null;proof:string|null;href:string;localLeaves?:string[]};
 export function position(n:number,last:number){return Number.isInteger(n)&&n>=0&&n<last?n:0;}
 const num=(s:string|null)=>s&&/^\d+$/.test(s)?Number(s):NaN;
 const scroll=()=>window.scrollTo(0,0);
@@ -33,8 +33,10 @@ export function PageReader({book,card,bookLinks,loadNoteLinks}:{book:Book;card:C
   const sourceParagraph=sourceSegments&&<p className="kit-p">{sourceSegments.map((a:string|[string,string],j:number)=>typeof a==='string'?sourceToken(a):<a key={j} href={sourceToken(a[1])} target="_blank" rel="noopener noreferrer">{sourceToken(a[0])}</a>)}</p>;
   const go=(j:number)=>{window.location.hash='#'+pageURL(j);scroll();};
   return <><div className="chs-reader-tools"><details className="chs-contents"><summary>תוכן עניינים</summary><div className="chs-jumps"><label>חלק בספר<select value={row.sec} onChange={e=>go(list.findIndex(r=>r.sec===e.target.value))}>{sections.map(s=><option key={s}>{s}</option>)}</select></label><label>עמוד<select value={i} onChange={e=>go(Number(e.target.value))}>{list.map((r,j)=>r.sec===row.sec?<option value={j} key={j}>{label(r)}</option>:null)}</select></label></div></details><p className="chs-dim" data-proof>{book.reader.proof}</p></div>
-  <Group heading label={book.reader.dedupeHeading&&row.sec===label(row)?label(row):<>{row.sec} · {label(row)}</>}><p className="chs-nav">{i>0?<button type="button" className="file-button is-compact" data-variant="secondary" onClick={()=>go(i-1)}>הקודם</button>:<span/>}{i<list.length-1?<button type="button" className="file-button is-compact" data-variant="secondary" onClick={()=>go(i+1)}>הבא</button>:<span/>}</p>{!hasOpen&&<Callout title="לקריאה, פתחו את הסריקה המקורית">{book.reader.scanWarning||`${book.reader.proof}. ה־OCR עשוי להיות משובש.`} <a href={scanHref} target="_blank" rel="noopener noreferrer">{book.reader.scanPageLabel} {row.scanPage}</a>. {row.edition}.</Callout>}
+  <Group heading label={book.reader.dedupeHeading&&row.sec===label(row)?label(row):<>{row.sec} · {label(row)}</>}><p className="chs-nav">{i>0?<button type="button" className="file-button is-compact" data-variant="secondary" onClick={()=>go(i-1)}>הקודם</button>:<span/>}{i<list.length-1?<button type="button" className="file-button is-compact" data-variant="secondary" onClick={()=>go(i+1)}>הבא</button>:<span/>}</p>{!book.reader.scanLinksBefore&&!hasOpen&&<Callout title="לקריאה, פתחו את הסריקה המקורית">{book.reader.scanWarning||`${book.reader.proof}. ה־OCR עשוי להיות משובש.`} <a href={scanHref} target="_blank" rel="noopener noreferrer">{book.reader.scanPageLabel} {row.scanPage}</a>. {row.edition}.</Callout>}
   {book.reader.scanPermalink&&<p><Link className="chs-link" to={pageURL(i)}>קישור קבוע לעמוד</Link></p>}
+  {book.reader.scanLinksBefore?.map(([t,u]:[string,string])=><p className="kit-p" key={u}><Link to={u.slice(1)}>{t}</Link></p>)}
+  {book.reader.scanLinksBefore&&!hasOpen&&<Callout title="לקריאה, פתחו את הסריקה המקורית">{book.reader.scanWarning||`${book.reader.proof}. ה־OCR עשוי להיות משובש.`} <a href={scanHref} target="_blank" rel="noopener noreferrer">{book.reader.scanPageLabel} {row.scanPage}</a>. {row.edition}.</Callout>}
   {profile?.sourceBefore&&sourceParagraph}
   {book.reader.noticeBefore&&<Callout title={book.reader.noticeBefore[0]}>{book.reader.noticeBefore[1]}</Callout>}
   {profile?.annotated?<DigitalNotes key={i} row={row} index={i} links={links?.[i]} ensureLinks={getNoteLinks} notesTitle={profile.notesTitle}/>:<>
