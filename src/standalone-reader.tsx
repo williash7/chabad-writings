@@ -3,12 +3,13 @@ import {useLocation,useNavigate} from 'react-router-dom';
 import {Book} from './readers';
 import {safeStyle} from './legacy-leaf';
 const tags=new Set('a article aside b bdi bdo blockquote br button details div dl dt dd em footer form h1 h2 h3 h4 header hr i input label li nav ol p section small span strong sub summary sup table tbody td th thead tr u ul'.split(' '));
-const attrs=new Set('aria-controls aria-current aria-describedby aria-expanded aria-hidden aria-label aria-labelledby autocomplete class colspan dir disabled for height href id inputmode lang max maxlength min name open placeholder rel required role rowspan scope start style tabindex target title type value width'.split(' '));
+const attrs=new Set('aria-controls aria-current aria-describedby aria-expanded aria-hidden aria-label aria-labelledby autocomplete class colspan dir disabled for height hidden href id inputmode lang max maxlength min name open placeholder rel required role rowspan scope start style tabindex target title type value width'.split(' '));
 const safeHash=/^#\/[A-Za-z0-9/-]+(?:\?[^\r\n\t#]*)?$/;
 const controls=/^[a-z0-9-]+$/i;
-function fragment(html:string):DocumentFragment{
+export function readerFragment(html:string,allowSheet=false):DocumentFragment{
  const doc=new DOMParser().parseFromString(html,'text/html'),result=document.createDocumentFragment();
  const add=(p:Node,n:Node)=>{if(n.nodeType===Node.TEXT_NODE){p.appendChild(document.createTextNode(n.textContent??''));return;}
+  if(n instanceof Element&&n.localName==='style'&&allowSheet){const css=n.textContent??'';if(safeStyle(css)){const e=document.createElement('style');e.textContent=css;p.appendChild(e);}return;}
   if(!(n instanceof Element)||!tags.has(n.localName))return;
   const el=document.createElement(n.localName);
   for(const {name,value} of Array.from(n.attributes)){
@@ -52,13 +53,13 @@ export function StandaloneReader({book}:{book:Book}){
  const missing=printed&&(duplicate||key!==null&&!r)?(duplicate?printed.missing.unavailable:Object.hasOwn(printed.missing,key??'')?printed.missing[key!]:printed.missing.unavailable):null,html=r?r.shell:missing??(menu||book.reader.menu);
  useLayoutEffect(()=>{
   const e=root.current;if(!e||!html)return;
-  const shell=fragment(html);const hostName=book.reader.host;
+  const shell=readerFragment(html);const hostName=book.reader.host;
   if(r&&controls.test(hostName)){
    const host=shell.querySelector(`[${hostName}]`),shadow=host?.attachShadow({mode:'open'});
-   if(shadow)shadow.replaceChildren(style(book.reader.shadowStyles?.[r.styleKey]??book.reader.shadowCss??''),fragment(book.reader.wrap?'<article>'+r.html+'</article>':r.html));
+   if(shadow)shadow.replaceChildren(style(book.reader.shadowStyles?.[r.styleKey]??book.reader.shadowCss??''),readerFragment(book.reader.wrap?'<article>'+r.html+'</article>':r.html));
   }
   e.replaceChildren(style((printed&&r?.styleKey&&printed.styles?.[r.styleKey])||book.reader.chromeCss),shell);
-  if(printed?.footer){const footer=fragment(printed.footer).querySelector('footer');if(footer){footer.setAttribute('data-local-footer','');e.append(footer);}}
+  if(printed?.footer){const footer=readerFragment(printed.footer).querySelector('footer');if(footer){footer.setAttribute('data-local-footer','');e.append(footer);}}
   if(!printed&&key&&!r&&!menu){e.querySelector('section')?.querySelectorAll('ul,form').forEach(n=>n.remove());const msg=document.createElement('p');msg.textContent=book.reader.missingMessage??'העמוד אינו זמין בחוברת זו.';msg.setAttribute('role','status');e.querySelector('section')?.append(msg);}
   const jump=book.reader.jump,form=e.querySelector('form');
   const submit=(ev:Event)=>{

@@ -1,0 +1,38 @@
+{
+  "reshimos2004v1": {
+    "archive": "reshimos2004v1-reviewed-906348cc.zip",
+    "sha256": "906348cc499b251cc2ca1beb363951298b1c2147727e515c6a70446268488ce4",
+    "records": 438,
+    "popups": 3244,
+    "url": "https://williash7.github.io/chabad-writings/reshimos2004v1-reviewed-906348cc.zip",
+    "controls": 0,
+    "crossPageControls": 0,
+    "focusControls": 0,
+    "tocSections": 34,
+    "recordsSha256": "34de413c9a2ee02c2022ff48ba78a9aeaab4a0343e67e3908ca1d245acce01b1"
+  },
+  "reshimos2004v2": {
+    "archive": "reshimos2004v2-reviewed-1f50c208.zip",
+    "sha256": "1f50c20811fd7e5b265b0ada93dc7948f0fa771336d6729bdb236028fd9cfe41",
+    "records": 436,
+    "popups": 1895,
+    "url": "https://williash7.github.io/chabad-writings/reshimos2004v2-reviewed-1f50c208.zip",
+    "controls": 2,
+    "crossPageControls": 0,
+    "focusControls": 2,
+    "tocSections": 78,
+    "recordsSha256": "9f15360c9eb90328f969ed7beb6583baf8e9a708fe752709ce0c00fb84cf43df"
+  },
+  "reshimos2004v3": {
+    "archive": "reshimos2004v3-reviewed-e72300cf.zip",
+    "sha256": "e72300cff3cc6b673bbf1fc5e25b9d217ed989a025e7773c60bfdf510c54900f",
+    "records": 418,
+    "popups": 1682,
+    "url": "https://williash7.github.io/chabad-writings/reshimos2004v3-reviewed-e72300cf.zip",
+    "controls": 463,
+    "crossPageControls": 359,
+    "focusControls": 155,
+    "tocSections": 98,
+    "recordsSha256": "79393501b552ee73da92d82c5fad503530cb5fe70e398520f22a2e0c43b163c7"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "reshimos2004v1": {
+    "pages": 438,
+    "pairedScreens": 12,
+    "popups": 3244,
+    "controls": 0,
+    "crossPage": 0,
+    "focus": 0
+  },
+  "reshimos2004v2": {
+    "pages": 436,
+    "pairedScreens": 12,
+    "popups": 1895,
+    "controls": 2,
+    "crossPage": 0,
+    "focus": 2
+  },
+  "reshimos2004v3": {
+    "pages": 418,
+    "pairedScreens": 12,
+    "popups": 1682,
+    "controls": 463,
+    "crossPage": 359,
+    "focus": 155
+  }
+}
