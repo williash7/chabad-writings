@@ -1,0 +1,2736 @@
+{
+  "routes": {
+    "/": {
+      "component": "c7",
+      "id": null
+    },
+    "/verses": {
+      "component": "y7",
+      "id": null
+    },
+    "/sections": {
+      "component": "b7",
+      "id": null
+    },
+    "/arch": {
+      "component": "D7",
+      "id": null
+    },
+    "/tzavaat": {
+      "component": "y",
+      "id": "tzavaat"
+    },
+    "/maggidortorah": {
+      "component": "y",
+      "id": "maggidortorah"
+    },
+    "/maggiddevarav": {
+      "component": "y",
+      "id": "maggiddevarav"
+    },
+    "/igmittel": {
+      "component": "y",
+      "id": "igmittel"
+    },
+    "/rayatzsichos5680-87": {
+      "component": "y",
+      "id": "rayatzsichos5680-87"
+    },
+    "/rayatzsichos5688-91": {
+      "component": "y",
+      "id": "rayatzsichos5688-91"
+    },
+    "/rayatzsichos5706-10": {
+      "component": "y",
+      "id": "rayatzsichos5706-10"
+    },
+    "/tm1": {
+      "component": "Tm1PrintRoute",
+      "id": null
+    },
+    "/tm1-legacy": {
+      "component": "Tm1LegacyRoute",
+      "id": null
+    },
+    "/tm4": {
+      "component": "Tm4PrintRoute",
+      "id": null
+    },
+    "/tm5": {
+      "component": "Tm5PrintRoute",
+      "id": null
+    },
+    "/tm6": {
+      "component": "Tm6PrintRoute",
+      "id": null
+    },
+    "/tm7": {
+      "component": "Tm7PrintRoute",
+      "id": null
+    },
+    "/tm8": {
+      "component": "Tm8PrintRoute",
+      "id": null
+    },
+    "/tm9": {
+      "component": "Tm9PrintRoute",
+      "id": null
+    },
+    "/tm10": {
+      "component": "Tm10PrintRoute",
+      "id": null
+    },
+    "/tm11": {
+      "component": "Tm11PrintRoute",
+      "id": null
+    },
+    "/tm12": {
+      "component": "Tm12PrintRoute",
+      "id": null
+    },
+    "/tm13": {
+      "component": "Tm13PrintRoute",
+      "id": null
+    },
+    "/tm14": {
+      "component": "Tm14PrintRoute",
+      "id": null
+    },
+    "/tm15": {
+      "component": "Tm15PrintRoute",
+      "id": null
+    },
+    "/tm16": {
+      "component": "Tm16PrintRoute",
+      "id": null
+    },
+    "/tm17": {
+      "component": "Tm17PrintRoute",
+      "id": null
+    },
+    "/tm18": {
+      "component": "Tm18PrintRoute",
+      "id": null
+    },
+    "/tm19": {
+      "component": "Tm19PrintRoute",
+      "id": null
+    },
+    "/tm20": {
+      "component": "Tm20PrintRoute",
+      "id": null
+    },
+    "/tm21": {
+      "component": "Tm21PrintRoute",
+      "id": null
+    },
+    "/tm22": {
+      "component": "Tm22PrintRoute",
+      "id": null
+    },
+    "/tm23": {
+      "component": "Tm23PrintRoute",
+      "id": null
+    },
+    "/tm24": {
+      "component": "Tm24PrintRoute",
+      "id": null
+    },
+    "/tm25": {
+      "component": "Tm25PrintRoute",
+      "id": null
+    },
+    "/tm26": {
+      "component": "Tm26PrintRoute",
+      "id": null
+    },
+    "/tm27": {
+      "component": "Tm27PrintRoute",
+      "id": null
+    },
+    "/tm28": {
+      "component": "Tm28PrintRoute",
+      "id": null
+    },
+    "/tm29": {
+      "component": "Tm29PrintRoute",
+      "id": null
+    },
+    "/tm30": {
+      "component": "Tm30PrintRoute",
+      "id": null
+    },
+    "/tm31": {
+      "component": "Tm31PrintRoute",
+      "id": null
+    },
+    "/tm32": {
+      "component": "Tm32PrintRoute",
+      "id": null
+    },
+    "/tm33": {
+      "component": "Tm33PrintRoute",
+      "id": null
+    },
+    "/tm34": {
+      "component": "Tm34PrintRoute",
+      "id": null
+    },
+    "/tm35": {
+      "component": "Tm35PrintRoute",
+      "id": null
+    },
+    "/tm36": {
+      "component": "Tm36PrintRoute",
+      "id": null
+    },
+    "/tm37": {
+      "component": "Tm37PrintRoute",
+      "id": null
+    },
+    "/tm38": {
+      "component": "Tm38PrintRoute",
+      "id": null
+    },
+    "/tm39": {
+      "component": "Tm39PrintRoute",
+      "id": null
+    },
+    "/tm40": {
+      "component": "Tm40PrintRoute",
+      "id": null
+    },
+    "/tm41": {
+      "component": "Tm41PrintRoute",
+      "id": null
+    },
+    "/tm42": {
+      "component": "Tm42PrintRoute",
+      "id": null
+    },
+    "/tm43": {
+      "component": "Tm43PrintRoute",
+      "id": null
+    },
+    "/tm44": {
+      "component": "Tm44PrintRoute",
+      "id": null
+    },
+    "/tm45": {
+      "component": "Tm45PrintRoute",
+      "id": null
+    },
+    "/tm46": {
+      "component": "Tm46PrintRoute",
+      "id": null
+    },
+    "/tm47": {
+      "component": "Tm47PrintRoute",
+      "id": null
+    },
+    "/tm48": {
+      "component": "Tm48PrintRoute",
+      "id": null
+    },
+    "/tm49": {
+      "component": "Tm49PrintRoute",
+      "id": null
+    },
+    "/tm50": {
+      "component": "Tm50PrintRoute",
+      "id": null
+    },
+    "/tm51": {
+      "component": "Tm51PrintRoute",
+      "id": null
+    },
+    "/tm52": {
+      "component": "Tm52PrintRoute",
+      "id": null
+    },
+    "/tm2": {
+      "component": "Tm2IsolatedRoute",
+      "id": null
+    },
+    "/tm3": {
+      "component": "Tm3IsolatedRoute",
+      "id": null
+    },
+    "/reshimos2004v1": {
+      "component": "y",
+      "id": "reshimos2004v1"
+    },
+    "/reshimos2004v2": {
+      "component": "y",
+      "id": "reshimos2004v2"
+    },
+    "/reshimos2004v3": {
+      "component": "y",
+      "id": "reshimos2004v3"
+    },
+    "/reshimos2004v4": {
+      "component": "R4Reader",
+      "id": null
+    },
+    "/reshimos2004v5": {
+      "component": "R5Reader",
+      "id": null
+    },
+    "/reshimos-fasc188": {
+      "component": "FascReader",
+      "id": null
+    },
+    "/talis-5756": {
+      "component": "TalisReader",
+      "id": null
+    },
+    "/reshimas-hamenorah-5758": {
+      "component": "MenReader",
+      "id": null
+    },
+    "/reshimos-fasc189": {
+      "component": "F189Reader",
+      "id": null
+    },
+    "/torahor": {
+      "component": "y",
+      "id": "torahor"
+    },
+    "/mm": {
+      "component": "y",
+      "id": "mm"
+    },
+    "/bz": {
+      "component": "y",
+      "id": "bz"
+    },
+    "/igrot": {
+      "component": "y",
+      "id": "igrot"
+    },
+    "/hemshech5672iii": {
+      "component": "y",
+      "id": "hemshech5672iii"
+    },
+    "/hemshech5672ii": {
+      "component": "y",
+      "id": "hemshech5672ii"
+    },
+    "/hemshech5672": {
+      "component": "y",
+      "id": "hemshech5672"
+    },
+    "/shut": {
+      "component": "y",
+      "id": "shut"
+    },
+    "/piskei": {
+      "component": "y",
+      "id": "piskei"
+    },
+    "/dshalom": {
+      "component": "y",
+      "id": "dshalom"
+    },
+    "/imrei": {
+      "component": "y",
+      "id": "imrei"
+    },
+    "/maem": {
+      "component": "y",
+      "id": "maem"
+    },
+    "/ora": {
+      "component": "y",
+      "id": "ora"
+    },
+    "/dmz": {
+      "component": "y",
+      "id": "dmz"
+    },
+    "/yahel": {
+      "component": "y",
+      "id": "yahel"
+    },
+    "/yahel/opening": {
+      "component": "YahelOpeningReader",
+      "id": null
+    },
+    "/yahel/appendices": {
+      "component": "YahelAppendixReader",
+      "id": null
+    },
+    "/maamtz": {
+      "component": "y",
+      "id": "maamtz"
+    },
+    "/chakira": {
+      "component": "y",
+      "id": "chakira"
+    },
+    "/igrottz": {
+      "component": "y",
+      "id": "igrottz"
+    },
+    "/torathaim": {
+      "component": "y",
+      "id": "torathaim"
+    },
+    "/orvayikra": {
+      "component": "OtVReader",
+      "id": null
+    },
+    "/orshirhashirimi": {
+      "component": "OtShReader",
+      "id": null
+    },
+    "/orshirhashirimii": {
+      "component": "OtSh2Reader",
+      "id": null
+    },
+    "/orshirhashirimiii": {
+      "component": "OtSh3Reader",
+      "id": null
+    },
+    "/ormarzalinyanim": {
+      "component": "OtMarzReader",
+      "id": null
+    },
+    "/ormegilot1960": {
+      "component": "OtMegReader",
+      "id": null
+    },
+    "/orsiddur": {
+      "component": "OtSiddurReview",
+      "id": null
+    },
+    "/orbereishitiii": {
+      "component": "Ot3Reader",
+      "id": null
+    },
+    "/orbereishitiv": {
+      "component": "B4Reader",
+      "id": null
+    },
+    "/orbereishitv": {
+      "component": "Ot5Reader",
+      "id": null
+    },
+    "/orbereishitvi": {
+      "component": "B6Reader",
+      "id": null
+    },
+    "/orbereishitvii": {
+      "component": "Ot7Reader",
+      "id": null
+    },
+    "/orshemotiii/bookends": {
+      "component": "ShemotIIIBookends",
+      "id": null
+    },
+    "/orshemotiii/index": {
+      "component": "ShemotFrontIII",
+      "id": null
+    },
+    "/orshemotiii/preface": {
+      "component": "ShemotPreface",
+      "id": null
+    },
+    "/orshemotiii/tanakh-index": {
+      "component": "ShemotIIITanakh",
+      "id": null
+    },
+    "/orshemotiii/rabbinic-index": {
+      "component": "ShemotIIIRabbinic",
+      "id": null
+    },
+    "/orshemotiii": {
+      "component": "y",
+      "id": "orshemotiii"
+    },
+    "/orshemotv/bookends": {
+      "component": "ShemotVBookends",
+      "id": null
+    },
+    "/orshemotv/index": {
+      "component": "ShemotFrontV",
+      "id": null
+    },
+    "/orshemotv/preface": {
+      "component": "ShemotPreface",
+      "id": null
+    },
+    "/orshemotv/tanakh-index": {
+      "component": "ShemotVTanakh",
+      "id": null
+    },
+    "/orshemotv/rabbinic-index": {
+      "component": "ShemotVRabbinic",
+      "id": null
+    },
+    "/orshemotv": {
+      "component": "y",
+      "id": "orshemotv"
+    },
+    "/ordevarimvi/opening": {
+      "component": "DevarimVIBookend",
+      "id": null
+    },
+    "/ordevarimvi/closing": {
+      "component": "DevarimVIBookend",
+      "id": null
+    },
+    "/ordevarimvi/preface": {
+      "component": "DevarimPreface",
+      "id": null
+    },
+    "/ordevarimvi/subject-index": {
+      "component": "DevarimSubjectVI",
+      "id": null
+    },
+    "/ordevarimvi/general-index": {
+      "component": "DevarimGeneralVI",
+      "id": null
+    },
+    "/ordevarimvi/proofread": {
+      "component": "DevarimVIExtras",
+      "id": null
+    },
+    "/ordevarimvi/facsimiles": {
+      "component": "DevarimVICaptions",
+      "id": null
+    },
+    "/ordevarimvi": {
+      "component": "y",
+      "id": "ordevarimvi"
+    },
+    "/orshemoti/opening": {
+      "component": "ShemotIOpening",
+      "id": null
+    },
+    "/orshemoti/index": {
+      "component": "ShemotIIndex",
+      "id": null
+    },
+    "/orshemoti/preface": {
+      "component": "ShemotPreface",
+      "id": null
+    },
+    "/orshemoti": {
+      "component": "y",
+      "id": "orshemoti"
+    },
+    "/orshemotii/bookends": {
+      "component": "ShemotIIBookends",
+      "id": null
+    },
+    "/orshemotii/index": {
+      "component": "ShemotFrontII",
+      "id": null
+    },
+    "/orshemotii/preface": {
+      "component": "ShemotPreface",
+      "id": null
+    },
+    "/orshemotii/tanakh-index": {
+      "component": "ShemotIITanakh",
+      "id": null
+    },
+    "/orshemotii/rabbinic-index": {
+      "component": "ShemotIIRabbinic",
+      "id": null
+    },
+    "/orshemotii": {
+      "component": "y",
+      "id": "orshemotii"
+    },
+    "/orbamidbarv/notes": {
+      "component": "BamidbarNotesV",
+      "id": null
+    },
+    "/orbamidbarv/opening": {
+      "component": "BamidbarVOpening",
+      "id": null
+    },
+    "/orbamidbarv/preface": {
+      "component": "BamidbarPreface",
+      "id": null
+    },
+    "/orbamidbarv": {
+      "component": "y",
+      "id": "orbamidbarv"
+    },
+    "/orshemotiv/bookends": {
+      "component": "ShemotIVBookends",
+      "id": null
+    },
+    "/orshemotiv/index": {
+      "component": "ShemotIVContents",
+      "id": null
+    },
+    "/orshemotiv/preface": {
+      "component": "ShemotPreface",
+      "id": null
+    },
+    "/orshemotiv/tanakh-index": {
+      "component": "ShemotIVTanakh",
+      "id": null
+    },
+    "/orshemotiv/rabbinic-index": {
+      "component": "ShemotIVRabbinic",
+      "id": null
+    },
+    "/orshemotiv": {
+      "component": "y",
+      "id": "orshemotiv"
+    },
+    "/orshemotvii/bookends": {
+      "component": "ShemotVIIBookends",
+      "id": null
+    },
+    "/orshemotvii/index": {
+      "component": "ShemotVIIIndex",
+      "id": null
+    },
+    "/orshemotvii/preface": {
+      "component": "ShemotPreface",
+      "id": null
+    },
+    "/orshemotvii": {
+      "component": "y",
+      "id": "orshemotvii"
+    },
+    "/orbamidbarvi/general-index": {
+      "component": "BamidbarGeneralVI",
+      "id": null
+    },
+    "/orbamidbarvi/subject-index": {
+      "component": "BamidbarSubjectVI",
+      "id": null
+    },
+    "/orbamidbarvi/opening": {
+      "component": "BamidbarVIOpening",
+      "id": null
+    },
+    "/orbamidbarvi/preface": {
+      "component": "BamidbarPreface",
+      "id": null
+    },
+    "/orbamidbarvi": {
+      "component": "y",
+      "id": "orbamidbarvi"
+    },
+    "/orshemotvi/bookends": {
+      "component": "ShemotVIBookends",
+      "id": null
+    },
+    "/orshemotvi/index": {
+      "component": "ShemotFrontVI",
+      "id": null
+    },
+    "/orshemotvi/preface": {
+      "component": "ShemotPreface",
+      "id": null
+    },
+    "/orshemotvi/tanakh-index": {
+      "component": "ShemotVITanakh",
+      "id": null
+    },
+    "/orshemotvi/rabbinic-index": {
+      "component": "ShemotVIRabbinic",
+      "id": null
+    },
+    "/orshemotvi": {
+      "component": "y",
+      "id": "orshemotvi"
+    },
+    "/ordevarimv/opening": {
+      "component": "DevarimVOpeningRoute",
+      "id": null
+    },
+    "/ordevarimv": {
+      "component": "y",
+      "id": "ordevarimv"
+    },
+    "/ordevarimii/opening": {
+      "component": "DevarimIIOpeningRoute",
+      "id": null
+    },
+    "/ordevarimii/letter": {
+      "component": "DevarimSecondLetter",
+      "id": null
+    },
+    "/ordevarimii": {
+      "component": "y",
+      "id": "ordevarimii"
+    },
+    "/rashab566667": {
+      "component": "y",
+      "id": "rashab566667"
+    },
+    "/rashab5655-5656": {
+      "component": "y",
+      "id": "rashab5655-5656"
+    },
+    "/rashab5657": {
+      "component": "y",
+      "id": "rashab5657"
+    },
+    "/rashab5658": {
+      "component": "y",
+      "id": "rashab5658"
+    },
+    "/rashab5652-5653": {
+      "component": "y",
+      "id": "rashab5652-5653"
+    },
+    "/rashab5660-5662": {
+      "component": "y",
+      "id": "rashab5660-5662"
+    },
+    "/rashab5663": {
+      "component": "y",
+      "id": "rashab5663"
+    },
+    "/rashab5664": {
+      "component": "y",
+      "id": "rashab5664"
+    },
+    "/rashab5665": {
+      "component": "y",
+      "id": "rashab5665"
+    },
+    "/rashab5668": {
+      "component": "y",
+      "id": "rashab5668"
+    },
+    "/rashab5669": {
+      "component": "y",
+      "id": "rashab5669"
+    },
+    "/rashab5670": {
+      "component": "y",
+      "id": "rashab5670"
+    },
+    "/rashab5671": {
+      "component": "y",
+      "id": "rashab5671"
+    },
+    "/rashab5672-5676": {
+      "component": "y",
+      "id": "rashab5672-5676"
+    },
+    "/rashab5677": {
+      "component": "y",
+      "id": "rashab5677"
+    },
+    "/rashab5678": {
+      "component": "y",
+      "id": "rashab5678"
+    },
+    "/rashab5679": {
+      "component": "y",
+      "id": "rashab5679"
+    },
+    "/rashab5680": {
+      "component": "y",
+      "id": "rashab5680"
+    },
+    "/rashab5643-5645": {
+      "component": "y",
+      "id": "rashab5643-5645"
+    },
+    "/rashab5646-5650": {
+      "component": "y",
+      "id": "rashab5646-5650"
+    },
+    "/rashab5651": {
+      "component": "y",
+      "id": "rashab5651"
+    },
+    "/rashab5654": {
+      "component": "y",
+      "id": "rashab5654"
+    },
+    "/rashab5659": {
+      "component": "y",
+      "id": "rashab5659"
+    },
+    "/rayatz568081": {
+      "component": "y",
+      "id": "rayatz568081"
+    },
+    "/rayatz568283": {
+      "component": "y",
+      "id": "rayatz568283"
+    },
+    "/torasshmuel5638": {
+      "component": "y",
+      "id": "torasshmuel5638"
+    },
+    "/mmyear5562": {
+      "component": "y",
+      "id": "mmyear5562"
+    },
+    "/mmyear5563": {
+      "component": "y",
+      "id": "mmyear5563"
+    },
+    "/mmyear5564": {
+      "component": "y",
+      "id": "mmyear5564"
+    },
+    "/mmyear5565": {
+      "component": "y",
+      "id": "mmyear5565"
+    },
+    "/mmyear5567": {
+      "component": "y",
+      "id": "mmyear5567"
+    },
+    "/mmyear5568": {
+      "component": "y",
+      "id": "mmyear5568"
+    },
+    "/igreb1": {
+      "component": "y",
+      "id": "igreb1"
+    },
+    "/igray14": {
+      "component": "y",
+      "id": "igray14"
+    },
+    "/igreb2": {
+      "component": "y",
+      "id": "igreb2"
+    },
+    "/igray16": {
+      "component": "y",
+      "id": "igray16"
+    },
+    "/igray17": {
+      "component": "y",
+      "id": "igray17"
+    },
+    "/igscan05": {
+      "component": "y",
+      "id": "igscan05"
+    },
+    "/igscan04": {
+      "component": "y",
+      "id": "igscan04"
+    },
+    "/igscan03": {
+      "component": "y",
+      "id": "igscan03"
+    },
+    "/igscan10": {
+      "component": "y",
+      "id": "igscan10"
+    },
+    "/igscan09": {
+      "component": "y",
+      "id": "igscan09"
+    },
+    "/igscan08": {
+      "component": "y",
+      "id": "igscan08"
+    },
+    "/igscan07": {
+      "component": "y",
+      "id": "igscan07"
+    },
+    "/igscan06": {
+      "component": "y",
+      "id": "igscan06"
+    },
+    "/igscan18": {
+      "component": "y",
+      "id": "igscan18"
+    },
+    "/igscan17": {
+      "component": "y",
+      "id": "igscan17"
+    },
+    "/igscan16": {
+      "component": "y",
+      "id": "igscan16"
+    },
+    "/igscan15": {
+      "component": "y",
+      "id": "igscan15"
+    },
+    "/igscan14": {
+      "component": "y",
+      "id": "igscan14"
+    },
+    "/igscan13": {
+      "component": "y",
+      "id": "igscan13"
+    },
+    "/igscan12": {
+      "component": "y",
+      "id": "igscan12"
+    },
+    "/igscan11": {
+      "component": "y",
+      "id": "igscan11"
+    },
+    "/igscan32": {
+      "component": "y",
+      "id": "igscan32"
+    },
+    "/igscan31": {
+      "component": "y",
+      "id": "igscan31"
+    },
+    "/igscan30": {
+      "component": "y",
+      "id": "igscan30"
+    },
+    "/igscan29": {
+      "component": "y",
+      "id": "igscan29"
+    },
+    "/igscan28": {
+      "component": "y",
+      "id": "igscan28"
+    },
+    "/igscan27": {
+      "component": "y",
+      "id": "igscan27"
+    },
+    "/igscan26": {
+      "component": "y",
+      "id": "igscan26"
+    },
+    "/igscan25": {
+      "component": "y",
+      "id": "igscan25"
+    },
+    "/igscan24": {
+      "component": "y",
+      "id": "igscan24"
+    },
+    "/igscan23": {
+      "component": "y",
+      "id": "igscan23"
+    },
+    "/igscan22": {
+      "component": "y",
+      "id": "igscan22"
+    },
+    "/igscan21": {
+      "component": "y",
+      "id": "igscan21"
+    },
+    "/igscan20": {
+      "component": "y",
+      "id": "igscan20"
+    },
+    "/igscan19": {
+      "component": "y",
+      "id": "igscan19"
+    },
+    "/siddurdach": {
+      "component": "y",
+      "id": "siddurdach"
+    },
+    "/igrayscan15": {
+      "component": "y",
+      "id": "igrayscan15"
+    },
+    "/orester": {
+      "component": "EstReader",
+      "id": null
+    },
+    "/ornach2": {
+      "component": "NachIIReader",
+      "id": null
+    },
+    "/ornach3/facsimiles": {
+      "component": "NachIIIFacsimileReader",
+      "id": null
+    },
+    "/ornach3": {
+      "component": "NachIIIReader",
+      "id": null
+    },
+    "/ornach1": {
+      "component": "NachIReader",
+      "id": null
+    },
+    "/orbereishiti": {
+      "component": "B1Reader",
+      "id": null
+    },
+    "/orbereishitii": {
+      "component": "Ot2Reader",
+      "id": null
+    },
+    "/orbamidbari/opening": {
+      "component": "BamidbarIOpening",
+      "id": null
+    },
+    "/orbamidbari/preface": {
+      "component": "BamidbarPreface",
+      "id": null
+    },
+    "/orbamidbari/tanakh-index": {
+      "component": "BamidbarITanakh",
+      "id": null
+    },
+    "/orbamidbari/rabbinic-index": {
+      "component": "BamidbarIRabbinic",
+      "id": null
+    },
+    "/orbamidbari/dedication": {
+      "component": "BamidbarIDedication",
+      "id": null
+    },
+    "/orbamidbari": {
+      "component": "y",
+      "id": "orbamidbari"
+    },
+    "/orbamidbarii/recovered": {
+      "component": "BamidbarIIRecovered",
+      "id": null
+    },
+    "/orbamidbarii/opening": {
+      "component": "BamidbarIIOpening",
+      "id": null
+    },
+    "/orbamidbarii/preface": {
+      "component": "BamidbarPreface",
+      "id": null
+    },
+    "/orbamidbarii/tanakh-index": {
+      "component": "BamidbarIITanakh",
+      "id": null
+    },
+    "/orbamidbarii/rabbinic-index": {
+      "component": "BamidbarIIRabbinic",
+      "id": null
+    },
+    "/orbamidbarii": {
+      "component": "y",
+      "id": "orbamidbarii"
+    },
+    "/orbamidbariii/opening": {
+      "component": "BamidbarIIIOpening",
+      "id": null
+    },
+    "/orbamidbariii/preface": {
+      "component": "BamidbarPreface",
+      "id": null
+    },
+    "/orbamidbariii/tanakh-index": {
+      "component": "BamidbarIIITanakh",
+      "id": null
+    },
+    "/orbamidbariii/rabbinic-index": {
+      "component": "BamidbarIIIRabbinic",
+      "id": null
+    },
+    "/orbamidbariii": {
+      "component": "y",
+      "id": "orbamidbariii"
+    },
+    "/orbamidbariv/opening": {
+      "component": "BamidbarIVOpening",
+      "id": null
+    },
+    "/orbamidbariv/preface": {
+      "component": "BamidbarPreface",
+      "id": null
+    },
+    "/orbamidbariv/tanakh-index": {
+      "component": "BamidbarIVTanakh",
+      "id": null
+    },
+    "/orbamidbariv/rabbinic-index": {
+      "component": "BamidbarIVRabbinic",
+      "id": null
+    },
+    "/orbamidbariv/manuscripts-index": {
+      "component": "BamidbarIVManuscripts",
+      "id": null
+    },
+    "/orbamidbariv": {
+      "component": "y",
+      "id": "orbamidbariv"
+    },
+    "/ordevarimi/opening": {
+      "component": "DevarimIOpeningRoute",
+      "id": null
+    },
+    "/ordevarimi/references": {
+      "component": "DevarimIReferences",
+      "id": null
+    },
+    "/ordevarimi": {
+      "component": "y",
+      "id": "ordevarimi"
+    },
+    "/mmyear5573": {
+      "component": "y",
+      "id": "mmyear5573"
+    },
+    "/mmyear5572": {
+      "component": "y",
+      "id": "mmyear5572"
+    },
+    "/mmyear5571": {
+      "component": "y",
+      "id": "mmyear5571"
+    },
+    "/mmyear5570": {
+      "component": "y",
+      "id": "mmyear5570"
+    },
+    "/kst": {
+      "component": "y",
+      "id": "kst"
+    },
+    "/lksy39": {
+      "component": "y",
+      "id": "lksy39"
+    },
+    "/lksy38": {
+      "component": "y",
+      "id": "lksy38"
+    },
+    "/lksy37": {
+      "component": "y",
+      "id": "lksy37"
+    },
+    "/lksy36": {
+      "component": "y",
+      "id": "lksy36"
+    },
+    "/lksy35": {
+      "component": "y",
+      "id": "lksy35"
+    },
+    "/lksy34": {
+      "component": "y",
+      "id": "lksy34"
+    },
+    "/lksy33": {
+      "component": "y",
+      "id": "lksy33"
+    },
+    "/lksy32": {
+      "component": "y",
+      "id": "lksy32"
+    },
+    "/lksy31": {
+      "component": "y",
+      "id": "lksy31"
+    },
+    "/lksy30": {
+      "component": "y",
+      "id": "lksy30"
+    },
+    "/lksy29": {
+      "component": "y",
+      "id": "lksy29"
+    },
+    "/lksy28": {
+      "component": "y",
+      "id": "lksy28"
+    },
+    "/lksy27": {
+      "component": "y",
+      "id": "lksy27"
+    },
+    "/lksy26": {
+      "component": "y",
+      "id": "lksy26"
+    },
+    "/lksy25": {
+      "component": "y",
+      "id": "lksy25"
+    },
+    "/lksy24": {
+      "component": "y",
+      "id": "lksy24"
+    },
+    "/lksy23": {
+      "component": "y",
+      "id": "lksy23"
+    },
+    "/lksy22": {
+      "component": "y",
+      "id": "lksy22"
+    },
+    "/lksy21": {
+      "component": "y",
+      "id": "lksy21"
+    },
+    "/lksy20": {
+      "component": "y",
+      "id": "lksy20"
+    },
+    "/lksy19": {
+      "component": "y",
+      "id": "lksy19"
+    },
+    "/lksy18": {
+      "component": "y",
+      "id": "lksy18"
+    },
+    "/lksy17": {
+      "component": "y",
+      "id": "lksy17"
+    },
+    "/lksy16": {
+      "component": "y",
+      "id": "lksy16"
+    },
+    "/lksy15": {
+      "component": "y",
+      "id": "lksy15"
+    },
+    "/lksy14": {
+      "component": "y",
+      "id": "lksy14"
+    },
+    "/lksy13": {
+      "component": "y",
+      "id": "lksy13"
+    },
+    "/lksy12": {
+      "component": "y",
+      "id": "lksy12"
+    },
+    "/lksy11": {
+      "component": "y",
+      "id": "lksy11"
+    },
+    "/lksy10": {
+      "component": "y",
+      "id": "lksy10"
+    },
+    "/lksy9": {
+      "component": "y",
+      "id": "lksy9"
+    },
+    "/lksy8": {
+      "component": "y",
+      "id": "lksy8"
+    },
+    "/lksy7": {
+      "component": "y",
+      "id": "lksy7"
+    },
+    "/lksy6": {
+      "component": "y",
+      "id": "lksy6"
+    },
+    "/lksy5": {
+      "component": "y",
+      "id": "lksy5"
+    },
+    "/lksy4": {
+      "component": "y",
+      "id": "lksy4"
+    },
+    "/lksy3": {
+      "component": "y",
+      "id": "lksy3"
+    },
+    "/lksy2": {
+      "component": "y",
+      "id": "lksy2"
+    },
+    "/torasshmuel5642": {
+      "component": "y",
+      "id": "torasshmuel5642"
+    },
+    "/torasshmuel5641": {
+      "component": "y",
+      "id": "torasshmuel5641"
+    },
+    "/torasshmuel5640": {
+      "component": "y",
+      "id": "torasshmuel5640"
+    },
+    "/torasshmuel5639": {
+      "component": "y",
+      "id": "torasshmuel5639"
+    },
+    "/torasshmuel5637": {
+      "component": "y",
+      "id": "torasshmuel5637"
+    },
+    "/torasshmuel5636": {
+      "component": "y",
+      "id": "torasshmuel5636"
+    },
+    "/torasshmuel5635": {
+      "component": "y",
+      "id": "torasshmuel5635"
+    },
+    "/torasshmuel5634": {
+      "component": "y",
+      "id": "torasshmuel5634"
+    },
+    "/torasshmuel5633": {
+      "component": "y",
+      "id": "torasshmuel5633"
+    },
+    "/torasshmuel5632": {
+      "component": "y",
+      "id": "torasshmuel5632"
+    },
+    "/torasshmuel5631": {
+      "component": "y",
+      "id": "torasshmuel5631"
+    },
+    "/torasshmuel5630": {
+      "component": "y",
+      "id": "torasshmuel5630"
+    },
+    "/torasshmuel5629": {
+      "component": "y",
+      "id": "torasshmuel5629"
+    },
+    "/torasshmuel5628": {
+      "component": "y",
+      "id": "torasshmuel5628"
+    },
+    "/torasshmuel5627": {
+      "component": "y",
+      "id": "torasshmuel5627"
+    },
+    "/torasshmuel5626": {
+      "component": "y",
+      "id": "torasshmuel5626"
+    },
+    "/hemshech5666": {
+      "component": "y",
+      "id": "hemshech5666"
+    },
+    "/ordevarimiv/opening": {
+      "component": "DevarimIVOpeningRoute",
+      "id": null
+    },
+    "/ordevarimiv": {
+      "component": "y",
+      "id": "ordevarimiv"
+    },
+    "/ordevarimiii/opening": {
+      "component": "DevarimIIIOpeningRoute",
+      "id": null
+    },
+    "/ordevarimiii": {
+      "component": "y",
+      "id": "ordevarimiii"
+    },
+    "/orshemotviii/subject-index": {
+      "component": "ShemotVIIIIndex322",
+      "id": null
+    },
+    "/orshemotviii/general-index": {
+      "component": "ShemotGeneralIndex",
+      "id": null
+    },
+    "/orshemotviii/bookends": {
+      "component": "ShemotVIIIBookends",
+      "id": null
+    },
+    "/orshemotviii/index": {
+      "component": "ShemotFrontVIII",
+      "id": null
+    },
+    "/orshemotviii/preface": {
+      "component": "ShemotPreface",
+      "id": null
+    },
+    "/orshemotviii": {
+      "component": "y",
+      "id": "orshemotviii"
+    },
+    "/chanukahor": {
+      "component": "Ot5Reader",
+      "id": null
+    },
+    "/orhatorah": {
+      "component": "y",
+      "id": "orhatorah"
+    },
+    "/lt": {
+      "component": "y",
+      "id": "lt"
+    },
+    "/sa": {
+      "component": "k7",
+      "id": null
+    }
+  },
+  "rows": {
+    "tm1": {
+      "title": "תורת מנחם, כרך א׳",
+      "load": [
+        "tm1-7011c00f.zip"
+      ],
+      "citations": []
+    },
+    "reshimos2004v1": {
+      "title": "רשימות הרבי, כרך א",
+      "load": [
+        "reshimos2004v1-reviewed-906348cc.zip"
+      ],
+      "citations": []
+    },
+    "reshimos2004v2": {
+      "title": "רשימות הרבי, כרך ב",
+      "load": [
+        "reshimos2004v2-reviewed-1f50c208.zip"
+      ],
+      "citations": []
+    },
+    "reshimos2004v3": {
+      "title": "רשימות הרבי, כרך ג",
+      "load": [
+        "reshimos2004v3-reviewed-e72300cf.zip"
+      ],
+      "citations": []
+    },
+    "rayatzsichos5706-10": {
+      "title": "ספר השיחות אדמו״ר הריי״צ, תש״ו–ה׳שי״ת",
+      "load": [
+        "rayatzsichos5706-10-DR19GpGh.zip"
+      ],
+      "citations": []
+    },
+    "rayatzsichos5688-91": {
+      "title": "ספר השיחות אדמו״ר הריי״צ, תרפ״ח–תרצ״א",
+      "load": [
+        "rayatzsichos5688-91-CILpQ682.zip"
+      ],
+      "citations": []
+    },
+    "rayatzsichos5680-87": {
+      "title": "ספר השיחות אדמו״ר הריי״צ, תר״פ–תרפ״ז",
+      "load": [
+        "rayatzsichos5680-87-Cjh-D-EW.zip"
+      ],
+      "citations": []
+    },
+    "igmittel": {
+      "title": "אגרות קודש אדמו״ר האמצעי",
+      "load": [
+        "igmittel-BsO-_e66.zip"
+      ],
+      "citations": []
+    },
+    "maggiddevarav": {
+      "title": "מגיד דבריו ליעקב",
+      "load": [
+        "maggiddevarav-Boh6aNQu.zip"
+      ],
+      "citations": []
+    },
+    "maggidortorah": {
+      "title": "אור תורה לרב המגיד ממזריטש",
+      "load": [
+        "maggidortorah-C4k6-rwD.zip"
+      ],
+      "citations": []
+    },
+    "tzavaat": {
+      "title": "צוואת הריב״ש",
+      "load": [
+        "tzavaat-C0zZGAh-.zip"
+      ],
+      "citations": []
+    },
+    "hemshech5672ii": {
+      "title": "המשך תער״ב, חלק שני",
+      "load": [
+        "hemshech5672ii-BfLdoLO0.zip"
+      ],
+      "citations": []
+    },
+    "hemshech5672iii": {
+      "title": "המשך תער״ב, חלק שלישי",
+      "load": [
+        "hemshech5672iii-DBEiHO8B.zip"
+      ],
+      "citations": []
+    },
+    "rashab566667": {
+      "title": "ספר המאמרים לאדמו״ר הרש״ב, תרס״ו–תרס״ז",
+      "load": [
+        "rashab566667-CIHBZALM.zip"
+      ],
+      "citations": []
+    },
+    "rashab5655-5656": {
+      "title": "ספר המאמרים לאדמו״ר הרש״ב, תרנ״ה–תרנ״ו",
+      "load": [
+        "rashab5655-5656-Bkom0zbs.zip"
+      ],
+      "citations": []
+    },
+    "rashab5657": {
+      "title": "ספר המאמרים לאדמו״ר הרש״ב, תרנ״ז",
+      "load": [
+        "rashab5657-Bs9oscFh.zip"
+      ],
+      "citations": []
+    },
+    "rashab5658": {
+      "title": "ספר המאמרים לאדמו״ר הרש״ב, תרנ״ח",
+      "load": [
+        "rashab5658-BbdRkiWA.zip"
+      ],
+      "citations": []
+    },
+    "rashab5652-5653": {
+      "title": "ספר המאמרים לאדמו״ר הרש״ב, תרנ״ב–תרנ״ג",
+      "load": [
+        "rashab5652-5653-BxvOxVAG.zip"
+      ],
+      "citations": []
+    },
+    "rashab5660-5662": {
+      "title": "ספר המאמרים לאדמו״ר הרש״ב, תר״ס–תרס״ב",
+      "load": [
+        "rashab5660-5662-Bze0nbo6.zip"
+      ],
+      "citations": []
+    },
+    "rashab5663": {
+      "title": "ספר המאמרים לאדמו״ר הרש״ב, תרס״ג",
+      "load": [
+        "rashab5663-Bbxf1nGT.zip"
+      ],
+      "citations": []
+    },
+    "rashab5664": {
+      "title": "ספר המאמרים לאדמו״ר הרש״ב, תרס״ד",
+      "load": [
+        "rashab5664-LrYVaG_1.zip"
+      ],
+      "citations": []
+    },
+    "rashab5665": {
+      "title": "ספר המאמרים לאדמו״ר הרש״ב, תרס״ה",
+      "load": [
+        "rashab5665-B-G6ax_3.zip"
+      ],
+      "citations": []
+    },
+    "rashab5668": {
+      "title": "ספר המאמרים לאדמו״ר הרש״ב, תרס״ח",
+      "load": [
+        "rashab5668-BZDXzdrd.zip"
+      ],
+      "citations": []
+    },
+    "rashab5669": {
+      "title": "ספר המאמרים לאדמו״ר הרש״ב, תרס״ט",
+      "load": [
+        "rashab5669-4KVby708.zip"
+      ],
+      "citations": []
+    },
+    "rashab5670": {
+      "title": "ספר המאמרים לאדמו״ר הרש״ב, עת״ר",
+      "load": [
+        "rashab5670-BCCPw6Sa.zip"
+      ],
+      "citations": []
+    },
+    "rashab5671": {
+      "title": "ספר המאמרים לאדמו״ר הרש״ב, אעת״ר",
+      "load": [
+        "rashab5671-Byi3ycJi.zip"
+      ],
+      "citations": []
+    },
+    "rashab5672-5676": {
+      "title": "ספר המאמרים לאדמו״ר הרש״ב, תער״ב–תרע״ו",
+      "load": [
+        "rashab5672-5676-C9nL3znm.zip"
+      ],
+      "citations": []
+    },
+    "rashab5677": {
+      "title": "ספר המאמרים לאדמו״ר הרש״ב, עזר״ת",
+      "load": [
+        "rashab5677-B3fmMdWl.zip"
+      ],
+      "citations": []
+    },
+    "rashab5678": {
+      "title": "ספר המאמרים לאדמו״ר הרש״ב, תרע״ח",
+      "load": [
+        "rashab5678-Bju_hjNL.zip"
+      ],
+      "citations": []
+    },
+    "rashab5679": {
+      "title": "ספר המאמרים לאדמו״ר הרש״ב, עטר״ת",
+      "load": [
+        "rashab5679-DhvYaSAq.zip"
+      ],
+      "citations": []
+    },
+    "rashab5680": {
+      "title": "ספר המאמרים לאדמו״ר הרש״ב, פר״ת",
+      "load": [
+        "rashab5680-DRF0r6KE.zip"
+      ],
+      "citations": []
+    },
+    "rashab5643-5645": {
+      "title": "ספר המאמרים לאדמו״ר הרש״ב, תרמ״ג–תרמ״ה",
+      "load": [
+        "rashab5643-5645-c_dQHSQL.zip"
+      ],
+      "citations": []
+    },
+    "rashab5646-5650": {
+      "title": "ספר המאמרים לאדמו״ר הרש״ב, תרמ״ו–תר״נ",
+      "load": [
+        "rashab5646-5650-JMOv1d90.zip"
+      ],
+      "citations": []
+    },
+    "rashab5651": {
+      "title": "ספר המאמרים לאדמו״ר הרש״ב, תרנ״א",
+      "load": [
+        "rashab5651-DjNGgmhU.zip"
+      ],
+      "citations": []
+    },
+    "rashab5654": {
+      "title": "ספר המאמרים לאדמו״ר הרש״ב, תרנ״ד",
+      "load": [
+        "rashab5654-BP8lZMj_.zip"
+      ],
+      "citations": []
+    },
+    "rashab5659": {
+      "title": "ספר המאמרים לאדמו״ר הרש״ב, תרנ״ט",
+      "load": [
+        "rashab5659-dUaK8yzB.zip"
+      ],
+      "citations": []
+    },
+    "rayatz568081": {
+      "title": "ספר המאמרים לאדמו״ר הריי״צ, תר״פ–תרפ״א",
+      "load": [
+        "rayatz568081-8kYmOn78.zip"
+      ],
+      "citations": []
+    },
+    "rayatz568283": {
+      "title": "ספר המאמרים לאדמו״ר הריי״צ, תרפ״ב–תרפ״ג",
+      "load": [
+        "rayatz568283-DxY3EWI1.zip"
+      ],
+      "citations": []
+    },
+    "torasshmuel5638": {
+      "title": "תורת שמואל, תרל״ח",
+      "load": [
+        "torasshmuel5638-B01n7Wgy.zip"
+      ],
+      "citations": []
+    },
+    "mmyear5562": {
+      "title": "מאמרי אדמו״ר הזקן, תקס״ב (חלקים א וב)",
+      "load": [
+        "mmyear5562-Df5041Bd.zip"
+      ],
+      "citations": []
+    },
+    "mmyear5563": {
+      "title": "מאמרי אדמו״ר הזקן, תקס״ג (חלקים א וב)",
+      "load": [
+        "mmyear5563-DYhcxBVV.zip"
+      ],
+      "citations": []
+    },
+    "mmyear5564": {
+      "title": "מאמרי אדמו״ר הזקן, תקס״ד",
+      "load": [
+        "mmyear5564-CPNk-AP3.zip"
+      ],
+      "citations": []
+    },
+    "mmyear5565": {
+      "title": "מאמרי אדמו״ר הזקן, תקס״ה (חלקים א וב)",
+      "load": [
+        "mmyear5565-yucoiHqe.zip"
+      ],
+      "citations": []
+    },
+    "mmyear5567": {
+      "title": "מאמרי אדמו״ר הזקן, תקס״ז",
+      "load": [
+        "mmyear5567-Ck_j16vd.zip"
+      ],
+      "citations": []
+    },
+    "mmyear5568": {
+      "title": "מאמרי אדמו״ר הזקן, תקס״ח (חלקים א וב)",
+      "load": [
+        "mmyear5568-NBUyUuTD.zip"
+      ],
+      "citations": []
+    },
+    "igreb1": {
+      "title": "אגרות קודש הרבי, כרך א",
+      "load": [
+        "igreb1-CpXIZTYW.zip"
+      ],
+      "citations": []
+    },
+    "igray14": {
+      "title": "אגרות קודש אדמו״ר הריי״צ, כרך יד",
+      "load": [
+        "igray14-DzCMLkAF.zip"
+      ],
+      "citations": []
+    },
+    "igreb2": {
+      "title": "אגרות קודש הרבי, כרך ב",
+      "load": [
+        "igreb2-BvQz-K3V.zip"
+      ],
+      "citations": []
+    },
+    "igray16": {
+      "title": "אגרות קודש אדמו״ר הריי״צ, כרך טז",
+      "load": [
+        "igray16-CIxzd7tQ.zip"
+      ],
+      "citations": []
+    },
+    "igray17": {
+      "title": "אגרות קודש אדמו״ר הריי״צ, כרך יז",
+      "load": [
+        "igray17-DTUJ7Mkn.zip"
+      ],
+      "citations": []
+    },
+    "igscan05": {
+      "title": "אגרות קודש הרבי, כרך ה",
+      "load": [
+        "igscan05-CXHyWagU.zip"
+      ],
+      "citations": []
+    },
+    "igscan04": {
+      "title": "אגרות קודש הרבי, כרך ד",
+      "load": [
+        "igscan04-CWii3KO5.zip"
+      ],
+      "citations": []
+    },
+    "igscan03": {
+      "title": "אגרות קודש הרבי, כרך ג",
+      "load": [
+        "igscan03-BYmcfoW_.zip"
+      ],
+      "citations": []
+    },
+    "igscan10": {
+      "title": "אגרות קודש הרבי, כרך י",
+      "load": [
+        "igscan10-DNjryZee.zip"
+      ],
+      "citations": []
+    },
+    "igscan09": {
+      "title": "אגרות קודש הרבי, כרך ט",
+      "load": [
+        "igscan09-BAufhO9b.zip"
+      ],
+      "citations": []
+    },
+    "igscan08": {
+      "title": "אגרות קודש הרבי, כרך ח",
+      "load": [
+        "igscan08-CeaI8rE0.zip"
+      ],
+      "citations": []
+    },
+    "igscan07": {
+      "title": "אגרות קודש הרבי, כרך ז",
+      "load": [
+        "igscan07-CokZxOM0.zip"
+      ],
+      "citations": []
+    },
+    "igscan06": {
+      "title": "אגרות קודש הרבי, כרך ו",
+      "load": [
+        "igscan06-B4ha5M9Y.zip"
+      ],
+      "citations": []
+    },
+    "igscan18": {
+      "title": "אגרות קודש הרבי, כרך יח",
+      "load": [
+        "igscan18-Ksn_4r7p.zip"
+      ],
+      "citations": []
+    },
+    "igscan17": {
+      "title": "אגרות קודש הרבי, כרך יז",
+      "load": [
+        "igscan17-BUh8sqLQ.zip"
+      ],
+      "citations": []
+    },
+    "igscan16": {
+      "title": "אגרות קודש הרבי, כרך טז",
+      "load": [
+        "igscan16-C96uf-xU.zip"
+      ],
+      "citations": []
+    },
+    "igscan15": {
+      "title": "אגרות קודש הרבי, כרך טו",
+      "load": [
+        "igscan15-CbwL8X_C.zip"
+      ],
+      "citations": []
+    },
+    "igscan14": {
+      "title": "אגרות קודש הרבי, כרך יד",
+      "load": [
+        "igscan14-BDI1DeA0.zip"
+      ],
+      "citations": []
+    },
+    "igscan13": {
+      "title": "אגרות קודש הרבי, כרך יג",
+      "load": [
+        "igscan13-CxYgMzOC.zip"
+      ],
+      "citations": []
+    },
+    "igscan12": {
+      "title": "אגרות קודש הרבי, כרך יב",
+      "load": [
+        "igscan12-u-SzSfdN.zip"
+      ],
+      "citations": []
+    },
+    "igscan11": {
+      "title": "אגרות קודש הרבי, כרך יא",
+      "load": [
+        "igscan11-CGPxcn5u.zip"
+      ],
+      "citations": []
+    },
+    "igscan32": {
+      "title": "אגרות קודש הרבי, כרך לב",
+      "load": [
+        "igscan32-CSpkTswY.zip"
+      ],
+      "citations": []
+    },
+    "igscan31": {
+      "title": "אגרות קודש הרבי, כרך לא",
+      "load": [
+        "igscan31-CgdarAOA.zip"
+      ],
+      "citations": []
+    },
+    "igscan30": {
+      "title": "אגרות קודש הרבי, כרך ל",
+      "load": [
+        "igscan30-EJT-IWag.zip"
+      ],
+      "citations": []
+    },
+    "igscan29": {
+      "title": "אגרות קודש הרבי, כרך כט",
+      "load": [
+        "igscan29-BD4_z_96.zip"
+      ],
+      "citations": []
+    },
+    "igscan28": {
+      "title": "אגרות קודש הרבי, כרך כח",
+      "load": [
+        "igscan28-DgX0laj5.zip"
+      ],
+      "citations": []
+    },
+    "igscan27": {
+      "title": "אגרות קודש הרבי, כרך כז",
+      "load": [
+        "igscan27-1KgcuS_m.zip"
+      ],
+      "citations": []
+    },
+    "igscan26": {
+      "title": "אגרות קודש הרבי, כרך כו",
+      "load": [
+        "igscan26-Cy737-kF.zip"
+      ],
+      "citations": []
+    },
+    "igscan25": {
+      "title": "אגרות קודש הרבי, כרך כה",
+      "load": [
+        "igscan25-BZF_Swai.zip"
+      ],
+      "citations": []
+    },
+    "igscan24": {
+      "title": "אגרות קודש הרבי, כרך כד",
+      "load": [
+        "igscan24-CiEj6lQU.zip"
+      ],
+      "citations": []
+    },
+    "igscan23": {
+      "title": "אגרות קודש הרבי, כרך כג",
+      "load": [
+        "igscan23-BDlFjDJk.zip"
+      ],
+      "citations": []
+    },
+    "igscan22": {
+      "title": "אגרות קודש הרבי, כרך כב",
+      "load": [
+        "igscan22-DirSYnrq.zip"
+      ],
+      "citations": []
+    },
+    "igscan21": {
+      "title": "אגרות קודש הרבי, כרך כא",
+      "load": [
+        "igscan21-BRHEQ6WJ.zip"
+      ],
+      "citations": []
+    },
+    "igscan20": {
+      "title": "אגרות קודש הרבי, כרך כ",
+      "load": [
+        "igscan20-DwKljz5l.zip"
+      ],
+      "citations": []
+    },
+    "igscan19": {
+      "title": "אגרות קודש הרבי, כרך יט",
+      "load": [
+        "igscan19-BnUyTBhR.zip"
+      ],
+      "citations": []
+    },
+    "siddurdach": {
+      "title": "סידור עם דא״ח",
+      "load": [
+        "siddurdach-BJJs3IHa.zip"
+      ],
+      "citations": []
+    },
+    "igrayscan15": {
+      "title": "אגרות קודש אדמו״ר הריי״צ, כרך טו",
+      "load": [
+        "igrayscan15-C-KP73sN.zip"
+      ],
+      "citations": []
+    },
+    "orester": {
+      "title": "אור התורה, מגילת אסתר",
+      "load": [
+        "orester-DcoaK7W2.zip"
+      ],
+      "citations": []
+    },
+    "ornach2": {
+      "title": "אור התורה, נביאים וכתובים, כרך ב׳",
+      "load": [
+        "ornach2-DuF3Wx5t.zip"
+      ],
+      "citations": []
+    },
+    "ornach3": {
+      "title": "אור התורה, נביאים וכתובים, כרך ג׳",
+      "load": [
+        "ornach3-DLTa6FIS.zip"
+      ],
+      "citations": []
+    },
+    "ornach1": {
+      "title": "אור התורה, נביאים וכתובים, כרך א׳",
+      "load": [
+        "ornach1-DlJW-Bwf.zip"
+      ],
+      "citations": []
+    },
+    "orbereishiti": {
+      "title": "אור התורה, בראשית, כרך א׳",
+      "load": [
+        "orbereishiti-BN1rId1M.zip"
+      ],
+      "citations": []
+    },
+    "orbereishitii": {
+      "title": "אור התורה, בראשית, כרך ב׳",
+      "load": [
+        "orbereishitii-B3ld-JWv.zip"
+      ],
+      "citations": []
+    },
+    "orbamidbari": {
+      "title": "אור התורה, במדבר, כרך א׳",
+      "load": [
+        "orbamidbari-36QGjl4J.zip"
+      ],
+      "citations": []
+    },
+    "orbamidbarii": {
+      "title": "אור התורה, במדבר, כרך ב׳",
+      "load": [
+        "orbamidbarii-BmG2uo5b.zip"
+      ],
+      "citations": []
+    },
+    "orbamidbariii": {
+      "title": "אור התורה, במדבר, כרך ג׳",
+      "load": [
+        "orbamidbariii-hzDzy13z.zip"
+      ],
+      "citations": []
+    },
+    "orbamidbariv": {
+      "title": "אור התורה, במדבר, כרך ד׳",
+      "load": [
+        "orbamidbariv-C1i7_lAW.zip"
+      ],
+      "citations": []
+    },
+    "ordevarimi": {
+      "title": "אור התורה, דברים, כרך א׳",
+      "load": [
+        "ordevarimi-C6gfujOF.zip"
+      ],
+      "citations": []
+    },
+    "mmyear5573": {
+      "title": "מאמרי אדמו״ר הזקן, תקע״ג",
+      "load": [
+        "mmyear5573-D7dCyfUI.zip"
+      ],
+      "citations": []
+    },
+    "mmyear5572": {
+      "title": "מאמרי אדמו״ר הזקן, תקע״ב",
+      "load": [
+        "mmyear5572-Buu-H6C6.zip"
+      ],
+      "citations": []
+    },
+    "mmyear5571": {
+      "title": "מאמרי אדמו״ר הזקן, תקע״א",
+      "load": [
+        "mmyear5571-CJxgSF9s.zip"
+      ],
+      "citations": []
+    },
+    "mmyear5570": {
+      "title": "מאמרי אדמו״ר הזקן, תק״ע",
+      "load": [
+        "mmyear5570-C8_wauwJ.zip"
+      ],
+      "citations": []
+    },
+    "kst": {
+      "title": "כתר שם טוב השלם",
+      "load": [
+        "kst-B2Ql3GOb.zip"
+      ],
+      "citations": []
+    },
+    "lksy39": {
+      "title": "לקוטי שיחות, כרך לט (דברים)",
+      "load": [
+        "lksy39-CyfDXga3.zip"
+      ],
+      "citations": []
+    },
+    "lksy38": {
+      "title": "לקוטי שיחות, כרך לח (במדבר)",
+      "load": [
+        "lksy38-DSBDqa0n.zip"
+      ],
+      "citations": []
+    },
+    "lksy37": {
+      "title": "לקוטי שיחות, כרך לז (ויקרא)",
+      "load": [
+        "lksy37-BBLrGqmV.zip"
+      ],
+      "citations": []
+    },
+    "lksy36": {
+      "title": "לקוטי שיחות, כרך לו (שמות)",
+      "load": [
+        "lksy36-D3iCJFEB.zip"
+      ],
+      "citations": []
+    },
+    "lksy35": {
+      "title": "לקוטי שיחות, כרך לה (בראשית)",
+      "load": [
+        "lksy35-CDG8bcfO.zip"
+      ],
+      "citations": []
+    },
+    "lksy34": {
+      "title": "לקוטי שיחות, כרך לד (דברים)",
+      "load": [
+        "lksy34-hDPaSLdo.zip"
+      ],
+      "citations": []
+    },
+    "lksy33": {
+      "title": "לקוטי שיחות, כרך לג (במדבר)",
+      "load": [
+        "lksy33-CoMjHJDe.zip"
+      ],
+      "citations": []
+    },
+    "lksy32": {
+      "title": "לקוטי שיחות, כרך לב (ויקרא)",
+      "load": [
+        "lksy32-BkDz3mi5.zip"
+      ],
+      "citations": []
+    },
+    "lksy31": {
+      "title": "לקוטי שיחות, כרך לא (שמות)",
+      "load": [
+        "lksy31-D7so12Sl.zip"
+      ],
+      "citations": []
+    },
+    "lksy30": {
+      "title": "לקוטי שיחות, כרך ל (בראשית)",
+      "load": [
+        "lksy30-FA-4XtNX.zip"
+      ],
+      "citations": []
+    },
+    "lksy29": {
+      "title": "לקוטי שיחות, כרך כט (דברים)",
+      "load": [
+        "lksy29-B_cYV1Ov.zip"
+      ],
+      "citations": []
+    },
+    "lksy28": {
+      "title": "לקוטי שיחות, כרך כח (במדבר)",
+      "load": [
+        "lksy28-CWJ7v2Ji.zip"
+      ],
+      "citations": []
+    },
+    "lksy27": {
+      "title": "לקוטי שיחות, כרך כז (ויקרא)",
+      "load": [
+        "lksy27-nkuJX04D.zip"
+      ],
+      "citations": []
+    },
+    "lksy26": {
+      "title": "לקוטי שיחות, כרך כו (שמות)",
+      "load": [
+        "lksy26-CYoXguIn.zip"
+      ],
+      "citations": []
+    },
+    "lksy25": {
+      "title": "לקוטי שיחות, כרך כה (בראשית)",
+      "load": [
+        "lksy25-DFjn6fmg.zip"
+      ],
+      "citations": []
+    },
+    "lksy24": {
+      "title": "לקוטי שיחות, כרך כד (דברים)",
+      "load": [
+        "lksy24-tcsnewD8.zip"
+      ],
+      "citations": []
+    },
+    "lksy23": {
+      "title": "לקוטי שיחות, כרך כג (במדבר)",
+      "load": [
+        "lksy23-DVPGdZyj.zip"
+      ],
+      "citations": []
+    },
+    "lksy22": {
+      "title": "לקוטי שיחות, כרך כב (ויקרא)",
+      "load": [
+        "lksy22-BZiZxV3H.zip"
+      ],
+      "citations": []
+    },
+    "lksy21": {
+      "title": "לקוטי שיחות, כרך כא (שמות)",
+      "load": [
+        "lksy21-CPpOGgZy.zip"
+      ],
+      "citations": []
+    },
+    "lksy20": {
+      "title": "לקוטי שיחות, כרך כ (בראשית)",
+      "load": [
+        "lksy20-tDl7vKBE.zip"
+      ],
+      "citations": []
+    },
+    "lksy19": {
+      "title": "לקוטי שיחות, כרך יט (דברים)",
+      "load": [
+        "lksy19-P_3FcRdR.zip"
+      ],
+      "citations": []
+    },
+    "lksy18": {
+      "title": "לקוטי שיחות, כרך יח (במדבר)",
+      "load": [
+        "lksy18-DbcFNkqL.zip"
+      ],
+      "citations": []
+    },
+    "lksy17": {
+      "title": "לקוטי שיחות, כרך יז (ויקרא)",
+      "load": [
+        "lksy17-B6mGiblZ.zip"
+      ],
+      "citations": []
+    },
+    "lksy16": {
+      "title": "לקוטי שיחות, כרך טז (שמות)",
+      "load": [
+        "lksy16-CIzfAoyR.zip"
+      ],
+      "citations": []
+    },
+    "lksy15": {
+      "title": "לקוטי שיחות, כרך טו (בראשית)",
+      "load": [
+        "lksy15-CO8EQpmD.zip"
+      ],
+      "citations": []
+    },
+    "lksy14": {
+      "title": "לקוטי שיחות, כרך יד (דברים)",
+      "load": [
+        "lksy14-CeOu2x8n.zip"
+      ],
+      "citations": []
+    },
+    "lksy13": {
+      "title": "לקוטי שיחות, כרך יג (במדבר)",
+      "load": [
+        "lksy13-BdkSEf43.zip"
+      ],
+      "citations": []
+    },
+    "lksy12": {
+      "title": "לקוטי שיחות, כרך יב (ויקרא)",
+      "load": [
+        "lksy12-Dg8HzkMD.zip"
+      ],
+      "citations": []
+    },
+    "lksy11": {
+      "title": "לקוטי שיחות, כרך יא (שמות)",
+      "load": [
+        "lksy11-a74d3eb7.zip"
+      ],
+      "citations": []
+    },
+    "lksy10": {
+      "title": "לקוטי שיחות, כרך י (בראשית)",
+      "load": [
+        "lksy10-BT_wqGg3.zip"
+      ],
+      "citations": []
+    },
+    "lksy9": {
+      "title": "לקוטי שיחות, כרך ט (יידיש)",
+      "load": [
+        "lksy9-37MDyXW4.zip"
+      ],
+      "citations": []
+    },
+    "lksy8": {
+      "title": "לקוטי שיחות, כרך ח (יידיש)",
+      "load": [
+        "lksy8-BNLkwJnp.zip"
+      ],
+      "citations": []
+    },
+    "lksy7": {
+      "title": "לקוטי שיחות, כרך ז (יידיש)",
+      "load": [
+        "lksy7-taMget7Q.zip"
+      ],
+      "citations": []
+    },
+    "lksy6": {
+      "title": "לקוטי שיחות, כרך ו (יידיש)",
+      "load": [
+        "lksy6-B8ZSFY2z.zip"
+      ],
+      "citations": []
+    },
+    "lksy5": {
+      "title": "לקוטי שיחות, כרך ה (יידיש)",
+      "load": [
+        "lksy5-BhuPh3JF.zip"
+      ],
+      "citations": []
+    },
+    "lksy4": {
+      "title": "לקוטי שיחות, כרך ד (יידיש)",
+      "load": [
+        "lksy4-BJHtp1mR.zip"
+      ],
+      "citations": []
+    },
+    "lksy3": {
+      "title": "לקוטי שיחות, כרך ג (יידיש)",
+      "load": [
+        "lksy3-DgPIQi95.zip"
+      ],
+      "citations": []
+    },
+    "lksy2": {
+      "title": "לקוטי שיחות, כרך ב (יידיש)",
+      "load": [
+        "lksy2-BY9Al3Ww.zip"
+      ],
+      "citations": []
+    },
+    "torasshmuel5642": {
+      "title": "תורת שמואל, תרמ״ב",
+      "load": [
+        "torasshmuel5642-s3GURYtO.zip"
+      ],
+      "citations": []
+    },
+    "torasshmuel5641": {
+      "title": "תורת שמואל, תרמ״א",
+      "load": [
+        "torasshmuel5641-GpsHKrFM.zip"
+      ],
+      "citations": []
+    },
+    "torasshmuel5640": {
+      "title": "תורת שמואל, תר״ם",
+      "load": [
+        "torasshmuel5640-aNhmq9jb.zip"
+      ],
+      "citations": []
+    },
+    "torasshmuel5639": {
+      "title": "תורת שמואל, תרל״ט",
+      "load": [
+        "torasshmuel5639-CbsHUr5o.zip"
+      ],
+      "citations": []
+    },
+    "torasshmuel5637": {
+      "title": "תורת שמואל, תרל״ז",
+      "load": [
+        "torasshmuel5637-CTFz4KWp.zip"
+      ],
+      "citations": []
+    },
+    "torasshmuel5636": {
+      "title": "תורת שמואל, תרל״ו",
+      "load": [
+        "torasshmuel5636-DTdTbIvd.zip"
+      ],
+      "citations": []
+    },
+    "torasshmuel5635": {
+      "title": "תורת שמואל, תרל״ה",
+      "load": [
+        "torasshmuel5635-CeUpk_k6.zip"
+      ],
+      "citations": []
+    },
+    "torasshmuel5634": {
+      "title": "תורת שמואל, תרל״ד",
+      "load": [
+        "torasshmuel5634-BJQRxbUJ.zip"
+      ],
+      "citations": []
+    },
+    "torasshmuel5633": {
+      "title": "תורת שמואל, תרל״ג",
+      "load": [
+        "torasshmuel5633-DUWKP--1.zip"
+      ],
+      "citations": []
+    },
+    "torasshmuel5632": {
+      "title": "תורת שמואל, תרל״ב",
+      "load": [
+        "torasshmuel5632-BJFz_lq5.zip"
+      ],
+      "citations": []
+    },
+    "torasshmuel5631": {
+      "title": "תורת שמואל, תרל״א",
+      "load": [
+        "torasshmuel5631-CRDj0U6B.zip"
+      ],
+      "citations": []
+    },
+    "torasshmuel5630": {
+      "title": "תורת שמואל, תר״ל",
+      "load": [
+        "torasshmuel5630-CnNiMuTT.zip"
+      ],
+      "citations": []
+    },
+    "torasshmuel5629": {
+      "title": "תורת שמואל, תרכ״ט",
+      "load": [
+        "torasshmuel5629-BB6bWkCF.zip"
+      ],
+      "citations": []
+    },
+    "torasshmuel5628": {
+      "title": "תורת שמואל, תרכ״ח",
+      "load": [
+        "torasshmuel5628-C4keOwTi.zip"
+      ],
+      "citations": []
+    },
+    "torasshmuel5627": {
+      "title": "תורת שמואל, תרכ״ז",
+      "load": [
+        "torasshmuel5627-Chq8zldF.zip"
+      ],
+      "citations": []
+    },
+    "torasshmuel5626": {
+      "title": "תורת שמואל, תרכ״ו",
+      "load": [
+        "torasshmuel5626-DigH34aO.zip"
+      ],
+      "citations": []
+    },
+    "hemshech5666": {
+      "title": "המשך יום טוב של ראש השנה תרס״ו",
+      "load": [
+        "hemshech5666-index773-2ced161c.zip"
+      ],
+      "citations": []
+    },
+    "hemshech5672": {
+      "title": "המשך תער״ב, חלק ראשון",
+      "load": [
+        "hemshech5672-qqau1Cjk.zip"
+      ],
+      "citations": []
+    },
+    "torahor": {
+      "title": "תורה אור",
+      "load": [
+        "torahor-BTyO93b3.zip"
+      ],
+      "citations": [
+        "torahor_c-DcLxQzME.zip"
+      ]
+    },
+    "mm": {
+      "title": "מאמרי אדמו״ר הזקן",
+      "load": [
+        "mm-D4w-lfv4.zip"
+      ],
+      "citations": []
+    },
+    "bz": {
+      "title": "ביאורי הזהר",
+      "load": [
+        "bz-CK7AwHGT.zip"
+      ],
+      "citations": []
+    },
+    "dshalom": {
+      "title": "שוע״ר עם ביאור דברי שלום",
+      "load": [
+        "dshalom-Bbi0tQwK.zip"
+      ],
+      "citations": []
+    },
+    "imrei": {
+      "title": "אמרי בינה",
+      "load": [
+        "imrei-Cs0r_AbG.zip"
+      ],
+      "citations": []
+    },
+    "maem": {
+      "title": "מאמרי אדמו״ר האמצעי",
+      "load": [
+        "maem-Dzjm5CFw.zip"
+      ],
+      "citations": []
+    },
+    "ora": {
+      "title": "שערי אורה",
+      "load": [
+        "ora-B4TY8F5Q.zip"
+      ],
+      "citations": []
+    },
+    "shut": {
+      "title": "שו״ת אדמו״ר הזקן",
+      "load": [
+        "shut-D25T_rG4.zip"
+      ],
+      "citations": []
+    },
+    "piskei": {
+      "title": "פסקי הסידור",
+      "load": [
+        "piskei-DhVvLfKC.zip"
+      ],
+      "citations": []
+    },
+    "igrot": {
+      "title": "אגרות קודש אדמו״ר הזקן",
+      "load": [
+        "igrot-EhoKf-EA.zip"
+      ],
+      "citations": []
+    },
+    "dmz": {
+      "title": "דרך מצותיך (הצמח צדק)",
+      "load": [
+        "dmz-X1Yj7HeH.zip"
+      ],
+      "citations": []
+    },
+    "yahel": {
+      "title": "יהל אור על תהלים (הצמח צדק)",
+      "load": [
+        "yahel-DkQyo57x.zip"
+      ],
+      "citations": []
+    },
+    "maamtz": {
+      "title": "מאמרי אדמו״ר הצמח צדק",
+      "load": [
+        "maamtz-UhlvFIXb.zip"
+      ],
+      "citations": []
+    },
+    "chakira": {
+      "title": "ספר החקירה (הצמח צדק)",
+      "load": [
+        "chakira-B0qsFIQb.zip"
+      ],
+      "citations": []
+    },
+    "igrottz": {
+      "title": "אגרות קודש אדמו״ר הצמח צדק",
+      "load": [
+        "igrottz-B9h6V8b9.zip"
+      ],
+      "citations": []
+    },
+    "torathaim": {
+      "title": "תורת חיים (אדמו״ר האמצעי)",
+      "load": [
+        "torathaim-BqjsQOKS.zip"
+      ],
+      "citations": []
+    },
+    "orvayikra": {
+      "title": "אור התורה, ויקרא כרכים א–ד",
+      "load": [
+        "orvayikra-C9c6u-Xa.zip"
+      ],
+      "citations": []
+    },
+    "orbereishitiii": {
+      "title": "אור התורה, בראשית כרך ג",
+      "load": [
+        "orbereishitiii-C9EyizoA.zip"
+      ],
+      "citations": []
+    },
+    "orbereishitiv": {
+      "title": "אור התורה, בראשית כרך ד",
+      "load": [
+        "orbereishitiv-BdLo35rd.zip"
+      ],
+      "citations": []
+    },
+    "orbereishitv": {
+      "title": "אור התורה, בראשית כרך ה",
+      "load": [
+        "orbereishitv-BIvruLbz.zip"
+      ],
+      "citations": []
+    },
+    "orbereishitvi": {
+      "title": "אור התורה, בראשית כרך ו",
+      "load": [
+        "orbereishitvi-B-EYWlvH.zip"
+      ],
+      "citations": []
+    },
+    "orbereishitvii": {
+      "title": "אור התורה, בראשית כרך ז",
+      "load": [
+        "orbereishitvii-yWv7WwP6.zip"
+      ],
+      "citations": []
+    },
+    "orshemotiii": {
+      "title": "אור התורה, שמות כרך ג",
+      "load": [
+        "orshemotiii-D6_LHzwd.zip"
+      ],
+      "citations": []
+    },
+    "orshemotv": {
+      "title": "אור התורה, שמות כרך ה",
+      "load": [
+        "orshemotv-B7iWpTqs.zip"
+      ],
+      "citations": []
+    },
+    "ordevarimvi": {
+      "title": "אור התורה, דברים כרך ו",
+      "load": [
+        "ordevarimvi-B6R4KYxw.zip"
+      ],
+      "citations": []
+    },
+    "orshemoti": {
+      "title": "אור התורה, שמות כרך א",
+      "load": [
+        "orshemoti-BZTw0QXA.zip"
+      ],
+      "citations": []
+    },
+    "orshemotii": {
+      "title": "אור התורה, שמות כרך ב",
+      "load": [
+        "orshemotii-CIuOR-si.zip"
+      ],
+      "citations": []
+    },
+    "orbamidbarv": {
+      "title": "אור התורה, במדבר כרך ה",
+      "load": [
+        "orbamidbarv-DhIzj4fV.zip"
+      ],
+      "citations": []
+    },
+    "orshemotiv": {
+      "title": "אור התורה, שמות כרך ד",
+      "load": [
+        "orshemotiv-DMWFF2Vq.zip"
+      ],
+      "citations": []
+    },
+    "orshemotvii": {
+      "title": "אור התורה, שמות כרך ז",
+      "load": [
+        "orshemotvii-354-25ea7e75.zip"
+      ],
+      "citations": []
+    },
+    "orbamidbarvi": {
+      "title": "אור התורה, במדבר כרך ו",
+      "load": [
+        "orbamidbarvi-BOq3obfp.zip"
+      ],
+      "citations": []
+    },
+    "orshemotvi": {
+      "title": "אור התורה, שמות כרך ו",
+      "load": [
+        "orshemotvi-mgbzXyHM.zip"
+      ],
+      "citations": []
+    },
+    "ordevarimiv": {
+      "title": "אור התורה, דברים כרך ד",
+      "load": [
+        "ordevarimiv-BySEAsur.zip"
+      ],
+      "citations": []
+    },
+    "ordevarimiii": {
+      "title": "אור התורה, דברים כרך ג",
+      "load": [
+        "ordevarimiii-D0HrkA_X.zip"
+      ],
+      "citations": []
+    },
+    "ordevarimii": {
+      "title": "אור התורה, דברים כרך ב",
+      "load": [
+        "ordevarimii-BagfGofp.zip"
+      ],
+      "citations": []
+    },
+    "ordevarimv": {
+      "title": "אור התורה, דברים כרך ה",
+      "load": [
+        "ordevarimv-DD_bK0bH.zip"
+      ],
+      "citations": []
+    },
+    "orshemotviii": {
+      "title": "אור התורה, שמות כרך ח",
+      "load": [
+        "orshemotviii-Pd_C3i6q.zip"
+      ],
+      "citations": []
+    },
+    "chanukahor": {
+      "title": "אור התורה, בראשית כרך ה: חנוכה",
+      "load": [
+        "chanukahor-DiV0QD3T.zip"
+      ],
+      "citations": []
+    },
+    "orhatorah": {
+      "title": "אור התורה (הצמח צדק, חלקי)",
+      "load": [
+        "orhatorah-C6L85YrS.zip"
+      ],
+      "citations": []
+    },
+    "lt": {
+      "title": "לקוטי תורה",
+      "load": [
+        "lt-Bj4K4KnT.zip"
+      ],
+      "citations": [
+        "lt_c-DxdMFQVt.zip"
+      ]
+    }
+  }
+}

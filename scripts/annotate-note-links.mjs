@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {gunzipSync} from 'node:zlib';
-const [archive,root]=process.argv.slice(2), dir=path.join(root,'content/books');
+const [archive,root,...only]=process.argv.slice(2), dir=path.join(root,'content/books');
 const pack=JSON.parse(fs.readFileSync(path.join(archive,'literals.json')));
 const targets=JSON.parse(gunzipSync(fs.readFileSync(path.join(archive,'lt-Bj4K4KnT.zip')))).map(r=>r.pid);
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
@@ -28,5 +28,5 @@ function matches(s,ctx){const raw=[];for(const [re,to,c] of rules){if(c&&ctx!==c
 function book(dir,file,output,ctx){const rows=fs.readFileSync(path.join(dir,file),'utf8').split('\n').filter(Boolean).map(JSON.parse), accents={};let count=0;
  rows.forEach((r,i)=>{const hits={};r.notes?.forEach((n,j)=>{if(typeof n!=='string')return;const got=matches(n,ctx);if(got.length){hits[j]=got;count+=got.length;}});if(Object.keys(hits).length)accents[i]=hits;});
  fs.writeFileSync(path.join(dir,output),JSON.stringify(accents)+'\n');console.log(path.basename(dir),file,count);}
-for(const p of sa)book(path.join(dir,'sa'),p.records,p.records.replace('.jsonl','-note-links.json'),oh.includes(p.id)||/^ko[2-4]?$/.test(p.id)?'oh':'x');
-for(const k of ['dshalom','lksy12','ornach3'])book(path.join(dir,k),'records.jsonl','note-links.json');
+if(!only.length||only.includes('sa'))for(const p of sa)book(path.join(dir,'sa'),p.records,p.records.replace('.jsonl','-note-links.json'),oh.includes(p.id)||/^ko[2-4]?$/.test(p.id)?'oh':'x');
+for(const k of (only.length?only.filter(k=>k!=='sa'):['dshalom','lksy12','ornach3']))book(path.join(dir,k),'records.jsonl','note-links.json');
