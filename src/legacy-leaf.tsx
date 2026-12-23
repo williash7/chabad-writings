@@ -30,7 +30,8 @@ function element(part:NodeData,asset:(p:string)=>string):Node{
  if(tag==='button'){
   el.setAttribute('type','button');
   const aria=el.getAttribute('aria-label')??'',match=/^(להערה|חזרה מהערה) ([0-9]+\*?)$/.exec(aria);
-  if(match)el.addEventListener('click',()=>{const target=document.getElementById(`preface-${match[1]==='להערה'?'note':'marker'}-${match[2]}`);target?.focus({preventScroll:true});target?.scrollIntoView({block:'center'});});
+  const dest=match?`preface-${match[1]==='להערה'?'note':'marker'}-${match[2]}`:el.id==='bam-notes-v-marker'?'bam-notes-v-foot':aria==='חזרה מההערה הכללית'?'bam-notes-v-marker':null;
+  if(dest)el.addEventListener('click',()=>{const target=document.getElementById(dest);target?.focus({preventScroll:true});target?.scrollIntoView({block:'center'});});
  }
  el.append(...children.map(c=>element(c,asset)));return el;
 }

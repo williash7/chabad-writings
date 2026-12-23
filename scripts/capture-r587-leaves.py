@@ -6,8 +6,8 @@ import asyncio,base64,json,os,re,sys,traceback
 from playwright.async_api import async_playwright
 R=Path(__file__).resolve().parents[1]; target=Path(sys.argv[1]); target.mkdir(exist_ok=True); L='https://williash7.github.io/chabad-writings/#'; mp=json.loads((R/'reports/reader-map.json').read_text())['routes']; sem=asyncio.Semaphore(4)
 books=set(sys.argv[2:]); routes=[k for k in mp if k.split('/')[1] in books and k.count('/')==2 and ':' not in k and (not os.environ.get('LEAF_FILTER') or os.environ['LEAF_FILTER'] in k)]
-read='''()=>{const m=document.querySelector('main'); const nodes=[...m.children].filter(z=>z.localName!=='footer'&&z.localName!=='style'&&!z.classList.contains('chs-back'));const encode=z=>z.nodeType===Node.TEXT_NODE?z.data:z.nodeType===Node.ELEMENT_NODE?[z.localName,Object.fromEntries([...z.attributes].map(a=>[a.name,a.value])),[...z.childNodes].filter(u=>u.nodeType!==Node.COMMENT_NODE).map(encode)]:null;
-return {title:m.querySelector('h1')?.innerText, heading:m.querySelector('h2')?.innerText??null, text:nodes.map(x=>x.innerText).join('\\n'), tree:nodes.map(encode), css:[...m.querySelectorAll(':scope > style')].map(x=>x.textContent).join('\\n'), links:nodes.flatMap(x=>[...x.querySelectorAll('a')]).map(a=>a.getAttribute('href'))};}'''
+read='''()=>{const m=document.querySelector('main'); const nodes=[...m.children].filter(z=>z.localName!=='footer'&&z.localName!=='style'&&!z.classList.contains('chs-back'));const encode=z=>z.nodeType===Node.TEXT_NODE?z.data:z.nodeType===Node.ELEMENT_NODE?[z.localName,Object.fromEntries([...z.attributes].map(a=>[a.name,a.value])),[...z.childNodes].filter(u=>u.nodeType!==Node.COMMENT_NODE&&u.localName!=='style').map(encode)]:null;
+return {title:m.querySelector('h1')?.innerText, heading:m.querySelector('h2')?.innerText??null, text:nodes.map(x=>x.innerText).join('\\n'), tree:nodes.map(encode), css:[...m.querySelectorAll('style')].map(x=>x.textContent).join('\\n'), links:nodes.flatMap(x=>[...x.querySelectorAll('a')]).map(a=>a.getAttribute('href'))};}'''
 allowed_tags=set('abbr a article aside b bdi bdo br button caption col colgroup dd details div dl dt em figcaption figure h1 h2 h3 h4 h5 header hr i img label li nav ol p section small span strong sub summary sup table tbody td th thead tr u ul'.split())
 allowed_attrs=set('alt aria-current aria-describedby aria-expanded aria-hidden aria-label class colspan disabled height href id lang loading open rel role rowspan scope src style tabindex target title type width dir'.split())
 prohibited_css=re.compile(r'(?i)url\s*\(|@import|expression\s*\(|\\|<!--|</style')
@@ -27,7 +27,7 @@ def check(v):
   if k=='href':assert re.match(r'^(#/|https://)',x) and not re.search(r'[\r\n\t]',x),x
   if k=='style':
    x=image.sub(extract,x);assert not prohibited_css.search(re.sub(r'''url\(["']?@leaf-media/[a-f0-9]{64}\.png["']?\)''', '', x)),(tag,k,x[:150]);attrs[k]=x
- if tag=='button':assert re.fullmatch(r'preface-(marker|back)-[0-9]+\*?',attrs.get('id','')) or re.fullmatch(r'(?:להערה |חזרה מהערה )[0-9]+\*?',attrs.get('aria-label','')),attrs
+ if tag=='button':assert re.fullmatch(r'preface-(marker|back)-[0-9]+\*?',attrs.get('id','')) or re.fullmatch(r'(?:להערה |חזרה מהערה )[0-9]+\*?',attrs.get('aria-label','')) or attrs.get('id')=='bam-notes-v-marker' or attrs.get('aria-label')=='חזרה מההערה הכללית',attrs
  for z in kids:check(z)
 
 def key(url):

@@ -1,0 +1,15 @@
+"""Capture r587 open-scan chrome and rendered text, including verified overrides."""
+from playwright.async_api import async_playwright
+from pathlib import Path
+import asyncio,gzip,json,sys
+R=Path(__file__).resolve().parents[1];cache=Path(sys.argv[1]);mp=json.loads((R/'reports/reader-map.json').read_text());live='https://williash7.github.io/chabad-writings/#/'; limit=asyncio.Semaphore(3)
+read='''async n=>{const main=document.querySelector('main'), page=()=>main.querySelector('section'), selector=()=>main.querySelectorAll('.chs-jumps select')[1], out=[];const atom=z=>z.nodeType===Node.TEXT_NODE?z.data:z.localName==='a'?[z.textContent,z.getAttribute('href')]:['unsupported',z.localName]; const meta={title:main.querySelector('h1').textContent,proof:main.querySelector('.chs-reader-tools .chs-dim').textContent,bottom:[...main.querySelectorAll('aside.kit-callout')].filter(e=>!page().contains(e)).map(e=>[e.querySelector('strong').textContent,e.querySelector('div').textContent,e.querySelectorAll('a').length])}; for(let i=0;i<n;i++){for(let j=0;j<60&&selector().value!==String(i);j++)await new Promise(r=>setTimeout(r,0));if(selector().value!==String(i))throw Error(i+': '+selector().value);const s=page(), d=s.querySelector('details.chs-ocr-normal'), children=[...s.children], at=children.indexOf(d);if(!d||!d.open||at<2||d.querySelector('.chs-mark')||getComputedStyle(d.querySelector('summary')).display!=='none')throw Error('Unexpected OCR state '+i);const block=z=>[z.localName,z.className,[...z.childNodes].map(atom)];out.push({label:selector().selectedOptions[0].textContent,heading:s.querySelector('h2').textContent,proof:main.querySelector('.chs-reader-tools .chs-dim').textContent,bottom:[...main.querySelectorAll('aside.kit-callout')].filter(e=>!s.contains(e)).map(e=>[e.querySelector('strong').textContent,e.querySelector('div').textContent,e.querySelectorAll('a').length]),body:[...d.querySelectorAll('.chs-body')].map(x=>[x.textContent,x.tagName,x.className,[...x.children].map(y=>y.tagName)]),before:children.slice(2,at).map(block),after:children.slice(at+1).map(block)}); if(i+1<n)s.querySelector('.chs-nav button:last-child').click();}return {meta,pages:out}}'''
+async def one(b,k):
+ async with limit:
+  r=json.loads(gzip.decompress((cache/mp['rows'][k]['load'][0]).read_bytes()));p=await b.new_page();await p.goto(live+k,wait_until='domcontentloaded');await p.locator('.chs-ocr-normal').wait_for();x=await p.evaluate(read,len(r));(cache/(k+'-open-display.json')).write_text(json.dumps(x,ensure_ascii=False));print(k,len(r),'pages;',len({json.dumps(y['before']) for y in x['pages']}),'raw nav variants;',len(x['meta']['bottom']),'footer notices',flush=True);await p.close()
+async def main():
+ async with async_playwright() as w:
+  b=await w.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--disable-dev-shm-usage']); names=sys.argv[2:];v=await asyncio.gather(*(one(b,x) for x in names),return_exceptions=True);await b.close()
+  bad=[(k,str(x)) for k,x in zip(names,v) if isinstance(x,Exception)];
+  if bad:raise RuntimeError(bad)
+asyncio.run(main())

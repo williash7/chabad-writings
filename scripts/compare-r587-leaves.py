@@ -21,13 +21,17 @@ async def one(b,route,data):
   for name in set(re.findall(r'@leaf-media/([a-f0-9]{64}\.png)',staged.read_text())):
    a=(src/'leaf-media'/name).read_bytes();assert sha256(a).hexdigest()+'.png'==name and a==(R/'dist'/f'books/{k}/leaf-media/{name}').read_bytes()
   p=await b.new_page(viewport={'width':360,'height':900}); a=await b.new_page(viewport={'width':360,'height':900}); samples={0,len(rows)-1}
+  tested_note=False
   for i,w in enumerate(rows):
    at=route+('?page='+w['key'] if w['key'] else '');await p.goto(local+at,wait_until='domcontentloaded');await p.locator('[data-legacy-leaf] h1').wait_for(); await expect(p.locator('[data-legacy-leaf]')).to_have_attribute('data-leaf-page',w['key']);o=await p.evaluate(read);
    for f in ('title','heading','text'):assert o[f]==w[f],(route,w['key'],f,str(o[f])[:110],str(w[f])[:110])
    assert [norm(x) for x in o['tree']]==[norm(x) for x in w['tree']],(route,w['key'],'structural parity')
-   if leaf=='preface' and i==0:
+   if leaf=='preface' and not tested_note and await p.locator('button[id^=preface-marker-]').count():
     first=p.locator('button[id^=preface-marker-]').first;n=(await first.get_attribute('id')).rsplit('-',1)[1];await first.click();assert await p.evaluate('document.activeElement.id')=='preface-note-'+n
-    await p.get_by_role('button',name='חזרה מהערה '+n,exact=True).click();assert await p.evaluate('document.activeElement.id')=='preface-marker-'+n
+    await p.get_by_role('button',name='חזרה מהערה '+n,exact=True).click();assert await p.evaluate('document.activeElement.id')=='preface-marker-'+n;tested_note=True
+   if leaf=='notes' and await p.locator('#bam-notes-v-marker').count():
+    await p.locator('#bam-notes-v-marker').click();assert await p.evaluate('document.activeElement.id')=='bam-notes-v-foot'
+    await p.get_by_role('button',name='חזרה מההערה הכללית',exact=True).click();assert await p.evaluate('document.activeElement.id')=='bam-notes-v-marker'
    if i in samples:
     await a.goto(live+at,wait_until='domcontentloaded');await a.locator('main h1').first.wait_for();await expect(a.locator('main h1').first).to_have_text(w['title']);await expect(a.locator('main h2').first).to_have_text(w['heading']);
     for target,who in ((p,'split'),(a,'live')):
