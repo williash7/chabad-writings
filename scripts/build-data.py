@@ -56,6 +56,7 @@ for folder in sorted((C/'books').glob('*/')):
    if m['kind']=='chapters':url=f'/{id}/{r["n"]}'
    if m['kind']=='captured-pages' and r.get('legacyQuery'):url=f'/{id}?'+r['legacyQuery']
    if m['kind']=='yiddish-pages':url=f'/read/{r["id"]}'
+   if m['kind']=='standalone':url=f'/{id}?page={r["id"]}'
    if m['kind']=='document':url=f'/{id}?page={r["anchor"]}'
    index(card['name'],label,url,{k:r[k] for k in ('paras','notes','igNotes','looseNotes','body','title','biur') if k in r})
  for leaf in leaves:
