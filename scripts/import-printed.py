@@ -23,10 +23,17 @@ async def run(browser,k):
   assert refresh or not (f/'reader.json').exists(),k
   out={'kind':'annotated','folioStyle':'print','legacyPage':True,'source':'עותק הדפוס ששימש את r587','proof':meta['intro'][1],'intro':meta['intro'][0],'sectionTitle':meta['section'],'folioPrefix':k+'-p','archive':m[1],'title':meta['title']}
   if len(meta['rich'])>2 or any(a.get('href') for p in meta['rich'] for a in p):out['introLines']=meta['rich']
+  if "p.role==='sectionDivider'?h('div'" in part:out['sectionDividers']=True
+  if "u.start==='3'?h('p',{className:'"+k+"-folio-bottom'" in part:out['firstFolioBottom']=True
+  if "p.role==='printedTitle'||p.role==='printedTitleRight'?'h2'" in part:out['titleLines']=True
+  if "'data-note-column':n.column" in part:out['noteColumns']=True
   if "p.role==='closingOrnament'" in part:out['closingOrnament']=True
   if "className:'"+k+"-anchoredWord'" in part:out['anchoredWord']=True
   if "q.get('part')==='telegram' ? u.part==='telegram' : !u.part" in part:out['telegramMode']='exclusive'
-  if "u.comparisonWitness?" in part:out['comparisonWitness']=True
+  if "u.comparisonWitness?" in part:
+   out['comparisonWitness']=True
+   if "הנוסח המקביל בספריית חב״ד" in part:out['comparisonLabel']='הנוסח המקביל בספריית חב״ד'
+   if 'introLines' in out:out['introLines']=[line for line in out['introLines'] if not any(x['text'].startswith('הנוסח המקביל') or x['text'].startswith('נוסח מקביל באתר') for x in line)]
   if "p.blank?'עמוד ריק בדפוס '" not in part:out['folioStyle']='simple-print'
   if "n.label?h(R.Fragment" in part:out['starLabel']=True
   if 'const dup=' in part:out['duplicateLabel']=True

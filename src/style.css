@@ -50,3 +50,4 @@ body { background: var(--ds-page); }
 .printed-legacy-links{display:flex;flex-wrap:wrap;gap:.45rem 1.1rem}
 .printed-prevnext{display:flex;gap:.45rem}.printed-prevnext .file-button{font:inherit}.printed-prevnext .file-button:disabled{opacity:.45}
 .printed-anchoredWord{white-space:nowrap}.printed-reading .printed-catchword{float:left}.printed-reading .printed-printedSubheading{text-align:center;margin:1.2em 0 .55em}.printed-reading .printed-editorialAside{font-family:Arial,sans-serif;font-size:.92em}
+.printed-folio-sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}.printed-folio-bottom{text-align:left;color:inherit}
