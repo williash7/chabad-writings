@@ -23,6 +23,17 @@ async def run(browser,k):
   assert refresh or not (f/'reader.json').exists(),k
   out={'kind':'annotated','folioStyle':'print','legacyPage':True,'source':'עותק הדפוס ששימש את r587','proof':meta['intro'][1],'intro':meta['intro'][0],'sectionTitle':meta['section'],'folioPrefix':k+'-p','archive':m[1],'title':meta['title']}
   if len(meta['rich'])>2 or any(a.get('href') for p in meta['rich'] for a in p):out['introLines']=meta['rich']
+  band=re.search(r'const bandOrder=\[([^\]]+)\]',part)
+  if band:
+   if "f==='226'&&a.band==='reply261'" in part:out['bandFirst']={'226':'reply261'}
+   out['bands']=re.findall(r"'([^']+)'",band[1]);out['firstPhysicalFooter']="'aria-hidden':true},'3'" in part
+   if "n.origin.label+')'" in part:out['closeLabel']=True
+   if 'f===u.end&&u.ornament' in part:out['ornamentAtEnd']=True
+   if 'const combineSub=' in part:out['joinSubband']=True
+   if "'data-back-to':a.id" in part:out['numberBacklinks']=True
+   if "הערות שאומתו מהדפוס, עמ׳ " in part:out['notesHeading']='הערות שאומתו מהדפוס, עמ׳ '
+   if 'internalSubheading' in part:out['internalSubheading']=True
+   if "u.start==='449'?'נוסח מקביל באתר חב״ד'" in part:out['comparisonOverrides']={'449':'נוסח מקביל באתר חב״ד'}
   if "a.kind==='lemma'?'להערת מילות הפתיחה'" in part:out['lemmaAria']=True
   if "p.role==='sectionDivider'?h('div'" in part:out['sectionDividers']=True
   if "u.start==='3'?h('p',{className:'"+k+"-folio-bottom'" in part:out['firstFolioBottom']=True
@@ -35,10 +46,13 @@ async def run(browser,k):
    out['comparisonWitness']=True
    if "הנוסח המקביל בספריית חב״ד" in part:out['comparisonLabel']='הנוסח המקביל בספריית חב״ד'
    if 'introLines' in out:out['introLines']=[line for line in out['introLines'] if not any(x['text'].startswith('הנוסח המקביל') or x['text'].startswith('נוסח מקביל באתר') for x in line)]
+  if band and 'introLines' in out:
+   out['introLines']=[line for line in out['introLines'] if not any('#/'+k+'?front=' in (x.get('href') or '') for x in line)]
   if "p.blank?'עמוד ריק בדפוס '" not in part:out['folioStyle']='simple-print'
   if "n.label?h(R.Fragment" in part:out['starLabel']=True
   if 'const dup=' in part:out['duplicateLabel']=True
   if "id==='tm20-36'?'&part=telegram'" in part:out.update(partForUnit={k+'-36':'telegram'},telegramMode='optional')
+  if (f/'front-style.json').exists():out['front']=True
   (f/'reader.json').write_text(json.dumps(out,ensure_ascii=False,separators=(',',':'))+'\n')
   (f/'records.jsonl').write_text(''.join(json.dumps(r,ensure_ascii=False,separators=(',',':'))+'\n' for r in rows))
   return k,{'file':m[1],'sha256':hashlib.sha256(raw).hexdigest(),'records':len(rows),'folios':len(set(str(x['page']) for r in rows for x in r['body'] if x.get('page'))),'notes':sum(len(r['notes']) for r in rows)}

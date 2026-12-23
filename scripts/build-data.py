@@ -50,6 +50,10 @@ for folder in sorted((C/'books').glob('*/')):
    if m['kind']=='chapters':url=f'/{id}/{r["n"]}'
    if m['kind']=='document':url=f'/{id}?page={r["anchor"]}'
    index(card['name'],label,url,{k:r[k] for k in ('paras','notes','body','title','biur') if k in r})
+ if (folder/'front-source.jsonl').exists():
+  for a in lines(folder/'front-source.jsonl'):
+   from urllib.parse import urlencode
+   index(card['name'],a['title'],f'/{id}?'+urlencode({'front':a['id']}),a.get('rows',[]))
  if (folder/'supplements.jsonl').exists():
   for a in lines(folder/'supplements.jsonl'):
    k=a['kind'];n=a['page'];url=f'/{id}/facsimiles?page={n}' if k=='facsimiles' else f'/{id}?{k}={n}'
