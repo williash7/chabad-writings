@@ -30,7 +30,7 @@ export function PageReader({book,card,bookLinks,loadNoteLinks}:{book:Book;card:C
   <Group heading label={<>{row.sec} · {row.pg}</>}><p className="chs-nav">{i>0?<button type="button" className="file-button is-compact" data-variant="secondary" onClick={()=>go(i-1)}>הקודם</button>:<span/>}{i<list.length-1?<button type="button" className="file-button is-compact" data-variant="secondary" onClick={()=>go(i+1)}>הבא</button>:<span/>}</p><Callout title="לקריאה, פתחו את הסריקה המקורית">{book.reader.proof}. ה־OCR עשוי להיות משובש. <a href={scanHref} target="_blank" rel="noopener noreferrer">{book.reader.scanPageLabel} {row.scanPage}</a>. {row.edition}.</Callout>
   <details className="chs-ocr-fallback" key={i}><summary>הצגת טקסט OCR משובש (לא מוגה)</summary>{body}</details>
   {notes.length>0&&<details key={'notes-'+i} id="page-notes"><summary>כל הערות העמוד ({notes.length})</summary><ul className="pilot-notes raw-note-labels">{notes.map((v:string,j:number)=><li id={`page-note-${j}`} tabIndex={-1} key={j}><RichNote text={v}/></li>)}</ul></details>}
-  </Group></>;
+  </Group>{book.reader.bottomCallout&&<Callout title={book.reader.bottomCallout[0]}>{book.reader.bottomCallout[1]}</Callout>}</>;
  }
  return <Group heading label={row.heading||<>{row.sec} · {row.pg}</>}>
  {bookLinks}<details className="chs-contents"><summary>תוכן עניינים</summary><label>עמוד <select value={i} onChange={e=>{window.location.hash='#'+pageURL(Number(e.target.value));scroll();}}>{list.map((r,j)=><option key={j} value={j}>{r.sec} · {r.pg}</option>)}</select></label></details>
