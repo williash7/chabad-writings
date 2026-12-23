@@ -23,6 +23,7 @@ async def run(browser,k):
   assert refresh or not (f/'reader.json').exists(),k
   out={'kind':'annotated','folioStyle':'print','legacyPage':True,'source':'עותק הדפוס ששימש את r587','proof':meta['intro'][1],'intro':meta['intro'][0],'sectionTitle':meta['section'],'folioPrefix':k+'-p','archive':m[1],'title':meta['title']}
   if len(meta['rich'])>2 or any(a.get('href') for p in meta['rich'] for a in p):out['introLines']=meta['rich']
+  if "a.kind==='lemma'?'להערת מילות הפתיחה'" in part:out['lemmaAria']=True
   if "p.role==='sectionDivider'?h('div'" in part:out['sectionDividers']=True
   if "u.start==='3'?h('p',{className:'"+k+"-folio-bottom'" in part:out['firstFolioBottom']=True
   if "p.role==='printedTitle'||p.role==='printedTitleRight'?'h2'" in part:out['titleLines']=True
