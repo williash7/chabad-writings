@@ -1,0 +1,76 @@
+{
+  "ormegilot1960": {
+    "screens": 16,
+    "links": 3636,
+    "noteButtons": 2,
+    "pages": 271,
+    "missing": [
+      "unavailable"
+    ],
+    "behavior": [
+      "הקישור אינו מזהה עמוד בכרך הזה. למפתח הכללי",
+      "אין בכרך עמוד דפוס במספר הזה.",
+      "#/ormegilot1960?page=toc4"
+    ]
+  },
+  "orshirhashirimi": {
+    "screens": 16,
+    "links": 4296,
+    "noteButtons": 4,
+    "pages": 378,
+    "missing": [
+      "unavailable",
+      "372"
+    ],
+    "behavior": [
+      "הקישור אינו מזהה עמוד בכרך הזה. למפתח הכללי",
+      "עמוד שעב (372) אינו מופיע בעותק ששימש להכנה.",
+      "#/orshirhashirimi?page=V"
+    ]
+  },
+  "orshirhashirimii": {
+    "screens": 16,
+    "links": 5484,
+    "noteButtons": 4,
+    "pages": 441,
+    "missing": [
+      "unavailable",
+      "516",
+      "517",
+      "806"
+    ],
+    "behavior": [
+      "הקישור אינו מזהה עמוד בכרך הזה. למפתח הכללי",
+      "מספר זה נדפס על שני עמודים. בחרו לפי מספר רצף: 784 או 785.",
+      "#/orshirhashirimii?page=V"
+    ]
+  },
+  "orshirhashirimiii": {
+    "screens": 18,
+    "links": 3106,
+    "noteButtons": 4,
+    "pages": 252,
+    "missing": [
+      "unavailable"
+    ],
+    "behavior": [
+      "הקישור אינו מזהה עמוד בכרך הזה. למפתח הכללי",
+      "אין בכרך עמוד דפוס במספר הזה.",
+      "#/orshirhashirimiii?page=V"
+    ]
+  },
+  "ormarzalinyanim": {
+    "screens": 16,
+    "links": 5047,
+    "noteButtons": 4,
+    "pages": 376,
+    "missing": [
+      "unavailable"
+    ],
+    "behavior": [
+      "הקישור אינו מזהה עמוד בכרך הזה. למפתח הכללי",
+      "אין בכרך עמוד דפוס במספר הזה.",
+      "#/ormarzalinyanim?page=V"
+    ]
+  }
+}

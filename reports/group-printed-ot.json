@@ -1,0 +1,81 @@
+{
+  "ormarzalinyanim": {
+    "url": "https://williash7.github.io/chabad-writings/ormarzalinyanim-9a21bf8c.zip",
+    "archive": "ormarzalinyanim-9a21bf8c.zip",
+    "sha256": "ddf9ee480da08cc69ec84c098558bb5ac0acf1497b3635d0fb02ce41b12fa580",
+    "pages": 376,
+    "recordsSha256": "48de3ebdcf2d04b938d81dc222f3876d9a00b13e3a5418d521d2f00ea0da2841",
+    "records": 376,
+    "missing": [
+      "unavailable"
+    ],
+    "baseSha256": "8b57f47839af390e30e5489f9c7d8fe9ed675932cc79cd3ce9ffa5f84b2e5599",
+    "searchRows": 376,
+    "links": 5047,
+    "noteButtons": 4
+  },
+  "ormegilot1960": {
+    "url": "https://williash7.github.io/chabad-writings/ormegilot1960-d9c433ea.zip",
+    "archive": "ormegilot1960-d9c433ea.zip",
+    "sha256": "3af45e464da4e7972d3bdef4b3d8f0730f3ac54a614596d0ed2fc18888e3be31",
+    "pages": 271,
+    "recordsSha256": "41803d6c26d6247425dadab701b5f412ac460bc19ffef1ffe851be9ed3b242fc",
+    "records": 271,
+    "missing": [
+      "unavailable"
+    ],
+    "baseSha256": "bb56c8de82323de733c8cf96a637c74b7c2088ee3b61c355edee1393d2e83e6d",
+    "searchRows": 271,
+    "links": 3636,
+    "noteButtons": 2
+  },
+  "orshirhashirimi": {
+    "url": "https://williash7.github.io/chabad-writings/orshirhashirimi-2b648943.zip",
+    "archive": "orshirhashirimi-2b648943.zip",
+    "sha256": "44f72a897b381f5ad15053c0f3b90d97615d86045ad0abe583a62c50d5e20e2d",
+    "pages": 378,
+    "recordsSha256": "ff2b2fae6e6f4a4862279859dde92105acb00137737279c3bced3b5c721615e6",
+    "records": 378,
+    "missing": [
+      "unavailable",
+      "372"
+    ],
+    "baseSha256": "04b9b0c4091e0013364f00061db03cce3bb709c147659cdd0781b2d97d1bfa13",
+    "searchRows": 378,
+    "links": 4296,
+    "noteButtons": 4
+  },
+  "orshirhashirimii": {
+    "url": "https://williash7.github.io/chabad-writings/orshirhashirimii-8e67aae0.zip",
+    "archive": "orshirhashirimii-8e67aae0.zip",
+    "sha256": "aaaf83b63a83cb2d92ee8e0dac0a4407a0674b159c685d731d3c2f8fab698deb",
+    "pages": 441,
+    "recordsSha256": "2841b0ff39c896372ac4498fa3d7fe63d4631046fc5f61a5ea5d6b52426aaa97",
+    "records": 441,
+    "missing": [
+      "unavailable",
+      "516",
+      "517",
+      "806"
+    ],
+    "baseSha256": "340da59063f39273d5889a4d97aff531241752d8d82d3607be7f0587feb22678",
+    "searchRows": 441,
+    "links": 5484,
+    "noteButtons": 4
+  },
+  "orshirhashirimiii": {
+    "url": "https://williash7.github.io/chabad-writings/orshirhashirimiii-fef997a8.zip",
+    "archive": "orshirhashirimiii-fef997a8.zip",
+    "sha256": "466026e87a3b8d9cf5f28199172da1ee745200388542fca6f663491419ffbd9a",
+    "pages": 252,
+    "recordsSha256": "bf98f4bc337448460bd57e1c0898cb09bcd2280590e0d82b6d3724479056a83d",
+    "records": 252,
+    "missing": [
+      "unavailable"
+    ],
+    "baseSha256": "ba5cae8f2e15142f3e534e87b649eda25905c8ca9031c487b351fe724b04302f",
+    "searchRows": 252,
+    "links": 3106,
+    "noteButtons": 4
+  }
+}
