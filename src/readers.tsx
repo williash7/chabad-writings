@@ -1,7 +1,7 @@
 import {physicalLabel,printFragments,PrintedApparatus} from './printed-apparatus';
 import React,{useEffect,useState} from 'react';
 import {useLocation} from 'react-router-dom';
-import {Group, Link} from './kit';
+import {Callout,Group, Link} from './kit';
 import {RichNote} from './notes';
 export type Book={id:string;records:any[];[name:string]:any};
 export type Card={id:string;name:string;author:string;available:boolean;countLabel:string;source:string|null;proof:string|null;href:string};
@@ -23,6 +23,15 @@ export function PageReader({book,card,bookLinks,loadNoteLinks}:{book:Book;card:C
  const notes=row.notes??[], noteLabels=new Map<string,number>();notes.forEach((v:any,j:number)=>{if(typeof v==='string'){const m=/^\s*(\d+)[.)]/.exec(v);if(m&&!noteLabels.has(m[1]))noteLabels.set(m[1],j);}});
  const para=(v:string,j:number)=>v.split(/(⟦\d+⟧)/).map((piece,k)=>{const m=/^⟦(\d+)⟧$/.exec(piece);if(!m)return piece; const label=m[1],note=noteLabels.get(label); const supported=note!==undefined&&(row.displayMarks?.includes(label)??true); if(!supported)return <sup className="chs-mark-missing" key={k}>{label}</sup>;return <button type="button" className="chs-mark" key={k} id={`page-marker-${j}-${k}`} aria-label={`הערה ${label}`} aria-expanded={active?.j===j&&active?.k===k} onClick={()=>{getNoteLinks();setActive(active?.j===j&&active?.k===k?null:{j,k,note});}}>{label}</button>;});
  const body=<div className="pilot-body" data-record={i}>{(row.paras??[]).map((v:string,j:number)=><React.Fragment key={j}><p className="chs-body" dir="auto">{para(v,j)}</p>{active?.j===j&&<aside className="chs-inline-note chs-note" aria-label="הערת שוליים" aria-live="polite"><p><RichNote text={notes[active.note]} links={links?.[i]?.[active.note]}/></p></aside>}</React.Fragment>)}</div>;
+ if(book.reader.scanFirst){
+  const sections=[...new Set<string>(list.map(r=>r.sec))]; const scanHref=book.reader.scanPageAnchor?row.scanUrl.split('#')[0]+'#page='+row.scanPage:row.scanUrl;
+  const go=(j:number)=>{window.location.hash='#'+pageURL(j);scroll();};
+  return <><div className="chs-reader-tools"><details className="chs-contents"><summary>תוכן עניינים</summary><div className="chs-jumps"><label>חלק בספר<select value={row.sec} onChange={e=>go(list.findIndex(r=>r.sec===e.target.value))}>{sections.map(s=><option key={s}>{s}</option>)}</select></label><label>עמוד<select value={i} onChange={e=>go(Number(e.target.value))}>{list.map((r,j)=>r.sec===row.sec?<option value={j} key={j}>{r.pg}</option>:null)}</select></label></div></details><p className="chs-dim" data-proof>{book.reader.proof}</p></div>
+  <Group heading label={<>{row.sec} · {row.pg}</>}><p className="chs-nav">{i>0?<button type="button" className="file-button is-compact" data-variant="secondary" onClick={()=>go(i-1)}>הקודם</button>:<span/>}{i<list.length-1?<button type="button" className="file-button is-compact" data-variant="secondary" onClick={()=>go(i+1)}>הבא</button>:<span/>}</p><Callout title="לקריאה, פתחו את הסריקה המקורית">{book.reader.proof}. ה־OCR עשוי להיות משובש. <a href={scanHref} target="_blank" rel="noopener noreferrer">{book.reader.scanPageLabel} {row.scanPage}</a>. {row.edition}.</Callout>
+  <details className="chs-ocr-fallback" key={i}><summary>הצגת טקסט OCR משובש (לא מוגה)</summary>{body}</details>
+  {notes.length>0&&<details key={'notes-'+i} id="page-notes"><summary>כל הערות העמוד ({notes.length})</summary><ul className="pilot-notes raw-note-labels">{notes.map((v:string,j:number)=><li id={`page-note-${j}`} tabIndex={-1} key={j}><RichNote text={v}/></li>)}</ul></details>}
+  </Group></>;
+ }
  return <Group heading label={row.heading||<>{row.sec} · {row.pg}</>}>
  {bookLinks}<details className="chs-contents"><summary>תוכן עניינים</summary><label>עמוד <select value={i} onChange={e=>{window.location.hash='#'+pageURL(Number(e.target.value));scroll();}}>{list.map((r,j)=><option key={j} value={j}>{r.sec} · {r.pg}</option>)}</select></label></details>
  <Steps i={i} len={list.length} url={pageURL}/>

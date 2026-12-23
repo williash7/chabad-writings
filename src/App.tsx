@@ -4,7 +4,7 @@ import {ChapterReader, SectionedReader} from './complex';
 import {DocumentReader} from './document';
 import React,{useEffect,useState} from 'react';
 import {useLocation} from 'react-router-dom';
-import {FileCard,Header,Group,Link,Closing} from './kit';
+import {FileCard,Header,Group,Link,Closing,TextLink} from './kit';
 import {AnnotatedReader,Book,Card,PageReader} from './readers';
 import {Supplements} from './supplements';
 const local=(p:string)=>new URL(p,new URL(import.meta.env.BASE_URL,location.href)).href;
@@ -16,7 +16,7 @@ const transport=(p:string)=>p.endsWith('.jsonl')?p+'.gz':p;
 const hasData=(m:Record<string,string>,p:string)=>!!m[transport(p)];
 export async function load(p:string){const key=transport(p),url=stamped(key,await manifest());if(!p.endsWith('.jsonl'))return json(url);const r=await fetch(url);if(!r.ok||!r.body)throw Error('Missing data '+p);const plain=r.body.pipeThrough(new DecompressionStream('gzip'));return (await new Response(plain).text()).split('\n').filter(Boolean).map(line=>JSON.parse(line));}
 export const sharedData=(name:'data'|'tanya'|'verseidx'|'vl')=>load(`shared/${name}.json`);
-const general='מקורות הטקסט לפי הספר: ספריית פנימי, ספריית חב״ד, סריקות חב״דפדיה ו־HebrewBooks מס׳ 20661 (ביאורי הזהר). המקור המדויק מופיע בעמוד הקריאה. מצב ההגהה מצוין בעמוד הקריאה. הטקסטים אינם מהדורה רשמית; לעיון וללימוד בלבד. הזכויות שמורות לבעליהן.';
+const general=<>מקורות הטקסט לפי הספר: <TextLink href="https://pnimi.org">ספריית פנימי</TextLink>, <TextLink href="https://chabadlibrary.org/books/3601330001">ספריית חב״ד</TextLink>, סריקות חב״דפדיה ו־<TextLink href="https://hebrewbooks.org/20661">HebrewBooks מס׳ 20661 (ביאורי הזהר)</TextLink>. המקור המדויק מופיע בעמוד הקריאה. מצב ההגהה מצוין בעמוד הקריאה. הטקסטים אינם מהדורה רשמית; לעיון וללימוד בלבד. הזכויות שמורות לבעליהן.</>;
 const normalization=(s:string)=>s.normalize('NFKD').replace(/\p{M}/gu,'').replace(/[׳״'\"]/g,'').replace(/[ךםןףץ]/g,c=>({'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'}[c]!)).toLowerCase().match(/[א-תa-z0-9]{2,}/g)??[];
 function Search(){const [q,setQ]=useState(''),[items,setItems]=useState<string[][]>([]),[state,setState]=useState('');const use=useLocation();
  useEffect(()=>{setItems([]);setState('');},[use.pathname]);

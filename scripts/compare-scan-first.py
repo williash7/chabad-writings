@@ -1,0 +1,32 @@
+"""Assert exact archived OCR and exact scan-first UI selection, sources and fallback."""
+from functools import partial
+from hashlib import sha256
+from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
+from pathlib import Path
+from threading import Thread
+from playwright.async_api import async_playwright,expect
+import asyncio,gzip,json,sys
+R=Path(__file__).resolve().parents[1];cache=Path(sys.argv[1]);f=Path(sys.argv[2]);meta=json.loads(f.read_text());out=R/'proof'/f.stem;out.mkdir(parents=True,exist_ok=True)
+class Quiet(SimpleHTTPRequestHandler):
+ def log_message(self,*_):pass
+srv=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=R/'dist'));Thread(target=srv.serve_forever,daemon=True).start();local=f'http://127.0.0.1:{srv.server_port}/#';live='https://williash7.github.io/chabad-writings/#';limit=asyncio.Semaphore(3)
+snap='''()=>{const m=document.querySelector('main'),s=m.querySelector('section'),d=s.querySelector('.chs-ocr-fallback');return {title:m.querySelector('h1').textContent,heading:s.querySelector('h2').innerText,footer:[...m.querySelectorAll('footer a')].map(a=>[a.textContent,a.href]),source:[...s.querySelectorAll('aside a')].map(a=>[a.textContent,a.href]),callout:s.querySelector('aside').innerText,proof:m.querySelector('.chs-reader-tools .chs-dim').textContent,nav:[...s.querySelectorAll('p.chs-nav button,nav.pilot-steps a')].map(n=>n.textContent),open:d.open,summary:d.querySelector('summary').innerText,ocr:[...d.querySelectorAll('.chs-body')].map(x=>x.textContent.trim()),marks:[...d.querySelectorAll('button.chs-mark')].map(b=>[b.textContent,b.getAttribute('aria-label')])};}'''
+async def check(b,k,m):
+ async with limit:
+  ar=(cache/m['file']).read_bytes();assert sha256(ar).hexdigest()==m['sha256'];rs=json.loads(gzip.decompress(ar));data=(R/'content/books'/k/'records.jsonl').read_bytes();assert len(rs)==m['records'] and rs==[json.loads(l) for l in data.split(b'\n') if l];assert gzip.decompress((R/'dist/books'/k/'records.jsonl.gz').read_bytes())==data
+  a=await b.new_page();c=await b.new_page();await a.goto(live+'/'+k,wait_until='domcontentloaded');toc=a.locator('.chs-reader-tools select');await a.locator('.chs-ocr-fallback').wait_for();n=len(rs)
+  for width in (360,1280):
+   for p in (a,c):await p.set_viewport_size({'width':width,'height':880});p.set_default_timeout(10000)
+   for i in (0,n//4,n//2,3*n//4,n-1):
+    r=rs[i];await toc.nth(0).select_option(value=r['sec'],force=True);await toc.nth(1).select_option(value=str(i),force=True);await c.goto(local+'/'+k+'?scan='+str(r['scanPage']),wait_until='domcontentloaded');await expect(c.locator('[data-record]')).to_have_attribute('data-record',str(i));await expect(a.locator('section h2').first).to_have_text(r['sec']+' · '+r['pg']);x,y=await a.evaluate(snap),await c.evaluate(snap);assert not x['open'] and not y['open'];assert x==y,(k,width,i,[(j,str(x[j])[:220],str(y[j])[:220]) for j in x if x[j]!=y[j]]);
+    if i==n//2:
+     for t in (a,c):await t.locator('.chs-ocr-fallback summary').click();await expect(t.locator('.chs-ocr-fallback')).to_have_attribute('open','');await t.locator('.chs-ocr-fallback summary').click()
+    if i in (0,n-1):
+     for t,who in [(a,'live'),(c,'split')]:await t.screenshot(path=str(out/f'{k}-{i}-{width}-{who}.png'),animations='disabled')
+    assert await c.evaluate('document.documentElement.scrollWidth<=innerWidth'),(k,width,i)
+  await a.close();await c.close();print(k,n,'exact, 10 viewport/page comparisons',flush=True);return n
+async def main():
+ async with async_playwright() as w:
+  b=await w.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);reports=await asyncio.gather(*(check(b,k,m) for k,m in meta.items()));await b.close()
+ print(len(reports),'books;',sum(reports),'exact records;',len(reports)*10,'viewport comparisons',flush=True)
+asyncio.run(main())
