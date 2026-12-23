@@ -28,6 +28,23 @@ RENDER=r'''([cls,expected,choices,footer,sections,labels,summary,nav])=>{
   const diff=compare(clone,DOM(expected));if(diff)return ['markup',diff];const foot=compare(xf,DOM(footer));if(foot)return ['footer',foot];return null;
 }'''
 SPECIAL='''([cls,k,expected])=>{const root=document.querySelector('main .'+cls), buttons=[...root.querySelectorAll('button')].filter(b=>!b.closest('.chs-nav,.chs-reader-tools'));const button=buttons[k];if(!button)return ['button missing'];document.activeElement?.blur();button.click();const n=expected.path?.reduce((p,i)=>p?.children[i],root);if(expected.path&&n!==document.activeElement)return ['focus',n?.localName,document.activeElement?.localName];if(expected.highlight?.some(a=>n.getAttribute(a)!==expected.attrs[a]))return ['highlight'];return null;}'''
+FAST=r"""async ([k,q,args,controls])=>{
+ const ready=q=>new Promise((ok,bad)=>{
+   const good=()=>document.querySelector('[data-variant-query='+JSON.stringify(q)+']')?.style.display!=='none'&&!!document.querySelector('[data-variant-query='+JSON.stringify(q)+']');
+   if(good())return ok();const timer=setTimeout(()=>{obs.disconnect();bad(Error('state did not settle: '+q));},8000);
+   const obs=new MutationObserver(()=>{if(good()){clearTimeout(timer);obs.disconnect();ok();}});obs.observe(document.querySelector('main'),{subtree:true,childList:true,attributes:true,attributeFilter:['data-variant-query','style']});
+ });
+ const at=async q=>{location.hash='#/'+k+(q?'?'+q:'');await ready(q);};
+ await at(q);const diff=(RENDER_SOURCE)(args);if(diff)return diff;
+ for(let i=0;i<controls.length;i++){const d=(SPECIAL_SOURCE)([args[0],i,controls[i]]);if(d)return ['control',i,d];}
+ for(const [side,d] of Object.entries(args[7])){
+   await at(q);const b=[...document.querySelectorAll('main .'+args[0]+' p.chs-nav button')].find(x=>x.textContent===(side==='prev'?'הקודם':'הבא'));
+   if(!b)return ['missing nav',side];b.click();await ready(d.query);
+   if(location.hash!=='#/'+k+(d.query?'?'+d.query:''))return ['destination hash',side,location.hash,d.query];
+   if(d.index!==null&&document.querySelectorAll('.chs-jumps select')[1]?.value!==String(d.index))return ['destination index',side,d.index];
+ }
+ return null;
+}""".replace('RENDER_SOURCE',RENDER).replace('SPECIAL_SOURCE',SPECIAL)
 async def at(p,k,q):
  await p.evaluate(QV,[k,q]);await p.locator('[data-variant-query='+json.dumps(q)+']').wait_for(state='attached',timeout=7500)
 async def real(a,k,q,state):
@@ -56,21 +73,18 @@ async def check(ctx,k,m):
  keys={'orbereishitv':['','page=title','page=opening','page=1669','page=1740','page=1938',meta['byIndex'][str(m['rows']-1)]], 'chanukahor':['','page=chanukah','page=1825','page=1842','page=1882','page=1938'],'orvayikra':['','page=opening','page=1','page=ii-opening','page=iii-opening','page=iii-notes-3','page=iv-opening',meta['byIndex'][str(m['rows']-1)],'scan=999']}[k];keys=[q for q in keys if q in states];assert len(keys)>=5
  cutoff=(os.environ.get('VARIANT_VERIFY_LIMIT') or '').split(':');a=None
  async def worker(number,items):
-  p=await ctx.new_page();a=await ctx.new_page() if number==0 and len(cutoff)==1 else None
+  p=await ctx.new_page();a=await ctx.new_page() if number==0 and (len(cutoff)==1 or os.environ.get('VARIANT_SCREENS')=='1') else None
   counts={'states':0,'controls':0,'nav':0,'pairedScreens':0}
   try:
    await p.goto(S+k,wait_until='domcontentloaded',timeout=16000);await p.locator('[data-variant-query]').wait_for(state='attached',timeout=10000);
    if a:await a.goto(L+k,wait_until='commit',timeout=16000)
    for q,s in items:
-    await at(p,k,q);args=[cls,s['markup'],s['choices'],meta['footer'],meta['sections'],meta['labels'],meta['summary'],s['nav']];diff=await p.evaluate(RENDER,args);assert diff is None,(k,q,'split',diff);
-    counts['states']+=1
-    for j,c in enumerate(s['controls']):
-     diff=await p.evaluate(SPECIAL,[cls,j,c]);assert diff is None,(k,q,'control',c,diff);counts['controls']+=1
-    for side,a2 in s['nav'].items():
-     await at(p,k,q);b=p.locator(f'.{cls} p.chs-nav').get_by_text('הקודם' if side=='prev' else 'הבא',exact=True);await b.evaluate('b=>b.click()');await p.locator('[data-variant-query='+json.dumps(a2['query'])+']').wait_for(state='attached',timeout=6000);counts['nav']+=1
+    args=[cls,s['markup'],s['choices'],meta['footer'],meta['sections'],meta['labels'],meta['summary'],s['nav']]
+    diff=await p.evaluate(FAST,[k,q,args,s['controls']]);assert diff is None,(k,q,'split',diff);
+    counts['states']+=1;counts['nav']+=len(s['nav']);counts['controls']+=len(s['controls']);
     if counts['states']%100==0:print(k,number,counts,flush=True)
    if a:
-    if len(cutoff)==1:
+    if len(cutoff)==1 or os.environ.get('VARIANT_SCREENS')=='1':
      for q in keys:
       await at(p,k,q);await shot(p,a,k,q,states[q],cls,meta);counts['pairedScreens']+=2
      await at(p,k,'');c=states['']['choices'];n=max(c['pages'])[0];await p.locator('.chs-contents summary').click();await p.locator('.chs-jumps select').nth(1).select_option(str(n));await p.locator('[data-variant-query='+json.dumps(meta['byIndex'][str(n)])+']').wait_for(state='attached',timeout=6000);assert await p.locator('.chs-contents').get_attribute('open') is not None;
@@ -91,6 +105,8 @@ async def main():
  for k,v in zip(ks,results):
   if isinstance(v,Exception):print(k,flush=True);traceback.print_exception(v)
   else:out[k]=v[1]
- if 'VARIANT_VERIFY_LIMIT' not in os.environ:runtime.write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n')
+ if 'VARIANT_VERIFY_LIMIT' in os.environ:
+  limits=os.environ['VARIANT_VERIFY_LIMIT'].replace(':','-');part=Path(f'/tmp/{slug}-verify-{limits}.json');part.write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n')
+ else:runtime.write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n')
  return int(any(isinstance(x,Exception) for x in results))
 if __name__=='__main__':raise SystemExit(asyncio.run(main()))

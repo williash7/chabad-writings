@@ -1,0 +1,54 @@
+{
+  "orvayikra": {
+    "rows": 1466,
+    "leaves": 41,
+    "states": 3037,
+    "parts": {
+      "1": 1057,
+      "2": 837,
+      "3": 645,
+      "4": 498
+    },
+    "links": 48175,
+    "controls": 26,
+    "nav": 5970,
+    "transientNavigationReads": 5970,
+    "archives": {
+      "orvayikra-C9c6u-Xa.zip": {
+        "url": "https://williash7.github.io/chabad-writings/orvayikra-C9c6u-Xa.zip",
+        "sha256": "9a128f85680febdd04db54b7ac7a92c2ec6a246b43148857384cf32993cf209b",
+        "items": 1466,
+        "gzipBytes": 1560891,
+        "layout": "list"
+      },
+      "orvayikra-i-opening-f7828d71.zip": {
+        "url": "https://williash7.github.io/chabad-writings/orvayikra-i-opening-f7828d71.zip",
+        "sha256": "728a3ecd49fc9af0f9476a2341bb1695e1f9c6ed7cd5fd21233465154fc26be8",
+        "items": 2,
+        "gzipBytes": 10784,
+        "layout": "dict"
+      },
+      "orvayikra-ii-opening-0cd58b24.zip": {
+        "url": "https://williash7.github.io/chabad-writings/orvayikra-ii-opening-0cd58b24.zip",
+        "sha256": "4741b52044f9170682e40172f2d3a6bd806eaf59d19cedcc45160ec8d2125f81",
+        "items": 2,
+        "gzipBytes": 6433,
+        "layout": "dict"
+      },
+      "orvayikra-iii-opening-c8ffd6e6.zip": {
+        "url": "https://williash7.github.io/chabad-writings/orvayikra-iii-opening-c8ffd6e6.zip",
+        "sha256": "3fac63ebadf8bbee787df4b4beda41343b65f3002e3c7977da2301ee0425659b",
+        "items": 2,
+        "gzipBytes": 6868,
+        "layout": "dict"
+      },
+      "orvayikra-iv-opening-fb01c448.zip": {
+        "url": "https://williash7.github.io/chabad-writings/orvayikra-iv-opening-fb01c448.zip",
+        "sha256": "84ba7a6fc6f725691d41c067407059dc5a849c74d4bb1b14712ac8005ed4b16e",
+        "items": 2,
+        "gzipBytes": 4948,
+        "layout": "dict"
+      }
+    }
+  }
+}

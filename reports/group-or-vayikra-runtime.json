@@ -1,0 +1,37 @@
+{
+  "orvayikra": {
+    "states": 3037,
+    "controls": 26,
+    "nav": 5970,
+    "pairedScreens": 18,
+    "ranges": [
+      0,
+      300,
+      880,
+      1460,
+      2020,
+      2580,
+      3037
+    ],
+    "screenPixelDiffPercent": {
+      "orvayikra-default-1280-live.png": 0.0036,
+      "orvayikra-default-360-live.png": 0.0188,
+      "orvayikra-page-1-1280-live.png": 0.0036,
+      "orvayikra-page-1-360-live.png": 0.0127,
+      "orvayikra-page-ii-opening-1280-live.png": 0.0036,
+      "orvayikra-page-ii-opening-360-live.png": 0.0127,
+      "orvayikra-page-iii-notes-3-1280-live.png": 0.0036,
+      "orvayikra-page-iii-notes-3-360-live.png": 0.0127,
+      "orvayikra-page-iii-opening-1280-live.png": 0.0036,
+      "orvayikra-page-iii-opening-360-live.png": 0.0127,
+      "orvayikra-page-iv-1197-1280-live.png": 0.0036,
+      "orvayikra-page-iv-1197-360-live.png": 0.0127,
+      "orvayikra-page-iv-opening-1280-live.png": 0.0036,
+      "orvayikra-page-iv-opening-360-live.png": 0.0127,
+      "orvayikra-page-opening-1280-live.png": 0.0036,
+      "orvayikra-page-opening-360-live.png": 0.0127,
+      "orvayikra-scan-999-1280-live.png": 0.0036,
+      "orvayikra-scan-999-360-live.png": 0.0188
+    }
+  }
+}
