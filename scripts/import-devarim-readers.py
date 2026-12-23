@@ -9,24 +9,25 @@ aliases=json.loads(Path(os.environ['WRITINGS_BODY_ALIASES']).read_text()) if os.
 def dump(v):return json.dumps(v,ensure_ascii=False,separators=(',',':'))+'\n'
 for k in sys.argv[4:]:
  src=rendered/(k+'-routed.json');raw=src.read_bytes();q=json.loads(raw);m=q['meta'];arch=q['archive'];ap=(cache/arch['file']).read_bytes();assert sha256(ap).hexdigest()==arch['sha256'];archrows=json.loads(gzip.decompress(ap));assert len(archrows)==arch['rows'];p=R/'content/books'/k;assert (p/'card.json').is_file() and q['route']=='/'+k
- pid_mode=k=='yahel';source_key='pid' if pid_mode else 'scanPage';archived={str(x[source_key]):x for x in archrows};new=[];seen=set();diff=0;added=[];proof={};css=q['pages'][0]['css']; stylesheet={'css':css} if css else {};images=set(re.findall(rb'@leaf-media/([a-f0-9]{64}\.png)',raw));
+ pid_mode=k in ('yahel','orbereishitiii');get_key=lambda r:r.get('pid',r.get('scanPage')) if pid_mode else r['scanPage'];archived={str(get_key(x)):x for x in archrows};new=[];seen=set();diff=0;added=[];proof={};css=q['pages'][0]['css']; stylesheet={'css':css} if css else {};images=set(re.findall(rb'@leaf-media/([a-f0-9]{64}\.png)',raw));
  if images:(p/'leaf-media').mkdir(exist_ok=True)
  for im in images:
   n=im.decode();f=rendered/n;assert sha256(f.read_bytes()).hexdigest()+'.png'==n;copyfile(f,p/'leaf-media'/n)
  for i,w in enumerate(q['pages']):
   if w['href']:
    v=urlsplit(w['href'][1:]); a=parse_qs(v.query);assert v.path=='/'+k and len(a)==1 and w['href'] not in seen,(k,i,w['href']);param,loc=next(iter(a.items()));assert param in ('page','scan','pid') and len(loc)==1 and re.fullmatch(r'[A-Za-z0-9-]+',loc[0]) and v.query==param+'='+loc[0],(k,i,loc);
-   seen.add(w['href']);key=loc[0] if param=='scan' else str(archrows[i][source_key])
+   seen.add(w['href']);key=loc[0] if param=='scan' else str(get_key(archrows[i]))
   else:
-   assert k in ('ordevarimvi','yahel') and w['hash']=='#/'+k;key=str(archrows[i][source_key])
+   assert k in ('ordevarimvi','yahel') and w['hash']=='#/'+k;key=str(get_key(archrows[i]))
   body=archived.get(key);assert w['css']==css and w['nav']==(['הקודם'] if i else [])+(['הבא'] if i+1<len(q['pages']) else []),(k,i,w['nav']);
   if body is None:added.append(key)
   elif body['paras']!=w['paras'] or body['sec']!=w['sec']:diff+=1
   proof[w['proof']]=proof.get(w['proof'],0)+1
-  count=w['paras']; layout=w['layout']; row={'ordinal':i,'sec':w['sec'],'pg':w['label'],'heading':w['heading'],'proof':w['proof'],source_key:key if pid_mode else int(key),'paras':count,'prefix':w['prefix'],'layout':layout,'bottom':w['bottom'],'ocrOpen':w['open']}
+  count=w['paras']; layout=w['layout']; row={'ordinal':i,'sec':w['sec'],'pg':w['label'],'heading':w['heading'],'proof':w['proof'],('pid' if pid_mode and (k=='yahel' or key.startswith('23803')) else 'scanPage'):key if pid_mode and (k=='yahel' or key.startswith('23803')) else int(key),'paras':count,'prefix':w['prefix'],'layout':layout,'bottom':w['bottom'],'ocrOpen':w['open']}
+  if 'topOverride' in w:row['topOverride']=w['topOverride']
   if w['href']:
    row['legacyQuery']=urlsplit(w['href'][1:]).query
-   if row['legacyQuery'] in aliases.get(k,{}):row['legacyAliases']=[aliases[k][row['legacyQuery']]]
+   if row['legacyQuery'] in aliases.get(k,{}):row['legacyAliases']=a if isinstance(a:=aliases[k][row['legacyQuery']],list) else [a]
   new.append(row)
  assert len(added)==len(q['pages'])-len(archrows),(k,added)
  if pid_mode:assert not diff,(k,diff)

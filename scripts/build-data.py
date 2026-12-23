@@ -63,7 +63,8 @@ for folder in sorted((C/'books').glob('*/')):
    if not a['key'] and a['text'] in indexed:continue
    index(card['name'],a['heading'] or a['title'],f'/{id}/{leaf.stem}'+(f'?page={a["key"]}' if a['key'] else ''),a['text'])
  for q,arr in query_leaves.items():
-  for r in arr:index(card['name'],r['heading'] or r['title'],f'/{id}?{q}={r["key"]}',r['text'])
+  for r in arr:
+   if not r.get('unavailable'):index(card['name'],r['heading'] or r['title'],f'/{id}?{q}={r["key"]}',r['text'])
  if (folder/'legacy-source.jsonl').exists():
   for j,a in enumerate(lines(folder/'legacy-source.jsonl'),1):
    index(card['name']+' · נוסח האתר הקודם',a['sec']+' · '+a['pg'],f'/{id}-legacy?unit={j}',{k:a[k] for k in ('paras','notes','looseNotes') if k in a})

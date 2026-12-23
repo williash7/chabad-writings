@@ -21,7 +21,7 @@ def css_portable(s):
  value=image.sub(extract,s); scrubbed=re.sub(r'''url\(["']?@leaf-media/[a-f0-9]{64}\.png["']?\)''','',value);assert not prohibited_css.search(scrubbed);return value
 
 def query_button(a):
- return bool(re.fullmatch(r'(?:b[146]|nach-i{1,2}|est)-note(?:-\d+)?',a.get('aria-controls','')) or re.fullmatch(r'ot[23]-marker-\d+',a.get('id','')) or 'est-return' in a.get('class','').split() or (a.get('class','') in ('ot2-note-link','ot3-note-link') and re.fullmatch(r'חזרה להפניה להערה \d+',a.get('aria-label',''))))
+ return bool(re.fullmatch(r'(?:b[146]|nach-i{1,2}|est)-note(?:-\d+)?',a.get('aria-controls','')) or re.fullmatch(r'ot[237]-marker-\d+',a.get('id','')) or (a.get('class')=='file-button is-compact' and re.fullmatch(r'חזרה להפניה להערה \d+',a.get('aria-label',''))) or 'est-return' in a.get('class','').split() or (a.get('class','') in ('ot2-note-link','ot3-note-link') and re.fullmatch(r'חזרה (?:להפניה להערה|לסימן הערה) \d+',a.get('aria-label',''))))
 
 def check(v):
  if isinstance(v,str):assert not private.search(v);return

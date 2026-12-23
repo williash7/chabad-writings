@@ -11,11 +11,11 @@ export function CapturedPages({book,media}:{book:Book,media:(n:string)=>string})
  const goRef=useRef(go);goRef.current=go;
  useLayoutEffect(()=>{
   if(!top.current||!after.current||!view.current||!closing.current)return;
-  const make=(x:NodeData)=>element(x,media);const h=book.reader.headerIndex??0;top.current.replaceChildren(...book.reader.top.slice(0,h).map(make));after.current.replaceChildren(...book.reader.top.slice(h).map(make));
+  const make=(x:NodeData)=>element(x,media);const source=r.topOverride??book.reader,h=source.headerIndex??0;top.current.replaceChildren(...source.top.slice(0,h).map(make));after.current.replaceChildren(...source.top.slice(h).map(make));
   if(book.reader.css&&safeStyle(book.reader.css)){const style=document.createElement('style');style.textContent=`@scope ([data-captured-pages]) { ${book.reader.css.replace(trustedMedia,(_,name)=>media(name))} }`;top.current.prepend(style);}
   const nav=document.createElement('p');nav.className='chs-nav';
   const step=(j:number,label:string)=>{const b=document.createElement('button');b.className='file-button is-compact';b.type='button';b.dataset.variant='secondary';b.textContent=label;b.addEventListener('click',()=>goRef.current(j));nav.append(b);};
-  if(i>0)step(i-1,'הקודם');if(i+1<book.records.length)step(i+1,'הבא');
+  if(i>0)step(i-1,'הקודם');else nav.append(document.createElement('span'));if(i+1<book.records.length)step(i+1,'הבא');else nav.append(document.createElement('span'));
   view.current.replaceChildren(make(r.prefix),nav,...r.layout.map(make));const end=r.bottom.map(make);if(book.reader.globalFooter){const foot=make(book.reader.globalFooter) as HTMLElement;foot.setAttribute('data-local-footer','');end.push(foot);}closing.current.replaceChildren(...end);
  },[book,i,r,media]);
  return <div className={book.reader.wrapper} data-captured-pages data-record={i}><div ref={top} style={{display:"contents"}}/>{book.reader.wrapper&&<Header title={book.reader.title}/>}<div ref={after} style={{display:"contents"}}/><div className="chs-reader-tools"><details className="chs-contents"><summary>תוכן עניינים</summary><div className="chs-jumps"><label>{book.reader.toc.labels[0]}<select value={r.sec} onChange={e=>go(book.records.findIndex(z=>z.sec===e.target.value))}>{book.reader.toc.options.map(([k,v]:[string,string])=><option key={k} value={k}>{v}</option>)}</select></label><label>{book.reader.toc.labels[1]}<select value={i} onChange={e=>go(Number(e.target.value))}>{book.records.map((p,j)=>p.sec===r.sec?<option value={j} key={j}>{p.pg}</option>:null)}</select></label></div></details><p className="chs-dim" data-proof>{r.proof}</p></div><section className="kit-group" ref={view}/><div ref={closing}/></div>;
