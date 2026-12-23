@@ -20,8 +20,8 @@ for k in ('lksy12','ornach3','tm3'):
     assert ours==a,(k0,r['page']);
     if k0=='facsimiles':
      file=a['src']; here=P/'content'/file; assert here.read_bytes()==(old/file).read_bytes(),file
-for k in ('torahor','dshalom'):
- assert archive(k)==rows(C/k/'records.jsonl'),k
+assert archive('torahor')==rows(C/'torahor/records.jsonl')
+p=C/'dshalom'; assert archive('dshalom')==[r for part in read(p/'reader.json')['parts'] for r in rows(p/part['records'])]
 assert archive('torahor-cites')==rows(C/'torahor/citations.jsonl')
 for p in read(C/'sa/reader.json')['parts']:
  k=p['id'];assert archive(k)==rows(C/'sa'/p['records']),k; assert archive(k+'-cites')==rows(C/'sa'/p['citations']),k

@@ -1,6 +1,6 @@
 """Build the catalog, asset versions and search from the content directory."""
 from pathlib import Path
-import json,re,shutil,unicodedata
+import gzip,json,re,shutil,unicodedata
 from hashlib import sha256
 from collections import defaultdict
 P=Path(__file__).resolve().parents[1]; C=P/'content';O=P/'public'; O.mkdir(exist_ok=True)
@@ -29,7 +29,12 @@ for folder in sorted((C/'books').glob('*/')):
  id=folder.name; assert re.fullmatch(r'[a-z0-9-]+',id);card=read(folder/'card.json');assert card['id']==id
  reader=folder/'reader.json';card['available']=reader.is_file();cards.append(card)
  if not reader.is_file():continue
- m=read(reader);dest=O/'books'/id;shutil.copytree(folder,dest)
+ m=read(reader);dest=O/'books'/id;shutil.copytree(folder,dest,ignore=shutil.ignore_patterns('*.jsonl'))
+ for file in sorted(folder.rglob('*.jsonl')):
+  target=dest/(file.relative_to(folder).as_posix()+'.gz');target.parent.mkdir(parents=True,exist_ok=True)
+  with target.open('wb') as out:
+   with gzip.GzipFile(filename='',fileobj=out,mode='wb',mtime=0,compresslevel=6) as compressed:
+    with file.open('rb') as original:shutil.copyfileobj(original,compressed)
  sources=[(a['id'],folder/a['records']) for a in (m.get('parts',[]) if m['kind']=='sectioned' else [])] or [(None,folder/'records.jsonl')]
  for part,file in sources:
   for i,r in enumerate(lines(file)):
@@ -45,7 +50,9 @@ for folder in sorted((C/'books').glob('*/')):
    k=a['kind'];n=a['page'];url=f'/{id}/facsimiles?page={n}' if k=='facsimiles' else f'/{id}?{k}={n}'
    index(card['name'],a.get('title') or a.get('folio') or f'PDF {n}',url,a)
 put(O/'catalog.json',sorted(cards,key=lambda c:c['order']))
-put(O/'search/meta.json',{'pages':pages,'shards':sorted(shards)})
+chunk=128; (O/'search/pages').mkdir()
+put(O/'search/index.json',{'pageChunkSize':chunk,'shards':sorted(shards)})
+for i in range(0,len(pages),chunk):put(O/f'search/pages/{i//chunk}.json',pages[i:i+chunk])
 for k,v in sorted(shards.items()):put(O/f'search/{k}.json',v)
 manifest={p.relative_to(O).as_posix():sha256(p.read_bytes()).hexdigest()[:20] for p in sorted(O.rglob('*')) if p.is_file() and p.name!='asset-versions.json'}
 put(O/'asset-versions.json',manifest)

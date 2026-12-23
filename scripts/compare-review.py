@@ -15,14 +15,15 @@ get='''()=>{const m=document.querySelector('main'),ps=[...m.querySelectorAll('.c
 with sync_playwright() as pw:
  browser=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);t=browser.new_page(viewport={'width':1280,'height':880});t.set_default_timeout(7000)
  old=browser.new_page(viewport={'width':1280,'height':880});old.set_default_timeout(10000)
- baseline=json.loads((P/'reports/lksy12-live.json').read_text());rows=[json.loads(s) for s in (P/'content/books/lksy12/records.jsonl').read_text().splitlines()];t.goto(local+'/lksy12');t.locator('.chs-body').first.wait_for()
- cases=t.evaluate('''async entries=>{const records=[];for(let i=0;i<entries.length;i++){location.hash='#/lksy12?entry='+entries[i];for(let n=0;document.querySelector('[data-record]')?.dataset.record!==String(i);n++){if(n>35)throw Error('Failed page '+i);await new Promise(requestAnimationFrame);}const m=document.querySelector('main');records.push({text:[...m.querySelectorAll('.chs-body')].map(x=>x.innerText),visible:[...m.querySelectorAll('.chs-body')].map(x=>x.checkVisibility()),notice:[m.querySelector('[data-proof]').innerText],source:[...m.querySelectorAll('[data-source] a')].map(a=>[a.innerText,a.href]),marks:[...m.querySelectorAll('.chs-mark')].map(x=>x.innerText),notes:m.querySelector('#page-notes summary')?.innerText??null,open:m.querySelector('.chs-ocr-normal').open});}return records;}''',list(range(1,len(rows)+1)))
- errors={k:[] for k in ['text','visible','notice','source','marks','notes','open']}
+ baseline=json.loads((P/'reports/lksy12-live.json').read_text());rows=[json.loads(s) for s in (P/'content/books/lksy12/records.jsonl').read_text().splitlines()];assert all('ocrSummary' not in r for r in rows);t.goto(local+'/lksy12');t.locator('.chs-body').first.wait_for()
+ cases=t.evaluate('''async entries=>{const records=[];for(let i=0;i<entries.length;i++){location.hash='#/lksy12?entry='+entries[i];for(let n=0;document.querySelector('[data-record]')?.dataset.record!==String(i);n++){if(n>35)throw Error('Failed page '+i);await new Promise(requestAnimationFrame);}const m=document.querySelector('main');records.push({text:[...m.querySelectorAll('.chs-body')].map(x=>x.innerText),visible:[...m.querySelectorAll('.chs-body')].map(x=>x.checkVisibility()),notice:[m.querySelector('[data-proof]').innerText],source:[...m.querySelectorAll('[data-source] a')].map(a=>[a.innerText,a.href]),marks:[...m.querySelectorAll('.chs-mark')].map(x=>x.innerText),notes:m.querySelector('#page-notes summary')?.innerText??null,ocrLabelVisible:[...m.querySelectorAll('summary')].some(x=>x.textContent.trim()==='הצגת טקסט OCR משובש (לא מוגה)'&&x.checkVisibility({checkVisibilityCSS:true})&&x.getClientRects().length>0),insideDisclosure:!!m.querySelector('[data-record]').closest('details')});}return records;}''',list(range(1,len(rows)+1)))
+ errors={k:[] for k in ['text','visible','notice','source','marks','notes','ocrLabelVisible']}
  for i,(a,b) in enumerate(zip(baseline,cases)):
   for k in errors:
    x,y=a[k],b[k]
    if k=='text':x,y=[t.strip() for t in x],[t.strip() for t in y]
    if x!=y:errors[k].append((i+1,str(x)[:140],str(y)[:140]))
+ assert all(not c['ocrLabelVisible'] and not c['insideDisclosure'] for c in cases)
  print('All 262 LKSY12 live-vs-local records, mismatch counts:', {k:len(v) for k,v in errors.items()},flush=True)
  (O/'lksy12-mismatches.json').write_text(json.dumps(errors,ensure_ascii=False));assert not any(errors.values()),{k:v[:2] for k,v in errors.items()}
  def openat(p,base,route,locator):p.goto(base+route,wait_until='domcontentloaded');p.locator(locator).first.wait_for()
@@ -73,6 +74,11 @@ with sync_playwright() as pw:
    openat(t,local,f'/ornach3?{k}={n}',f'[data-pdf="{n}"]');assert t.locator(f'a[href$="#page={n}"]').count()>=1
   openat(t,local,'/ornach3?leaf=3','[data-part=leaf]');t.locator('article a[href$="/ornach3/facsimiles?page=312"]').click();expect(t.locator('[data-part=facsimiles]')).to_have_attribute('data-pdf','312');t.locator('figure img').evaluate('(i)=>i.decode()');assert t.locator('figure img').evaluate('i=>i.naturalWidth===935&&i.src.includes("?v=")');t.screenshot(path=str(O/f'facsimiles-{width}.png'))
   openat(t,local,'/tm3','[data-unit]');expect(t.locator('[data-unit]')).to_have_attribute('data-unit','tm3-01');t.get_by_role('button',name='להערה *',exact=True).click();expect(t.locator('#tm3-01-n001')).to_be_focused();t.screenshot(path=str(O/f'tm3-{width}.png'))
+  requests.clear();openat(t,local,'/dshalom?part=section-01&entry=15','.chs-body');assert len({u for u in requests if '/dshalom/parts/' in u and '.jsonl.gz?' in u})==1,requests
+  expect(t.get_by_role('link',name='הבא',exact=True)).to_have_attribute('href',re.compile(r'part=section-02&entry=1$'))
+  t.get_by_role('link',name='הבא',exact=True).click();expect(t.get_by_role('heading',name=re.compile('ח"ב'))).to_be_visible();assert len({u for u in requests if '/dshalom/parts/' in u and '.jsonl.gz?' in u})==2,requests
+  openat(t,local,'/dshalom?entry=16','.chs-body');expect(t.get_by_role('heading',name=re.compile('ח"ב'))).to_be_visible()
+  requests.clear();openat(t,local,'/','.chs-book');t.get_by_role('searchbox').fill('להתמסר');t.get_by_role('button',name='חיפוש',exact=True).click();t.get_by_role('link',name=re.compile('תורת מנחם.*ניסן')).first.wait_for();assert any('/search/pages/' in u for u in requests) and not any('/search/meta.json' in u for u in requests),requests
   assert all('?v=' in x for x in requests if any(k in x for k in ('/books/','/search/','/shared/'))),requests
   assert not errs,errs
   print(width,'all sampled live text, notes, links, source/proof, citations and anchors; navigation and asset versioning passed',flush=True)

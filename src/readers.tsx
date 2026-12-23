@@ -27,7 +27,7 @@ export function PageReader({book,card,bookLinks,loadNoteLinks}:{book:Book;card:C
  <Steps i={i} len={list.length} url={pageURL}/>
  <p className="chs-dim" data-proof>{row.proofStatus||book.reader.proof||card.proof}</p>
  {!!row.sourceLinks?.length?<p data-source data-source-name={row.sourceName}>{row.sourceLinks.map(([text,href]:[string,string],i:number)=><React.Fragment key={href}>{i>0?' · ':null}<a href={href} target="_blank" rel="noreferrer">{text}</a></React.Fragment>)}</p>:<p data-source>{book.reader.scanWarning?`${book.reader.scanWarning} `:row.edition||card.source}{row.scanUrl&&<>{!book.reader.scanWarning&&' · '}<a href={book.reader.scanPageAnchor?row.scanUrl.split('#')[0]+'#page='+row.scanPage:row.scanUrl} target="_blank" rel="noreferrer">{book.reader.scanPageLabel?`${book.reader.scanPageLabel} ${row.scanPage}`:'לעמוד בסריקה'}</a>{book.reader.scanWarning&&row.edition&&`. ${row.edition}.`}</>}</p>}
- <details key={i} className="chs-ocr-normal" open={book.reader.bodyMode==='open'}><summary>{row.ocrSummary||'הצגת טקסט OCR משובש (לא מוגה)'}</summary>{body}</details>
+ {book.reader.bodyMode==='direct'?body:<details key={i} className="chs-ocr-normal" open={book.reader.bodyMode==='open'}><summary>הצגת טקסט OCR משובש (לא מוגה)</summary>{body}</details>}
  {notes.length>0&&<details key={'notes-'+i} id="page-notes" onToggle={e=>{if(e.currentTarget.open)getNoteLinks();}}><summary>כל הערות העמוד ({notes.length})</summary><ul className="pilot-notes raw-note-labels">{notes.map((v:string,j:number)=><li id={`page-note-${j}`} tabIndex={-1} key={j}><RichNote text={v} links={links?.[i]?.[j]}/></li>)}</ul></details>}
  </Group>;
 }
