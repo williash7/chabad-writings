@@ -6,10 +6,10 @@ import asyncio,base64,json,os,re,sys,traceback
 from playwright.async_api import async_playwright
 R=Path(__file__).resolve().parents[1]; target=Path(sys.argv[1]); target.mkdir(exist_ok=True); L='https://williash7.github.io/chabad-writings/#'; mp=json.loads((R/'reports/reader-map.json').read_text())['routes']; sem=asyncio.Semaphore(4)
 seeds=json.loads(Path(os.environ['WRITINGS_LEAF_SEEDS']).read_text()) if os.environ.get('WRITINGS_LEAF_SEEDS') else {};books=set(sys.argv[2:]); routes=[k for k in mp if k.split('/')[1] in books and k.count('/')==2 and ':' not in k and (not os.environ.get('LEAF_FILTER') or os.environ['LEAF_FILTER'] in k)]
-read='''()=>{const m=document.querySelector('main'); const nodes=[...m.children].filter(z=>z.localName!=='footer'&&z.localName!=='style'&&!z.classList.contains('chs-back'));const encode=z=>z.nodeType===Node.TEXT_NODE?z.data:z.nodeType===Node.ELEMENT_NODE?[z.localName,Object.fromEntries([...z.attributes].map(a=>[a.name,a.value])),[...z.childNodes].filter(u=>u.nodeType!==Node.COMMENT_NODE&&u.localName!=='style').map(encode)]:null;
+read='''()=>{const m=document.querySelector('main'); const nodes=[...m.children].filter(z=>z.localName!=='footer'&&z.localName!=='style'&&!z.classList.contains('chs-back'));const encode=z=>z.nodeType===Node.TEXT_NODE?z.data:z.nodeType===Node.ELEMENT_NODE?[z.localName,{...Object.fromEntries([...z.attributes].map(a=>[a.name,a.value])),...(z.localName==='select'?{'data-selected-value':z.value}:{})},[...z.childNodes].filter(u=>u.nodeType!==Node.COMMENT_NODE&&u.localName!=='style').map(encode)]:null;
 return {title:m.querySelector('h1')?.innerText, heading:m.querySelector('h2')?.innerText??null, text:nodes.map(x=>x.innerText).join('\\n'), tree:nodes.map(encode), css:[...m.querySelectorAll('style')].map(x=>x.textContent).join('\\n'), links:nodes.flatMap(x=>[...x.querySelectorAll('a')]).map(a=>a.getAttribute('href'))};}'''
-allowed_tags=set('abbr a article aside b bdi bdo br button caption col colgroup dd details div dl dt em figcaption figure h1 h2 h3 h4 h5 header hr i img label li nav ol p section small span strong sub summary sup table tbody td th thead tr u ul'.split())
-allowed_attrs=set('alt aria-current aria-describedby aria-expanded aria-hidden aria-label class colspan disabled height hidden href id lang loading open rel role rowspan scope src style tabindex target title type width dir'.split())
+allowed_tags=set('abbr a article aside b bdi bdo br button caption col colgroup dd details div dl dt em figcaption figure footer h1 h2 h3 h4 h5 header hr i img label li nav ol p section select option small span strong sub summary sup table tbody td th thead tr u ul'.split())
+allowed_attrs=set('alt aria-controls aria-current aria-describedby aria-expanded aria-hidden aria-label class colspan disabled height hidden href id lang loading open rel role rowspan scope src style tabindex target title type width dir value'.split())
 prohibited_css=re.compile(r'(?i)url\s*\(|@import|expression\s*\(|\\|<!--|</style')
 private=re.compile(r'תעתיק[ ]פרטי|לא[ ]לפרסום|BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY')
 
@@ -20,6 +20,9 @@ def extract(match):
 def css_portable(s):
  value=image.sub(extract,s); scrubbed=re.sub(r'''url\(["']?@leaf-media/[a-f0-9]{64}\.png["']?\)''','',value);assert not prohibited_css.search(scrubbed);return value
 
+def query_button(a):
+ return bool(re.fullmatch(r'(?:b[146]|nach-i{1,2}|est)-note(?:-\d+)?',a.get('aria-controls','')) or re.fullmatch(r'ot[23]-marker-\d+',a.get('id','')) or 'est-return' in a.get('class','').split() or (a.get('class','') in ('ot2-note-link','ot3-note-link') and re.fullmatch(r'חזרה להפניה להערה \d+',a.get('aria-label',''))))
+
 def check(v):
  if isinstance(v,str):assert not private.search(v);return
  tag,attrs,kids=v;assert tag in allowed_tags,tag
@@ -29,7 +32,7 @@ def check(v):
    assert tag=='img' and image.fullmatch(x),x[:45];attrs[k]=image.sub(extract,x)
   if k=='href':assert re.match(r'^(#/|https://|#yahel-[A-Za-z0-9*_-]+$)',x) and not re.search(r'[\r\n\t]',x),x
   if k=='style':attrs[k]=css_portable(x)
- if tag=='button':assert re.fullmatch(r'preface-(marker|back)-[0-9]+\*?',attrs.get('id','')) or re.fullmatch(r'(?:להערה |חזרה מהערה )[0-9]+\*?',attrs.get('aria-label','')) or attrs.get('id')=='bam-notes-v-marker' or attrs.get('aria-label')=='חזרה מההערה הכללית',attrs
+ if tag=='button':assert re.fullmatch(r'preface-(marker|back)-[0-9]+\*?',attrs.get('id','')) or re.fullmatch(r'(?:להערה |חזרה מהערה )[0-9]+\*?',attrs.get('aria-label','')) or attrs.get('id')=='bam-notes-v-marker' or attrs.get('aria-label')=='חזרה מההערה הכללית' or query_button(attrs),attrs
  for z in kids:check(z)
 
 def key(url):

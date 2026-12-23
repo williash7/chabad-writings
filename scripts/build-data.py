@@ -31,6 +31,8 @@ for folder in sorted((C/'books').glob('*/')):
  if not reader.is_file():continue
  m=read(reader);leaves=sorted((folder/'leaves').glob('*.jsonl'));
  if leaves:card['localLeaves']=[leaf.stem for leaf in leaves]
+ query_leaves={leaf.stem:lines(leaf) for leaf in sorted((folder/'query-leaves').glob('*.jsonl'))}
+ if query_leaves:card['queryLeaves']={q:[r['key'] for r in arr] for q,arr in query_leaves.items()}
  dest=O/'books'/id;shutil.copytree(folder,dest,ignore=shutil.ignore_patterns('*.jsonl'))
  for file in sorted(folder.rglob('*.jsonl')):
   target=dest/(file.relative_to(folder).as_posix()+'.gz');target.parent.mkdir(parents=True,exist_ok=True)
@@ -60,6 +62,8 @@ for folder in sorted((C/'books').glob('*/')):
   for a in leaf_pages:
    if not a['key'] and a['text'] in indexed:continue
    index(card['name'],a['heading'] or a['title'],f'/{id}/{leaf.stem}'+(f'?page={a["key"]}' if a['key'] else ''),a['text'])
+ for q,arr in query_leaves.items():
+  for r in arr:index(card['name'],r['heading'] or r['title'],f'/{id}?{q}={r["key"]}',r['text'])
  if (folder/'legacy-source.jsonl').exists():
   for j,a in enumerate(lines(folder/'legacy-source.jsonl'),1):
    index(card['name']+' · נוסח האתר הקודם',a['sec']+' · '+a['pg'],f'/{id}-legacy?unit={j}',{k:a[k] for k in ('paras','notes','looseNotes') if k in a})

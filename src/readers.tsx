@@ -5,7 +5,7 @@ import {useLocation} from 'react-router-dom';
 import {Callout,Group, Link} from './kit';
 import {RichNote} from './notes';
 export type Book={id:string;records:any[];[name:string]:any};
-export type Card={id:string;name:string;author:string;available:boolean;countLabel:string;source:string|null;proof:string|null;href:string;localLeaves?:string[]};
+export type Card={id:string;name:string;author:string;available:boolean;countLabel:string;source:string|null;proof:string|null;href:string;localLeaves?:string[];queryLeaves?:Record<string,string[]>};
 export function position(n:number,last:number){return Number.isInteger(n)&&n>=0&&n<last?n:0;}
 const num=(s:string|null)=>s&&/^\d+$/.test(s)?Number(s):NaN;
 const scroll=()=>window.scrollTo(0,0);

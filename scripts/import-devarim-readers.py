@@ -3,8 +3,9 @@ from hashlib import sha256
 from pathlib import Path
 from shutil import copyfile
 from urllib.parse import urlsplit,parse_qs
-import gzip,json,re,sys
+import gzip,json,os,re,sys
 R=Path(__file__).resolve().parents[1];cache=Path(sys.argv[1]);rendered=Path(sys.argv[2]);report=Path(sys.argv[3]);stats={}
+aliases=json.loads(Path(os.environ['WRITINGS_BODY_ALIASES']).read_text()) if os.environ.get('WRITINGS_BODY_ALIASES') else {}
 def dump(v):return json.dumps(v,ensure_ascii=False,separators=(',',':'))+'\n'
 for k in sys.argv[4:]:
  src=rendered/(k+'-routed.json');raw=src.read_bytes();q=json.loads(raw);m=q['meta'];arch=q['archive'];ap=(cache/arch['file']).read_bytes();assert sha256(ap).hexdigest()==arch['sha256'];archrows=json.loads(gzip.decompress(ap));assert len(archrows)==arch['rows'];p=R/'content/books'/k;assert (p/'card.json').is_file() and q['route']=='/'+k
@@ -14,7 +15,8 @@ for k in sys.argv[4:]:
   n=im.decode();f=rendered/n;assert sha256(f.read_bytes()).hexdigest()+'.png'==n;copyfile(f,p/'leaf-media'/n)
  for i,w in enumerate(q['pages']):
   if w['href']:
-   v=urlsplit(w['href'][1:]); a=parse_qs(v.query);loc=a.get('scan',[]);assert v.path=='/'+k and len(a)==1 and len(loc)==1 and loc[0].isdigit() and w['href']=='#'+v.path+'?scan='+loc[0] and w['href'] not in seen,(k,i,w['href']);seen.add(w['href']);key=loc[0]
+   v=urlsplit(w['href'][1:]); a=parse_qs(v.query);assert v.path=='/'+k and len(a)==1 and w['href'] not in seen,(k,i,w['href']);param,loc=next(iter(a.items()));assert param in ('page','scan','pid') and len(loc)==1 and re.fullmatch(r'[A-Za-z0-9-]+',loc[0]) and v.query==param+'='+loc[0],(k,i,loc);
+   seen.add(w['href']);key=loc[0] if param=='scan' else str(archrows[i][source_key])
   else:
    assert k in ('ordevarimvi','yahel') and w['hash']=='#/'+k;key=str(archrows[i][source_key])
   body=archived.get(key);assert w['css']==css and w['nav']==(['הקודם'] if i else [])+(['הבא'] if i+1<len(q['pages']) else []),(k,i,w['nav']);
@@ -22,11 +24,16 @@ for k in sys.argv[4:]:
   elif body['paras']!=w['paras'] or body['sec']!=w['sec']:diff+=1
   proof[w['proof']]=proof.get(w['proof'],0)+1
   count=w['paras']; layout=w['layout']; row={'ordinal':i,'sec':w['sec'],'pg':w['label'],'heading':w['heading'],'proof':w['proof'],source_key:key if pid_mode else int(key),'paras':count,'prefix':w['prefix'],'layout':layout,'bottom':w['bottom'],'ocrOpen':w['open']}
-  if w['href']:row['legacyQuery']='scan='+key
+  if w['href']:
+   row['legacyQuery']=urlsplit(w['href'][1:]).query
+   if row['legacyQuery'] in aliases.get(k,{}):row['legacyAliases']=[aliases[k][row['legacyQuery']]]
   new.append(row)
  assert len(added)==len(q['pages'])-len(archrows),(k,added)
  if pid_mode:assert not diff,(k,diff)
- assert [x[0] for x in m['toc']['options']]==list(dict.fromkeys(z['sec'] for z in new));reader={'kind':'captured-pages','title':m['title'],'top':m['top'],'toc':m['toc'],**stylesheet}
+ assert [x[0] for x in m['toc']['options']]==list(dict.fromkeys(z['sec'] for z in new));reader={'kind':'captured-pages','title':m['title'],'top':m['top'],'toc':m['toc'],**stylesheet};
+ if m.get('headerIndex'):reader['headerIndex']=m['headerIndex']
+ if m.get('initialIndex'):reader['initialIndex']=m['initialIndex']
+ if m.get('wrapper'):assert re.fullmatch(r'[a-z0-9 -]+',m['wrapper']);reader['wrapper']=m['wrapper']
  if k=='ordevarimv':reader['globalFooter']=json.loads((rendered/'footers.json').read_text())['/'+k]
  (p/'reader.json').write_text(dump(reader));(p/'records.jsonl').write_text(''.join(map(dump,new)))
  stats[k]={'archive':arch,'renderedSha256':sha256(raw).hexdigest(),'records':len(new),'effectiveDifferences':diff,'newLegacyScans':added,'legacyScanLinks':len(seen),'proof':proof}
