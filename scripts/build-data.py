@@ -39,6 +39,7 @@ for folder in sorted((C/'books').glob('*/')):
  for part,file in sources:
   for i,r in enumerate(lines(file)):
    label=r.get('pg') or r.get('title') or r.get('label') or str(i+1)
+   label=m.get('citationLabels',{}).get(str(r.get('scanPage')),label)
    if r.get('sec'):label=r['sec']+' · '+label
    url=f'/{id}?entry={i+1}' if not part else f'/{id}?part={part}&entry={i+1}'
    if m.get('legacyPage'):
