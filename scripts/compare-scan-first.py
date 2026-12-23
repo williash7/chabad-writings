@@ -16,18 +16,18 @@ async def check(b,k,m):
   ar=(cache/m['file']).read_bytes();assert sha256(ar).hexdigest()==m['sha256'];rs=json.loads(gzip.decompress(ar));data=(R/'content/books'/k/'records.jsonl').read_bytes();assert len(rs)==m['records'] and rs==[json.loads(l) for l in data.split(b'\n') if l];assert gzip.decompress((R/'dist/books'/k/'records.jsonl.gz').read_bytes())==data
   reader=json.loads((R/'content/books'/k/'reader.json').read_text());
   a=await b.new_page();c=await b.new_page();await a.goto(live+'/'+k,wait_until='domcontentloaded');toc=a.locator('.chs-reader-tools select');await a.locator('.chs-ocr-fallback,.chs-ocr-normal').wait_for();n=len(rs)
-  selected={0,n//4,n//2,3*n//4,n-1}; families=reader.get('openOcrProfile',{}).get('families',{}); labels=reader.get('citationLabels',{});selected.update(i for i,r in enumerate(rs) if str(r['scanPage']) in labels); seen={rs[i].get('source','') for i in selected}
+  selected={0,n//4,n//2,3*n//4,n-1}; families=reader.get('openOcrProfile',{}).get('families',{}); labels=reader.get('citationLabels',{});selected.update(i for i,r in enumerate(rs) if str(r.get('scanPage')) in labels); seen={rs[i].get('source','') for i in selected}
   for family in sorted(set(families)-seen):selected.add(next(i for i,r in enumerate(rs) if r.get('source','')==family))
   for width in (360,1280):
    for p in (a,c):await p.set_viewport_size({'width':width,'height':880});p.set_default_timeout(10000)
    for i in sorted(selected):
-    r=rs[i];await toc.nth(0).select_option(value=r['sec'],force=True);await toc.nth(1).select_option(value=str(i),force=True);await c.goto(local+'/'+k+('?'+'scan='+str(r['scanPage']) if reader['folioMode']=='scan' else '?entry='+str(i+1)),wait_until='domcontentloaded');await expect(c.locator('[data-record]')).to_have_attribute('data-record',str(i));await expect(a.locator('section h2').first).to_have_text(r['sec']+' · '+labels.get(str(r['scanPage']),r['pg']));x,y=await a.evaluate(snap),await c.evaluate(snap);assert x['open']==bool(reader.get('openOcrProfile'))==y['open'];
+    r=rs[i];await toc.nth(0).select_option(value=r['sec'],force=True);await toc.nth(1).select_option(value=str(i),force=True);await c.goto(local+'/'+k+('?'+'scan='+str(r.get('scanPage')) if reader['folioMode']=='scan' else '?pid='+r['pid'] if reader['folioMode']=='pid' else '?entry='+str(i+1)),wait_until='domcontentloaded');await expect(c.locator('[data-record]')).to_have_attribute('data-record',str(i));await expect(a.locator('section h2').first).to_have_text(r['sec']+' · '+labels.get(str(r.get('scanPage')),r['pg']));x,y=await a.evaluate(snap),await c.evaluate(snap);assert x['open']==bool(reader.get('openOcrProfile'))==y['open'];
     if x['toc']!=y['toc']:
      print(k,i,'toc',[(u[0],v[0],len(u[1]),len(v[1]),[(p,q) for p,q in zip(u[1],v[1]) if p!=q][:8]) for u,v in zip(x['toc'],y['toc'])],flush=True)
     assert x==y,(k,width,i,[(j,str(x[j])[:400],str(y[j])[:400]) for j in x if x[j]!=y[j]]);
     if i==n//2 and not reader.get('openOcrProfile'):
      for t in (a,c):await t.locator('.chs-ocr-fallback summary').click();await expect(t.locator('.chs-ocr-fallback')).to_have_attribute('open','');await t.locator('.chs-ocr-fallback summary').click()
-    if i in (0,n-1) or str(r["scanPage"]) in labels:
+    if i in (0,n-1) or str(r.get("scanPage")) in labels:
      for t,who in [(a,'live'),(c,'split')]:await t.screenshot(path=str(out/f'{k}-{i}-{width}-{who}.png'),animations='disabled')
     assert await c.evaluate('document.documentElement.scrollWidth<=innerWidth'),(k,width,i)
   await a.close();await c.close();print(k,n,f'exact, {2*len(selected)} viewport/page comparisons',flush=True);return n,2*len(selected)

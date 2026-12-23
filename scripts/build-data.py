@@ -48,6 +48,7 @@ for folder in sorted((C/'books').glob('*/')):
     if special:params['part']=special
     url=f'/{id}?'+urlencode(params)
    if m.get('folioMode')=='scan':url=f'/{id}?scan={r["scanPage"]}'
+   if m.get('folioMode')=='pid':url=f'/{id}?pid={r["pid"]}'
    if m['kind']=='chapters':url=f'/{id}/{r["n"]}'
    if m['kind']=='document':url=f'/{id}?page={r["anchor"]}'
    index(card['name'],label,url,{k:r[k] for k in ('paras','notes','body','title','biur') if k in r})

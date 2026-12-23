@@ -15,9 +15,9 @@ export function focusId(id:string,open?:string){
 function Steps({i,len,url}:{i:number;len:number;url:(i:number)=>string}){return <nav className="pilot-steps" aria-label="מעבר בין עמודים">
  {i>0?<Link className="file-button is-compact" data-variant="secondary" to={url(i-1)} onClick={scroll}>הקודם</Link>:<span/>}{i<len-1?<Link className="file-button is-compact" data-variant="secondary" to={url(i+1)} onClick={scroll}>הבא</Link>:<span/>}</nav>;}
 export function PageReader({book,card,bookLinks,loadNoteLinks}:{book:Book;card:Card;bookLinks?:React.ReactNode;loadNoteLinks?:()=>Promise<any>}){
- const {search}=useLocation();const query=new URLSearchParams(search),id=book.id,scan=book.reader.folioMode==='scan';const list=book.records;
- const selected=scan&&query.getAll('scan').length===1?list.findIndex(r=>r.scanPage===num(query.get('scan'))):scan&&query.getAll('pid').length===1?list.findIndex(r=>r.pid&&r.pid===query.get('pid')):num(query.get('entry'))-1;
- const i=position(selected,list.length), row=list[i]; const pageURL=(n:number)=>`/${id}?${scan?'scan='+list[n].scanPage:'entry='+(n+1)}`;
+ const {search}=useLocation();const query=new URLSearchParams(search),id=book.id,scan=book.reader.folioMode==='scan',pid=book.reader.folioMode==='pid';const list=book.records;
+ const selected=pid&&query.has('pid')?(query.getAll('pid').length===1&&!query.has('scan')?list.findIndex(r=>r.pid===query.get('pid')):-1):scan&&query.getAll('scan').length===1?list.findIndex(r=>r.scanPage===num(query.get('scan'))):scan&&query.getAll('pid').length===1?list.findIndex(r=>r.pid&&r.pid===query.get('pid')):num(query.get('entry'))-1;
+ const i=position(selected,list.length), row=list[i]; const pageURL=(n:number)=>`/${id}?${scan?'scan='+list[n].scanPage:pid?'pid='+list[n].pid:'entry='+(n+1)}`;
  const [active,setActive]=useState<{j:number;k:number;note:number}|null>(null);useEffect(()=>setActive(null),[i]);
  const [links,setLinks]=useState<any>();const getNoteLinks=()=>{if(!links&&loadNoteLinks)loadNoteLinks().then(setLinks).catch(()=>{});};
  const notes=row.notes??[], noteLabels=new Map<string,number>();notes.forEach((v:any,j:number)=>{if(typeof v==='string'){const m=/^\s*(\d+)[.)]/.exec(v);if(m&&!noteLabels.has(m[1]))noteLabels.set(m[1],j);}});
@@ -26,15 +26,18 @@ export function PageReader({book,card,bookLinks,loadNoteLinks}:{book:Book;card:C
  if(book.reader.scanFirst||book.reader.openOcrProfile){
   const sections=[...new Set<string>(list.map(r=>r.sec))]; const scanHref=book.reader.scanPageAnchor?row.scanUrl.split('#')[0]+'#page='+row.scanPage:row.scanUrl;
   const label=(r:any)=>book.reader.citationLabels?.[r.scanPage]??r.pg;
-  const profile=book.reader.openOcrProfile,openLine=profile&&(profile.families?profile.families[row.source??'']:profile.alternative&&row.source!==profile.primaryKey?profile.alternative:profile.primary);
+  const profile=book.reader.openOcrProfile,hasOpen=!!profile,openLine=profile&&!profile.segments&&(profile.families?profile.families[row.source??'']:profile.alternative&&row.source!==profile.primaryKey?profile.alternative:profile.primary);
+  const override=book.reader.scanOverrides?.[row.scanPage],sourceSegments=override?.segments??profile?.segments,bottom=override?.bottomCallout??book.reader.bottomCallout;
+  const sourceToken=(v:string)=>v.replace('{scan}',String(row.scanPage)).replace('{pid}',String(row.pid));
   const go=(j:number)=>{window.location.hash='#'+pageURL(j);scroll();};
   return <><div className="chs-reader-tools"><details className="chs-contents"><summary>תוכן עניינים</summary><div className="chs-jumps"><label>חלק בספר<select value={row.sec} onChange={e=>go(list.findIndex(r=>r.sec===e.target.value))}>{sections.map(s=><option key={s}>{s}</option>)}</select></label><label>עמוד<select value={i} onChange={e=>go(Number(e.target.value))}>{list.map((r,j)=>r.sec===row.sec?<option value={j} key={j}>{label(r)}</option>:null)}</select></label></div></details><p className="chs-dim" data-proof>{book.reader.proof}</p></div>
-  <Group heading label={<>{row.sec} · {label(row)}</>}><p className="chs-nav">{i>0?<button type="button" className="file-button is-compact" data-variant="secondary" onClick={()=>go(i-1)}>הקודם</button>:<span/>}{i<list.length-1?<button type="button" className="file-button is-compact" data-variant="secondary" onClick={()=>go(i+1)}>הבא</button>:<span/>}</p>{!openLine&&<Callout title="לקריאה, פתחו את הסריקה המקורית">{book.reader.proof}. ה־OCR עשוי להיות משובש. <a href={scanHref} target="_blank" rel="noopener noreferrer">{book.reader.scanPageLabel} {row.scanPage}</a>. {row.edition}.</Callout>}
+  <Group heading label={<>{row.sec} · {label(row)}</>}><p className="chs-nav">{i>0?<button type="button" className="file-button is-compact" data-variant="secondary" onClick={()=>go(i-1)}>הקודם</button>:<span/>}{i<list.length-1?<button type="button" className="file-button is-compact" data-variant="secondary" onClick={()=>go(i+1)}>הבא</button>:<span/>}</p>{!hasOpen&&<Callout title="לקריאה, פתחו את הסריקה המקורית">{book.reader.proof}. ה־OCR עשוי להיות משובש. <a href={scanHref} target="_blank" rel="noopener noreferrer">{book.reader.scanPageLabel} {row.scanPage}</a>. {row.edition}.</Callout>}
   {book.reader.scanPermalink&&<p><Link className="chs-link" to={pageURL(i)}>קישור קבוע לעמוד</Link></p>}
-  <details className={openLine?"chs-ocr-normal":"chs-ocr-fallback"} open={!!openLine||undefined} key={i}><summary hidden={!!openLine}>הצגת טקסט OCR משובש (לא מוגה)</summary>{body}</details>
+  <details className={hasOpen?"chs-ocr-normal":"chs-ocr-fallback"} open={hasOpen||undefined} key={i}><summary hidden={hasOpen}>הצגת טקסט OCR משובש (לא מוגה)</summary>{body}</details>
+  {sourceSegments&&<p className="kit-p">{sourceSegments.map((a:string|[string,string],j:number)=>typeof a==='string'?sourceToken(a):<a key={j} href={sourceToken(a[1])} target="_blank" rel="noopener noreferrer">{sourceToken(a[0])}</a>)}</p>}
   {openLine&&<p className="kit-p">{openLine[0].replace('{page}',row.pg).replace('{scan}',String(row.scanPage))}<a href={openLine[2].replace('{scan}',String(row.scanPage))} target="_blank" rel="noopener noreferrer">{openLine[1]}</a>{openLine[3]}</p>}
   {notes.length>0&&<details key={'notes-'+i} id="page-notes"><summary>כל הערות העמוד ({notes.length})</summary><ul className="pilot-notes raw-note-labels">{notes.map((v:string,j:number)=><li id={`page-note-${j}`} tabIndex={-1} key={j}><RichNote text={v}/></li>)}</ul></details>}
-  </Group>{book.reader.bottomCallout&&<Callout title={book.reader.bottomCallout[0]}>{book.reader.bottomCallout[1]}</Callout>}</>;
+  </Group>{bottom&&<Callout title={bottom[0]}>{bottom[1]}</Callout>}</>;
  }
  return <Group heading label={row.heading||<>{row.sec} · {row.pg}</>}>
  {bookLinks}<details className="chs-contents"><summary>תוכן עניינים</summary><label>עמוד <select value={i} onChange={e=>{window.location.hash='#'+pageURL(Number(e.target.value));scroll();}}>{list.map((r,j)=><option key={j} value={j}>{r.sec} · {r.pg}</option>)}</select></label></details>
