@@ -1,0 +1,52 @@
+"""Build the catalog, asset versions and search from the content directory."""
+from pathlib import Path
+import json,re,shutil,unicodedata
+from hashlib import sha256
+from collections import defaultdict
+P=Path(__file__).resolve().parents[1]; C=P/'content';O=P/'public'; O.mkdir(exist_ok=True)
+if (O/'books').exists():shutil.rmtree(O/'books')
+if (O/'shared').exists():shutil.rmtree(O/'shared')
+if (O/'search').exists():shutil.rmtree(O/'search')
+shutil.copytree(C/'shared',O/'shared'); (O/'books').mkdir();(O/'search').mkdir()
+def put(p,x):p.write_text(json.dumps(x,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf8')
+def read(p):return json.loads(p.read_text(encoding='utf8'))
+def lines(p):return [json.loads(l) for l in p.read_text(encoding='utf8').splitlines() if l]
+trans=str.maketrans('ךםןףץ','כמנפצ')
+def words(s):
+ s=''.join(c for c in unicodedata.normalize('NFKD',s) if not unicodedata.combining(c));return re.findall(r'[א-תa-z0-9]{2,}',re.sub('[׳״\'\"]','',s).translate(trans).lower())
+def texts(x):
+ if isinstance(x,str):yield x
+ if isinstance(x,list):
+  for a in x:yield from texts(a)
+ if isinstance(x,dict):
+  for k,v in x.items():
+   if k not in {'id','to','back','src','scanUrl','scanPage','sourceLinks','pid','n','edition','kind','label','role'}:yield from texts(v)
+shards=defaultdict(lambda:defaultdict(list));pages=[];cards=[]
+def index(caption,label,url,obj):
+ i=len(pages);pages.append([caption,label,url]);
+ for word in sorted(set(words(' '.join(texts(obj))))):shards[f'{ord(word[0]):x}'][word].append(i)
+for folder in sorted((C/'books').glob('*/')):
+ id=folder.name; assert re.fullmatch(r'[a-z0-9-]+',id);card=read(folder/'card.json');assert card['id']==id
+ reader=folder/'reader.json';card['available']=reader.is_file();cards.append(card)
+ if not reader.is_file():continue
+ m=read(reader);dest=O/'books'/id;shutil.copytree(folder,dest)
+ sources=[(a['id'],folder/a['records']) for a in (m.get('parts',[]) if m['kind']=='sectioned' else [])] or [(None,folder/'records.jsonl')]
+ for part,file in sources:
+  for i,r in enumerate(lines(file)):
+   label=r.get('pg') or r.get('title') or r.get('label') or str(i+1)
+   if r.get('sec'):label=r['sec']+' · '+label
+   url=f'/{id}?entry={i+1}' if not part else f'/{id}?part={part}&entry={i+1}'
+   if m.get('folioMode')=='scan':url=f'/{id}?scan={r["scanPage"]}'
+   if m['kind']=='chapters':url=f'/{id}/{r["n"]}'
+   if m['kind']=='document':url=f'/{id}?page={r["anchor"]}'
+   index(card['name'],label,url,{k:r[k] for k in ('paras','notes','body','title','biur') if k in r})
+ if (folder/'supplements.jsonl').exists():
+  for a in lines(folder/'supplements.jsonl'):
+   k=a['kind'];n=a['page'];url=f'/{id}/facsimiles?page={n}' if k=='facsimiles' else f'/{id}?{k}={n}'
+   index(card['name'],a.get('title') or a.get('folio') or f'PDF {n}',url,a)
+put(O/'catalog.json',sorted(cards,key=lambda c:c['order']))
+put(O/'search/meta.json',{'pages':pages,'shards':sorted(shards)})
+for k,v in sorted(shards.items()):put(O/f'search/{k}.json',v)
+manifest={p.relative_to(O).as_posix():sha256(p.read_bytes()).hexdigest()[:20] for p in sorted(O.rglob('*')) if p.is_file() and p.name!='asset-versions.json'}
+put(O/'asset-versions.json',manifest)
+print(f'{len(cards)} cards; {sum(c["available"] for c in cards)} local books; {len(pages)} search destinations; {len(shards)} search shards')

@@ -1,0 +1,114 @@
+{
+  "kind": "supplements",
+  "folioMode": "scan",
+  "bodyMode": "disclosure",
+  "source": "קה״ת, ברוקלין, תשמ״ז (דף זכויות: 1986); סריקת HebrewBooks בחב״דפדיה",
+  "proof": "טקסט לא מוגה",
+  "archive": "ornach3-DLTa6FIS.zip",
+  "navigation": [
+    {
+      "key": "leaf",
+      "page": 1,
+      "label": "שער הכרך"
+    },
+    {
+      "key": "leaf",
+      "page": 3,
+      "label": "מפתח כללי"
+    },
+    {
+      "key": "leaf",
+      "page": 4,
+      "label": "פתח דבר III"
+    },
+    {
+      "key": "leaf",
+      "page": 5,
+      "label": "לוח המפתחות V"
+    },
+    {
+      "key": "leaf",
+      "page": 6,
+      "label": "לוח המפתחות VI"
+    },
+    {
+      "key": "leaf",
+      "page": 7,
+      "label": "אור התורה"
+    },
+    {
+      "key": "scan",
+      "page": 8,
+      "label": "גוף הכרך"
+    },
+    {
+      "key": "rear",
+      "page": 247,
+      "label": "מפתח ענינים"
+    },
+    {
+      "key": "catalog",
+      "page": 271,
+      "label": "רשימת המאמרים"
+    },
+    {
+      "key": "facsimiles",
+      "page": 312,
+      "label": "פקסימיליות"
+    }
+  ],
+  "facsimileDefault": 312,
+  "facsimileReturn": 3,
+  "scanFirst": 8,
+  "editionLine": "קה״ת, ברוקלין · תשמ״ז (דף זכויות: 1986)",
+  "scanRoot": "https://chabadpedia.co.il/images/4/41/%D7%A0%D7%91%D7%99%D7%90%D7%99%D7%9D_%D7%9B%D7%AA%D7%95%D7%91%D7%99%D7%9D_%D7%92.pdf",
+  "labels": {
+    "rear": "מפתח ענינים",
+    "catalog": "רשימת המאמרים",
+    "unnumbered": "סמל ההוצאה"
+  },
+  "sequence": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "parts": {
+    "leaf": {
+      "columns": [
+        "מאמר",
+        "עמוד"
+      ]
+    },
+    "rear": {
+      "disclaimer": "מראי המקום נשמרו כפי שנקראו בדפוס; הם אינם קישורים לגוף הכרך.",
+      "scanLabel": "עמוד זה בסריקת חב״דפדיה",
+      "picker": "מעבר לעמוד במפתח הענינים"
+    },
+    "catalog": {
+      "columns": [
+        "פסוק",
+        "ד״ה",
+        "כרך",
+        "עמוד"
+      ],
+      "disclaimer": "מראי המקום הם כפי שנקראו בדפוס; הם אינם קישורים לגוף הכרך.",
+      "scanLabel": "עמוד זה בסריקת חב״דפדיה",
+      "picker": "מעבר לעמוד ברשימת המאמרים"
+    }
+  },
+  "photo": {
+    "caption": "פקסימיליא מגוכי״ק אדמו״ר הצ״צ",
+    "description": "תצלום כתב היד מהדפוס. הכיתוב שמתחת לתצלום הוקלד כפי שנדפס.",
+    "emblemDescription": "דף הסיום הלא ממוספר, ובו סמל ההוצאה.",
+    "altPrefix": "תצלום כתב ידו של הצמח צדק, עמוד ",
+    "emblemAlt": "סמל הוצאת ספרים קרני הוד תורה ליובאוויטש"
+  },
+  "supplementFallback": "הפניית חלק הכרך לא זוהתה. מוצג גוף הכרך.",
+  "scanPageAnchor": true,
+  "scanPageLabel": "לסריקה, עמוד PDF",
+  "scanWarning": "טקסט לא מוגה. ה־OCR עשוי להיות משובש."
+}
