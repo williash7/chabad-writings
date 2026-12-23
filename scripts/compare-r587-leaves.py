@@ -10,7 +10,7 @@ R=Path(__file__).resolve().parents[1];reports=Path(sys.argv[1]);routes=json.load
 class Quiet(SimpleHTTPRequestHandler):
  def log_message(self,*a):pass
 srv=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=R/'dist'));Thread(target=srv.serve_forever,daemon=True).start();local=f'http://127.0.0.1:{srv.server_port}/#';live='https://williash7.github.io/chabad-writings/#'
-read='''()=>{let m=document.querySelector('[data-legacy-leaf]');const enc=z=>z.nodeType===Node.TEXT_NODE?z.data:[z.localName,Object.fromEntries([...z.attributes].map(a=>[a.name,a.value])),[...z.childNodes].filter(q=>q.nodeType!==Node.COMMENT_NODE).map(enc)];const n=[...m.children].filter(x=>x.localName!=='style');return {tree:n.map(enc),text:n.map(x=>x.innerText).join('\\n'),heading:m.querySelector('h2')?.innerText??null,title:m.querySelector('h1').innerText}}'''
+read='''()=>{let m=document.querySelector('[data-legacy-leaf]');const enc=z=>z.nodeType===Node.TEXT_NODE?z.data:[z.localName,Object.fromEntries([...z.attributes].map(a=>[a.name,a.value])),[...z.childNodes].filter(q=>q.nodeType!==Node.COMMENT_NODE).map(enc)];const n=[...m.children].filter(x=>x.localName!=='style'&&!x.hasAttribute('data-local-footer'));return {tree:n.map(enc),text:n.map(x=>x.innerText).join('\\n'),heading:m.querySelector('h2')?.innerText??null,title:m.querySelector('h1').innerText}}'''
 media=re.compile(r'https?://[^/]+/books/[^/]+/leaf-media/([a-f0-9]{64}\.png)(\?v=[a-f0-9]+)?')
 def norm(tree):
  if isinstance(tree,str):return tree

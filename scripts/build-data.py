@@ -52,6 +52,7 @@ for folder in sorted((C/'books').glob('*/')):
    if m.get('folioMode')=='scan':url=f'/{id}?scan={r["scanPage"]}'
    if m.get('folioMode')=='pid':url=f'/{id}?pid={r["pid"]}'
    if m['kind']=='chapters':url=f'/{id}/{r["n"]}'
+   if m['kind']=='captured-pages' and r.get('legacyQuery'):url=f'/{id}?'+r['legacyQuery']
    if m['kind']=='document':url=f'/{id}?page={r["anchor"]}'
    index(card['name'],label,url,{k:r[k] for k in ('paras','notes','igNotes','looseNotes','body','title','biur') if k in r})
  for leaf in leaves:

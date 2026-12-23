@@ -5,11 +5,11 @@ from urllib.parse import urlsplit,parse_qs
 import asyncio,base64,json,os,re,sys,traceback
 from playwright.async_api import async_playwright
 R=Path(__file__).resolve().parents[1]; target=Path(sys.argv[1]); target.mkdir(exist_ok=True); L='https://williash7.github.io/chabad-writings/#'; mp=json.loads((R/'reports/reader-map.json').read_text())['routes']; sem=asyncio.Semaphore(4)
-books=set(sys.argv[2:]); routes=[k for k in mp if k.split('/')[1] in books and k.count('/')==2 and ':' not in k and (not os.environ.get('LEAF_FILTER') or os.environ['LEAF_FILTER'] in k)]
+seeds=json.loads(Path(os.environ['WRITINGS_LEAF_SEEDS']).read_text()) if os.environ.get('WRITINGS_LEAF_SEEDS') else {};books=set(sys.argv[2:]); routes=[k for k in mp if k.split('/')[1] in books and k.count('/')==2 and ':' not in k and (not os.environ.get('LEAF_FILTER') or os.environ['LEAF_FILTER'] in k)]
 read='''()=>{const m=document.querySelector('main'); const nodes=[...m.children].filter(z=>z.localName!=='footer'&&z.localName!=='style'&&!z.classList.contains('chs-back'));const encode=z=>z.nodeType===Node.TEXT_NODE?z.data:z.nodeType===Node.ELEMENT_NODE?[z.localName,Object.fromEntries([...z.attributes].map(a=>[a.name,a.value])),[...z.childNodes].filter(u=>u.nodeType!==Node.COMMENT_NODE&&u.localName!=='style').map(encode)]:null;
 return {title:m.querySelector('h1')?.innerText, heading:m.querySelector('h2')?.innerText??null, text:nodes.map(x=>x.innerText).join('\\n'), tree:nodes.map(encode), css:[...m.querySelectorAll('style')].map(x=>x.textContent).join('\\n'), links:nodes.flatMap(x=>[...x.querySelectorAll('a')]).map(a=>a.getAttribute('href'))};}'''
 allowed_tags=set('abbr a article aside b bdi bdo br button caption col colgroup dd details div dl dt em figcaption figure h1 h2 h3 h4 h5 header hr i img label li nav ol p section small span strong sub summary sup table tbody td th thead tr u ul'.split())
-allowed_attrs=set('alt aria-current aria-describedby aria-expanded aria-hidden aria-label class colspan disabled height href id lang loading open rel role rowspan scope src style tabindex target title type width dir'.split())
+allowed_attrs=set('alt aria-current aria-describedby aria-expanded aria-hidden aria-label class colspan disabled height hidden href id lang loading open rel role rowspan scope src style tabindex target title type width dir'.split())
 prohibited_css=re.compile(r'(?i)url\s*\(|@import|expression\s*\(|\\|<!--|</style')
 private=re.compile(r'תעתיק[ ]פרטי|לא[ ]לפרסום|BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY')
 
@@ -36,7 +36,7 @@ def key(url):
 async def one(b,r):
  async with sem:
   p=await b.new_page();await p.goto(L+r,wait_until='domcontentloaded');await p.locator('h1').wait_for(); default=await p.evaluate(read); assert default['title'] and default['heading'],r
-  done={};queue=[''];
+  done={};queue=['',*seeds.get(r,[])];
   while queue:
    primary=queue.pop(0)
    if primary in done:continue
@@ -62,4 +62,4 @@ async def main():
    for k,x in zip(routes,results):
     if isinstance(x,Exception):print(k,type(x).__name__,str(x)[:300]);traceback.print_tb(x.__traceback__)
    sys.exit(1)
-asyncio.run(main())
+if __name__=='__main__':asyncio.run(main())

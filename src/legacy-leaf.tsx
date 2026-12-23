@@ -2,13 +2,13 @@ import {useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {useLocation} from 'react-router-dom';
 import {Link} from './kit';
 
-type NodeData=string|[string,Record<string,string>,NodeData[]];
-type Leaf={key:string,title:string,heading:string,text:string,tree:NodeData[],css:string};
-const tags=new Set('abbr a article aside b bdi bdo br button caption col colgroup dd details div dl dt em figcaption figure h1 h2 h3 h4 h5 header hr i img label li nav ol p section small span strong sub summary sup table tbody td th thead tr u ul'.split(' '));
-const attrs=new Set('alt aria-current aria-describedby aria-expanded aria-hidden aria-label class colspan disabled height href id lang loading open rel role rowspan scope src style tabindex target title type width dir'.split(' '));
-const unsafeCss=/url\s*\(|@import|expression\s*\(|\\|<!--|<\/style/i;
+export type NodeData=string|[string,Record<string,string>,NodeData[]];
+type Leaf={key:string,title:string,heading:string,text:string,tree:NodeData[],css:string,globalFooter?:NodeData};
+const tags=new Set('abbr a article aside b bdi bdo br button caption col colgroup dd details div dl dt em figcaption figure footer h1 h2 h3 h4 h5 header hr i img label li nav ol p section small span strong sub summary sup table tbody td th thead tr u ul'.split(' '));
+const attrs=new Set('alt aria-current aria-describedby aria-expanded aria-hidden aria-label class colspan disabled height hidden href id lang loading open rel role rowspan scope src style tabindex target title type width dir'.split(' '));
+export const unsafeCss=/url\s*\(|@import|expression\s*\(|\\|<!--|<\/style/i;
 const trustedMedia=/@leaf-media\/([a-f0-9]{64}\.png)/g;
-function element(part:NodeData,asset:(p:string)=>string):Node{
+export function element(part:NodeData,asset:(p:string)=>string):Node{
  if(typeof part==='string')return document.createTextNode(part);
  const [tag,properties,children]=part;if(!tags.has(tag))throw Error('Unsupported leaf element');
  const el=document.createElement(tag);
@@ -44,6 +44,7 @@ export function LegacyLeaf({book,leaf,load,manifest,media}:{book:string,leaf:str
   try{
    const nodes=page.tree.map(n=>element(n,name=>media(`books/${book}/leaf-media/${name}`,state.versions)));
    if(page.css&&!unsafeCss.test(page.css)){const style=document.createElement('style');style.textContent=`@scope ([data-legacy-leaf]) { ${page.css} }`;nodes.unshift(style);}
+   if(page.globalFooter){const footer=element(page.globalFooter,()=>'' ) as HTMLElement;footer.setAttribute('data-local-footer','');nodes.push(footer);}
    root.current.replaceChildren(...nodes);window.scrollTo(0,0);
   }catch{setErr(true);}
  },[page,book,media,state]);
