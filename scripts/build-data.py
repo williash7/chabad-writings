@@ -50,6 +50,9 @@ for folder in sorted((C/'books').glob('*/')):
    if m['kind']=='chapters':url=f'/{id}/{r["n"]}'
    if m['kind']=='document':url=f'/{id}?page={r["anchor"]}'
    index(card['name'],label,url,{k:r[k] for k in ('paras','notes','body','title','biur') if k in r})
+ if (folder/'legacy-source.jsonl').exists():
+  for j,a in enumerate(lines(folder/'legacy-source.jsonl'),1):
+   index(card['name']+' · נוסח האתר הקודם',a['sec']+' · '+a['pg'],f'/{id}-legacy?unit={j}',{k:a[k] for k in ('paras','notes','looseNotes') if k in a})
  if (folder/'front-source.jsonl').exists():
   for a in lines(folder/'front-source.jsonl'):
    from urllib.parse import urlencode
