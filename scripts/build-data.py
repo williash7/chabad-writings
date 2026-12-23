@@ -41,6 +41,11 @@ for folder in sorted((C/'books').glob('*/')):
    label=r.get('pg') or r.get('title') or r.get('label') or str(i+1)
    if r.get('sec'):label=r['sec']+' · '+label
    url=f'/{id}?entry={i+1}' if not part else f'/{id}?part={part}&entry={i+1}'
+   if m.get('legacyPage'):
+    from urllib.parse import urlencode
+    params={'page':r['start']}; special=m.get('partForUnit',{}).get(r['id'])
+    if special:params['part']=special
+    url=f'/{id}?'+urlencode(params)
    if m.get('folioMode')=='scan':url=f'/{id}?scan={r["scanPage"]}'
    if m['kind']=='chapters':url=f'/{id}/{r["n"]}'
    if m['kind']=='document':url=f'/{id}?page={r["anchor"]}'

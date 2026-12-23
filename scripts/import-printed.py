@@ -1,0 +1,36 @@
+"""Import one printed-volume group, preserving the exact archived row and note apparatus."""
+import asyncio,gzip,hashlib,json,re,sys,urllib.request
+from pathlib import Path
+from playwright.async_api import async_playwright
+R=Path(__file__).resolve().parents[1];bundle,cache,evidence=map(Path,sys.argv[1:4]); ids=sys.argv[4:]; cache.mkdir(exist_ok=True)
+b=bundle.read_bytes(); assert hashlib.sha256(b).hexdigest()=='ae32fb1efad3bc8370005d66cd669ff7fdc391b098174e9bee17695e8ba53be4'
+source=b.decode(); inventory=json.loads((R/'reports/reader-map.json').read_text());limit=asyncio.Semaphore(4)
+async def run(browser,k):
+ async with limit:
+  route=inventory['routes']['/'+k]['component'];assert re.fullmatch(r'Tm\d+PrintRoute',route)
+  start=source.index('function '+route+'(');end=source.index('\nfunction ',start+10);part=source[start:end]
+  m=re.search(r"Wt\(new URL\('([a-zA-Z0-9.-]+\.zip)',import.meta.url\)",part);assert m,k
+  f=cache/m[1];base='https://williash7.github.io/chabad-writings/'
+  if not f.exists():
+   def get():
+    with urllib.request.urlopen(base+f.name,timeout=18) as r:return r.read()
+   f.write_bytes(await asyncio.to_thread(get))
+  raw=f.read_bytes();rows=json.loads(gzip.decompress(raw));assert isinstance(rows,list) and all(r.get('id') and r.get('body') and isinstance(r['notes'],list) for r in rows)
+  tab=await browser.new_page();await tab.goto(base+'#/'+k,wait_until='domcontentloaded');await tab.locator(f'article.{k}-reading').wait_for(timeout=15000)
+  meta=await tab.evaluate('''k=>{const s=document.querySelector('#'+k+'-picker'),m=s.closest('section'),h=m.querySelector('h2');return {section:h.innerText,intro:[...m.querySelectorAll('p')].map(p=>p.innerText),title:document.querySelector('h1').innerText};}''',k);await tab.close()
+  assert len(meta['intro'])>=2,(k,meta)
+  f=R/'content/books'/k;assert (f/'card.json').is_file(),k
+  assert not (f/'reader.json').exists(),k
+  out={'kind':'annotated','folioStyle':'print','legacyPage':True,'source':'עותק הדפוס ששימש את r587','proof':meta['intro'][1],'intro':meta['intro'][0],'sectionTitle':meta['section'],'folioPrefix':k+'-p','archive':m[1],'title':meta['title']}
+  if "p.blank?'עמוד ריק בדפוס '" not in part:out['folioStyle']='simple-print'
+  if "n.label?h(R.Fragment" in part:out['starLabel']=True
+  if 'const dup=' in part:out['duplicateLabel']=True
+  if "id==='tm20-36'?'&part=telegram'" in part:out['partForUnit']={k+'-36':'telegram'}
+  (f/'reader.json').write_text(json.dumps(out,ensure_ascii=False,separators=(',',':'))+'\n')
+  (f/'records.jsonl').write_text(''.join(json.dumps(r,ensure_ascii=False,separators=(',',':'))+'\n' for r in rows))
+  return k,{'file':m[1],'sha256':hashlib.sha256(raw).hexdigest(),'records':len(rows),'folios':len(set(str(x['page']) for r in rows for x in r['body'] if x.get('page'))),'notes':sum(len(r['notes']) for r in rows)}
+async def main():
+ async with async_playwright() as a:
+  browser=await a.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);res=dict(await asyncio.gather(*(run(browser,k) for k in ids)));await browser.close()
+ evidence.write_text(json.dumps(res,ensure_ascii=False,separators=(',',':'))+'\n');print(res)
+asyncio.run(main())
