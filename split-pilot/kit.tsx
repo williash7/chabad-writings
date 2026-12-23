@@ -1,0 +1,16 @@
+import React from 'react';
+import { HashRouter, Routes, Route, Link as RLink, NavLink as RNavLink } from 'react-router-dom';
+export { Routes, Route };
+export const FileRouter = ({ children }: any) => <HashRouter>{children}</HashRouter>;
+export const FileCard = ({ children, lang, dir }: any) => <main className="kit-card" lang={lang} dir={dir}>{children}</main>;
+export const Header = ({ title, fact, intro }: any) => <header className="kit-header"><h1>{title}</h1>{fact && <p className="kit-fact">{fact}</p>}{intro && <p>{intro}</p>}</header>;
+export const Group = ({ label, heading, children }: any) => <section className="kit-group">{label && (heading ? <h2>{label}</h2> : <h3>{label}</h3>)}{children}</section>;
+export const Paragraph = ({ children }: any) => <p className="kit-p">{children}</p>;
+export const Callout = ({ title, tone, children }: any) => <aside className={`kit-callout kit-${tone || 'note'}`}><strong>{title}</strong><div>{children}</div></aside>;
+export const Closing = ({ children }: any) => <footer className="kit-closing">{children}</footer>;
+export const Facts = ({ items }: any) => <dl className="kit-facts">{items.map((i: any, k: number) => <div key={k}><dt>{i.label}</dt><dd>{i.value}</dd></div>)}</dl>;
+export const Rows = ({ children, numbered }: any) => numbered ? <ol className="kit-rows">{children}</ol> : <div className="kit-rows">{children}</div>;
+export const Row = ({ name, detail, value }: any) => <div className="kit-row"><div className="kit-row-name">{name}</div>{detail && <div className="kit-row-detail">{detail}</div>}{value && <div className="kit-row-value">{value}</div>}</div>;
+export const Link = (p: any) => <RLink {...p} />;
+export const NavLink = (p: any) => <RNavLink {...p} />;
+export const TextLink = ({ href, children }: any) => <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>;

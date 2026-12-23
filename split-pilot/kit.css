@@ -1,0 +1,14 @@
+:root{--ds-page:#fdfcfa;--ds-ink:#1d1b18;--ds-ink-2:#5f5a53;--ds-hairline:#e2ddd5;--ds-sand:#f5f1ec}
+body{font-family:"Frank Ruhl Libre","David Libre",Georgia,"Times New Roman",serif;color:var(--ds-ink);line-height:1.6}
+.kit-card{max-width:820px;margin:0 auto;padding:28px 18px 60px}
+.kit-header h1{font-size:30px;margin:8px 0}.kit-fact{color:var(--ds-ink-2)}
+.kit-group h2{font-size:22px;margin:28px 0 8px}.kit-group h3{font-size:18px}
+.kit-callout{border:1px solid var(--ds-hairline);background:var(--ds-sand);border-radius:10px;padding:12px 16px;margin:14px 0}
+.kit-warning{border-color:#c9a227}
+.kit-facts div{display:flex;gap:12px;border-bottom:1px solid var(--ds-hairline);padding:8px 0}.kit-facts dt{min-width:140px;color:var(--ds-ink-2)}.kit-facts dd{margin:0}
+.kit-row{border-bottom:1px solid var(--ds-hairline);padding:10px 0}.kit-row-name{font-weight:600}.kit-row-detail,.kit-row-value{color:var(--ds-ink-2)}
+.kit-closing{margin-top:40px;border-top:1px solid var(--ds-hairline);padding-top:16px;color:var(--ds-ink-2);font-size:14px}
+a{color:#1d5f8a}
+.file-button{font:inherit;border:1px solid var(--ds-ink);border-radius:999px;padding:4px 12px;background:transparent;color:var(--ds-ink);cursor:pointer;text-decoration:none;display:inline-block}
+.file-button[data-variant=primary]{background:var(--ds-ink);color:#fff}
+.file-button.is-compact{font-size:14px;padding:2px 10px}
