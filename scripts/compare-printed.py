@@ -9,21 +9,26 @@ from urllib.parse import quote
 import gzip,json,sys
 R=Path(__file__).resolve().parents[1];cache=Path(sys.argv[1]);f=Path(sys.argv[2]);meta=json.loads(f.read_text());out=R/'proof'/f.stem;out.mkdir(parents=True,exist_ok=True); data={}
 for k,m in meta.items():
- archive=(cache/m['file']).read_bytes();assert sha256(archive).hexdigest()==m['sha256'];raw=(R/'content/books'/k/'records.jsonl').read_bytes();rs=json.loads(gzip.decompress(archive));assert len(rs)==m['records'] and rs==[json.loads(l) for l in raw.split(b'\n') if l];assert gzip.decompress((R/'dist/books'/k/'records.jsonl.gz').read_bytes())==raw;data[k]=rs
+ archive=(cache/m['file']).read_bytes();assert sha256(archive).hexdigest()==m['sha256'];raw=(R/'content/books'/k/'records.jsonl').read_bytes();rs=json.loads(gzip.decompress(archive));assert len(rs)==m['records'] and rs==[json.loads(l) for l in raw.split(b'\n') if l];assert gzip.decompress((R/'dist/books'/k/'records.jsonl.gz').read_bytes())==raw;data[k]=(rs,json.loads((R/'content/books'/k/'reader.json').read_text()))
 class Quiet(SimpleHTTPRequestHandler):
  def log_message(self,*_):pass
 srv=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=R/'dist'));Thread(target=srv.serve_forever,daemon=True).start();local=f'http://127.0.0.1:{srv.server_port}/#';live='https://williash7.github.io/chabad-writings/#'
-snap='''k=>{const a=document.querySelector('article.printed-reading,article.'+k+'-reading'), pick=document.querySelector('#printed-picker,#'+k+'-picker'), intro=pick.closest('section');return {heading:[...intro.querySelectorAll('h2,p')].filter(x=>!x.querySelector('a[href*=tm1-legacy]')).map(x=>x.innerText),articleHead:a.closest('section').querySelector('h2')?.innerText, nav:[...intro.querySelectorAll('button')].map(b=>[b.innerText,b.disabled]), text:[...a.querySelectorAll('.printed-line,.'+k+'-line')].map(x=>x.innerText), folios:[...a.querySelectorAll('.printed-folio,.'+k+'-folio')].map(x=>[x.id,x.textContent,x.dataset.continued||null]), notes:[...a.querySelectorAll('[data-note-type]')].map(x=>[x.id,x.dataset.noteType,x.dataset.nestedNote||null,x.dataset.continuedFolios||null,[...x.querySelectorAll('p')].map(p=>p.textContent),[...x.querySelectorAll(':scope > span button')].map(b=>b.getAttribute('aria-label'))]),marks:[...a.querySelectorAll('sup button')].map(b=>[b.id,b.textContent,b.getAttribute('aria-label')]), summary:a.querySelector('summary')?.innerText??null};}'''
+snap='''k=>{const a=document.querySelector('article.printed-reading,article.'+k+'-reading'), pick=document.querySelector('#printed-picker,#'+k+'-picker'), intro=pick.closest('section');return {heading:[...intro.querySelectorAll('h2,p')].filter(x=>!x.querySelector('a[href*=tm1-legacy]')).map(x=>x.innerText),articleHead:a.closest('section').querySelector('h2')?.innerText, nav:[...intro.querySelectorAll('button')].map(b=>[b.innerText,b.disabled]), text:[...a.querySelectorAll('.printed-line,.'+k+'-line')].map(x=>x.innerText), separators:[...a.querySelectorAll('[role=separator]')].map(x=>[x.getAttribute('aria-label'),x.textContent]), sources:[...intro.querySelectorAll('p a')].filter(x=>!x.href.includes('tm1-legacy')).map(x=>[x.textContent,x.href]), folios:[...a.querySelectorAll('.printed-folio,.'+k+'-folio')].map(x=>[x.id,x.textContent,x.dataset.continued||null]), notes:[...a.querySelectorAll('[data-note-type]')].map(x=>[x.id,x.dataset.noteType,x.dataset.nestedNote||null,x.dataset.continuedFolios||null,[...x.querySelectorAll('p')].map(p=>p.textContent),[...x.querySelectorAll(':scope > span button')].map(b=>b.getAttribute('aria-label'))]),marks:[...a.querySelectorAll('sup button')].map(b=>[b.id,b.textContent,b.getAttribute('aria-label')]), summary:a.querySelector('summary')?.innerText??null};}'''
 with sync_playwright() as w:
  b=w.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);a=b.new_page();c=b.new_page(); page_count=0
  for width in (360,1280):
   for p in (a,c):p.set_viewport_size({'width':width,'height':880});p.set_default_timeout(8000)
-  for k,records in data.items():
+  for k,(records,reader) in data.items():
    if len(sys.argv)>3 and k not in sys.argv[3:]: continue
    folios=list(dict.fromkeys(str(p['page']) for u in records for p in u['body'] if p.get('page')))
    ids=sorted({0,len(folios)//4,len(folios)//2,3*len(folios)//4,len(folios)-1});assert len(ids)==5
+   part_of=lambda u:u.get('part') or reader.get('partForUnit',{}).get(u['id'])
+   probes=[]
    for i in ids:
-    page=folios[i];route=f'/{k}?page='+quote(page,safe=''); expected=next(u['id'] for u in records if any(str(x.get('page'))==page for x in u['body']));
+    page=folios[i];matches=[u for u in records if any(str(x.get('page'))==page for x in u['body'])]; primary=next((u for u in matches if not part_of(u)),None) if reader.get('telegramMode')=='exclusive' else matches[0]; probes.append((i,page,primary or matches[0],None if primary else part_of(matches[0])))
+   probes += [(None,str(u['start']),u,part_of(u)) for u in records if part_of(u)]
+   for i,page,unit,mode in probes:
+    route=f'/{k}?page='+quote(page,safe='')+('&part='+mode if mode else '');expected=unit['id']
     for p,url,selector,attr in [(a,live,f'article.{k}-reading','data-'+k+'-unit'),(c,local,'article[data-unit]','data-unit')]:
      p.goto(url+route,wait_until='domcontentloaded');expect(p.locator(selector)).to_have_attribute(attr,expected);assert p.locator('[id="'+k+'-p'+page+'"]').count()==1
     x,y=a.evaluate(snap,k),c.evaluate(snap,k)
@@ -50,6 +55,6 @@ with sync_playwright() as w:
        back.click();p.wait_for_function('(ids)=>ids.includes(document.activeElement.id)',arg=[m[0] for m in x['marks']]); targets[-1]+= (p.evaluate('document.activeElement.id'),)
      assert len(targets) in (0,2) and (not targets or targets[0]==targets[1]),(k,page,targets)
     page_count+=1
-   print(k,width,'5 folios, including both endpoints',flush=True)
+   print(k,width,'5 folios, including both endpoints;',len(probes)-5,'extra telegram links',flush=True)
  b.close()
 print(page_count,'viewport-folio comparisons;',sum(m['records'] for m in meta.values()),'exact units;',sum(m['folios'] for m in meta.values()),'distinct within-volume folios;',sum(m['notes'] for m in meta.values()),'notes',flush=True)
