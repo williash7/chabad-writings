@@ -1,0 +1,14 @@
+{
+  "orbereishitv": {
+    "states": 732,
+    "controls": 6,
+    "nav": 1434,
+    "pairedScreens": 12
+  },
+  "chanukahor": {
+    "states": 233,
+    "controls": 88,
+    "nav": 456,
+    "pairedScreens": 12
+  }
+}

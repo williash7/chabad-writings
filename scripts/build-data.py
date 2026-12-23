@@ -56,6 +56,7 @@ for folder in sorted((C/'books').glob('*/')):
    if m['kind']=='chapters':url=f'/{id}/{r["n"]}'
    if m['kind']=='captured-pages' and r.get('legacyQuery'):url=f'/{id}?'+r['legacyQuery']
    if m['kind']=='yiddish-pages':url=f'/read/{r["id"]}'
+   if m['kind']=='variants':url='/'+id+('?' +r['legacyQuery'] if r['legacyQuery'] else '')
    if m['kind']=='siddur':url=f'/{id}?'+('index=' if r['source']['area']=='subject-index' else 'page=')+r['id']
    if m['kind']=='standalone':url=f'/{id}?page={r["id"]}'
    if m['kind']=='document':url=f'/{id}?page={r["anchor"]}'

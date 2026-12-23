@@ -1,0 +1,58 @@
+{
+  "orbereishitv": {
+    "rows": 364,
+    "leaves": 13,
+    "states": 732,
+    "parts": {
+      "1": 732
+    },
+    "links": 19197,
+    "controls": 6,
+    "nav": 1434,
+    "transientNavigationReads": 1434,
+    "archives": {
+      "orbereishitv-BIvruLbz.zip": {
+        "url": "https://williash7.github.io/chabad-writings/orbereishitv-BIvruLbz.zip",
+        "sha256": "4c32892ef97689c26590b8a86efe3487063596271d50971ffd126c3b52d472fc",
+        "items": 364,
+        "gzipBytes": 393311,
+        "layout": "list"
+      },
+      "orbereishitv-opening-c9a1b562.zip": {
+        "url": "https://williash7.github.io/chabad-writings/orbereishitv-opening-c9a1b562.zip",
+        "sha256": "c9a1b562b20f94969a1e8ecb22fb1f9d28c09c2f9bb5300a0a6e19789d5397b5",
+        "items": 2,
+        "gzipBytes": 6049,
+        "layout": "dict"
+      }
+    }
+  },
+  "chanukahor": {
+    "rows": 114,
+    "leaves": 1,
+    "states": 233,
+    "parts": {
+      "1": 233
+    },
+    "links": 1420,
+    "controls": 88,
+    "nav": 456,
+    "transientNavigationReads": 456,
+    "archives": {
+      "chanukahor-DiV0QD3T.zip": {
+        "url": "https://williash7.github.io/chabad-writings/chanukahor-DiV0QD3T.zip",
+        "sha256": "d8f59f17372220783179c6b410124c2b8acbb8cb16b1e4ef747bc69423ba7243",
+        "items": 114,
+        "gzipBytes": 130761,
+        "layout": "list"
+      },
+      "orbereishitv-opening-c9a1b562.zip": {
+        "url": "https://williash7.github.io/chabad-writings/orbereishitv-opening-c9a1b562.zip",
+        "sha256": "c9a1b562b20f94969a1e8ecb22fb1f9d28c09c2f9bb5300a0a6e19789d5397b5",
+        "items": 2,
+        "gzipBytes": 6049,
+        "layout": "dict"
+      }
+    }
+  }
+}
