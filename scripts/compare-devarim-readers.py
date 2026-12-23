@@ -20,7 +20,7 @@ async def one(b,k,w):
   n=len(rows);selected={0,n//4,n//2,3*n//4,n-1};first={}
   for i,p in enumerate(rows):
    first.setdefault(p['proof'],i)
-   if str(p['scanPage']) in w['newLegacyScans']:selected.add(i)
+   if str(p.get('scanPage','')) in w['newLegacyScans']:selected.add(i)
   selected.update(first.values());a=await b.new_page();p=await b.new_page();
   for width in (360,1280):
    for z in (a,p):await z.set_viewport_size({'width':width,'height':900})
@@ -31,7 +31,7 @@ async def one(b,k,w):
      t=a.locator('main .chs-jumps select');await t.nth(0).select_option(value=r['sec'],force=True);await t.nth(1).select_option(value=str(i),force=True)
     await expect(a.locator('section.kit-group h2').first).to_have_text(r['heading']); x,y=await a.evaluate(read),await p.evaluate(read)
     x['links']=[z for z in x['links'] if z[1]!='#/'];assert x==y,(k,width,i,[(z,str(x[z])[:200],str(y[z])[:200]) for z in x if x[z]!=y[z]])
-    if i in (0,n-1) or str(r['scanPage']) in w['newLegacyScans'] or (i in first.values() and i):
+    if i in (0,n-1) or str(r.get('scanPage','')) in w['newLegacyScans'] or (i in first.values() and i):
      for t,who in ((a,'live'),(p,'split')):await t.screenshot(path=str(out/f'{k}-{i}-{width}-{who}.png'),animations='disabled')
     assert await p.evaluate('document.documentElement.scrollWidth<=innerWidth'),(k,i,width,'overflow')
   await a.close();await p.close();print(k,n,'exact routed records',len(selected)*2,'viewport comparisons',flush=True);return n,len(selected)*2

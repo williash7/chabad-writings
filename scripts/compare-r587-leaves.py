@@ -21,7 +21,7 @@ async def one(b,route,data):
   for name in set(re.findall(r'@leaf-media/([a-f0-9]{64}\.png)',staged.read_text())):
    a=(src/'leaf-media'/name).read_bytes();assert sha256(a).hexdigest()+'.png'==name and a==(R/'dist'/f'books/{k}/leaf-media/{name}').read_bytes()
   p=await b.new_page(viewport={'width':360,'height':900}); a=await b.new_page(viewport={'width':360,'height':900}); samples={0,len(rows)-1}
-  tested_note=False
+  tested_note=False;tested_anchor=False
   for i,w in enumerate(rows):
    at=route+('?page='+w['key'] if w['key'] else '');await p.goto(local+at,wait_until='domcontentloaded');await p.locator('[data-legacy-leaf] h1').wait_for(); await expect(p.locator('[data-legacy-leaf]')).to_have_attribute('data-leaf-page',w['key']);o=await p.evaluate(read);
    for f in ('title','heading','text'):assert o[f]==w[f],(route,w['key'],f,str(o[f])[:110],str(w[f])[:110])
@@ -32,6 +32,8 @@ async def one(b,route,data):
    if leaf=='notes' and await p.locator('#bam-notes-v-marker').count():
     await p.locator('#bam-notes-v-marker').click();assert await p.evaluate('document.activeElement.id')=='bam-notes-v-foot'
     await p.get_by_role('button',name='חזרה מההערה הכללית',exact=True).click();assert await p.evaluate('document.activeElement.id')=='bam-notes-v-marker'
+   if not tested_anchor and await p.locator('[data-legacy-leaf] a[href^="#yahel-note-"]').count():
+    link=p.locator('[data-legacy-leaf] a[href^="#yahel-note-"]').first;target=(await link.get_attribute('href'))[1:];before=await p.evaluate('location.hash');await link.click();assert await p.evaluate('document.activeElement.id')==target and await p.evaluate('location.hash')==before;tested_anchor=True
    if i in samples:
     await a.goto(live+at,wait_until='domcontentloaded');await a.locator('main h1').first.wait_for();await expect(a.locator('main h1').first).to_have_text(w['title']);await expect(a.locator('main h2').first).to_have_text(w['heading']);
     for target,who in ((p,'split'),(a,'live')):

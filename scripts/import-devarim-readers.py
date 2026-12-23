@@ -8,7 +8,7 @@ R=Path(__file__).resolve().parents[1];cache=Path(sys.argv[1]);rendered=Path(sys.
 def dump(v):return json.dumps(v,ensure_ascii=False,separators=(',',':'))+'\n'
 for k in sys.argv[4:]:
  src=rendered/(k+'-routed.json');raw=src.read_bytes();q=json.loads(raw);m=q['meta'];arch=q['archive'];ap=(cache/arch['file']).read_bytes();assert sha256(ap).hexdigest()==arch['sha256'];archrows=json.loads(gzip.decompress(ap));assert len(archrows)==arch['rows'];p=R/'content/books'/k;assert (p/'card.json').is_file() and q['route']=='/'+k
- archived={str(x['scanPage']):x for x in archrows};new=[];seen=set();diff=0;added=[];proof={};css=q['pages'][0]['css']; stylesheet={'css':css} if css else {};images=set(re.findall(rb'@leaf-media/([a-f0-9]{64}\.png)',raw));
+ pid_mode=k=='yahel';source_key='pid' if pid_mode else 'scanPage';archived={str(x[source_key]):x for x in archrows};new=[];seen=set();diff=0;added=[];proof={};css=q['pages'][0]['css']; stylesheet={'css':css} if css else {};images=set(re.findall(rb'@leaf-media/([a-f0-9]{64}\.png)',raw));
  if images:(p/'leaf-media').mkdir(exist_ok=True)
  for im in images:
   n=im.decode();f=rendered/n;assert sha256(f.read_bytes()).hexdigest()+'.png'==n;copyfile(f,p/'leaf-media'/n)
@@ -16,15 +16,16 @@ for k in sys.argv[4:]:
   if w['href']:
    v=urlsplit(w['href'][1:]); a=parse_qs(v.query);loc=a.get('scan',[]);assert v.path=='/'+k and len(a)==1 and len(loc)==1 and loc[0].isdigit() and w['href']=='#'+v.path+'?scan='+loc[0] and w['href'] not in seen,(k,i,w['href']);seen.add(w['href']);key=loc[0]
   else:
-   assert k=='ordevarimvi' and w['hash']=='#/'+k;key=str(archrows[i]['scanPage'])
+   assert k in ('ordevarimvi','yahel') and w['hash']=='#/'+k;key=str(archrows[i][source_key])
   body=archived.get(key);assert w['css']==css and w['nav']==(['הקודם'] if i else [])+(['הבא'] if i+1<len(q['pages']) else []),(k,i,w['nav']);
   if body is None:added.append(key)
   elif body['paras']!=w['paras'] or body['sec']!=w['sec']:diff+=1
   proof[w['proof']]=proof.get(w['proof'],0)+1
-  count=w['paras']; layout=w['layout']; row={'ordinal':i,'sec':w['sec'],'pg':w['label'],'heading':w['heading'],'proof':w['proof'],'scanPage':int(key),'paras':count,'prefix':w['prefix'],'layout':layout,'bottom':w['bottom'],'ocrOpen':w['open']}
+  count=w['paras']; layout=w['layout']; row={'ordinal':i,'sec':w['sec'],'pg':w['label'],'heading':w['heading'],'proof':w['proof'],source_key:key if pid_mode else int(key),'paras':count,'prefix':w['prefix'],'layout':layout,'bottom':w['bottom'],'ocrOpen':w['open']}
   if w['href']:row['legacyQuery']='scan='+key
   new.append(row)
  assert len(added)==len(q['pages'])-len(archrows),(k,added)
+ if pid_mode:assert not diff,(k,diff)
  assert [x[0] for x in m['toc']['options']]==list(dict.fromkeys(z['sec'] for z in new));reader={'kind':'captured-pages','title':m['title'],'top':m['top'],'toc':m['toc'],**stylesheet}
  if k=='ordevarimv':reader['globalFooter']=json.loads((rendered/'footers.json').read_text())['/'+k]
  (p/'reader.json').write_text(dump(reader));(p/'records.jsonl').write_text(''.join(map(dump,new)))

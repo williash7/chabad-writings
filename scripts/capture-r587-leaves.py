@@ -17,6 +17,9 @@ image=re.compile(r'data:image/png;base64,[A-Za-z0-9+/]+={0,2}')
 def extract(match):
  png=base64.b64decode(match.group(0).partition(',')[2],validate=True);assert png.startswith(b'\x89PNG\r\n\x1a\n');name=sha256(png).hexdigest()+'.png';(target/name).write_bytes(png);return '@leaf-media/'+name
 
+def css_portable(s):
+ value=image.sub(extract,s); scrubbed=re.sub(r'''url\(["']?@leaf-media/[a-f0-9]{64}\.png["']?\)''','',value);assert not prohibited_css.search(scrubbed);return value
+
 def check(v):
  if isinstance(v,str):assert not private.search(v);return
  tag,attrs,kids=v;assert tag in allowed_tags,tag
@@ -24,9 +27,8 @@ def check(v):
   assert (k in allowed_attrs or k.startswith('data-')) and not private.search(x),(tag,k)
   if k=='src':
    assert tag=='img' and image.fullmatch(x),x[:45];attrs[k]=image.sub(extract,x)
-  if k=='href':assert re.match(r'^(#/|https://)',x) and not re.search(r'[\r\n\t]',x),x
-  if k=='style':
-   x=image.sub(extract,x);assert not prohibited_css.search(re.sub(r'''url\(["']?@leaf-media/[a-f0-9]{64}\.png["']?\)''', '', x)),(tag,k,x[:150]);attrs[k]=x
+  if k=='href':assert re.match(r'^(#/|https://|#yahel-[A-Za-z0-9*_-]+$)',x) and not re.search(r'[\r\n\t]',x),x
+  if k=='style':attrs[k]=css_portable(x)
  if tag=='button':assert re.fullmatch(r'preface-(marker|back)-[0-9]+\*?',attrs.get('id','')) or re.fullmatch(r'(?:להערה |חזרה מהערה )[0-9]+\*?',attrs.get('aria-label','')) or attrs.get('id')=='bam-notes-v-marker' or attrs.get('aria-label')=='חזרה מההערה הכללית',attrs
  for z in kids:check(z)
 
@@ -35,7 +37,7 @@ def key(url):
 
 async def one(b,r):
  async with sem:
-  p=await b.new_page();await p.goto(L+r,wait_until='domcontentloaded');await p.locator('h1').wait_for(); default=await p.evaluate(read); assert default['title'] and default['heading'],r
+  p=await b.new_page();await p.goto(L+r,wait_until='domcontentloaded');await p.locator('h1').wait_for(); default=await p.evaluate(read); assert default['title'] and (default['heading'] or r.startswith('/yahel/')),r
   done={};queue=['',*seeds.get(r,[])];
   while queue:
    primary=queue.pop(0)
@@ -44,7 +46,8 @@ async def one(b,r):
     await p.evaluate('''async z=>{location.hash='#'+z;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));}''',r+'?page='+primary)
     o=await p.evaluate(read)
    else:o=default
-   assert o['title'] and o['heading'] and not prohibited_css.search(o['css']) and not private.search(o['text']),r
+   assert o['title'] and (o['heading'] or r.startswith('/yahel/')) and not private.search(o['text']),(r,primary)
+   o['css']=css_portable(o['css'])
    for node in o['tree']:check(node)
    done[primary]=o
    for link in o['links']:
