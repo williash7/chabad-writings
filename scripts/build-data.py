@@ -1,6 +1,6 @@
 """Build the catalog, asset versions and search from the content directory."""
 from pathlib import Path
-import gzip,json,re,shutil,unicodedata
+import gzip,html as htmllib,json,re,shutil,unicodedata
 from hashlib import sha256
 from collections import defaultdict
 P=Path(__file__).resolve().parents[1]; C=P/'content';O=P/'public'; O.mkdir(exist_ok=True)
@@ -12,19 +12,49 @@ def put(p,x):p.write_text(json.dumps(x,ensure_ascii=False,separators=(',',':'))+
 def read(p):return json.loads(p.read_text(encoding='utf8'))
 def lines(p):return [json.loads(l) for l in p.read_text(encoding='utf8').splitlines() if l]
 trans=str.maketrans('ךםןףץ','כמנפצ')
+# Inline formatting tags may sit inside a word; replacing them with a space would cut the word in two.
+inline_tags={'em','strong','b','i','u','span','small','sub','sup','mark','abbr','wbr','bdi','code'}
+def visible(s):
+ """Text a reader actually sees: no tags, attributes, styles or hidden blocks."""
+ s=re.sub(r'(?is)<(script|style)\b.*?</\1>',' ',s)
+ s=re.sub(r'(?s)<!--.*?-->',' ',s)
+ s=re.sub(r'(?is)<([a-zA-Z][\w-]*)\b[^>]*\bhidden\b[^>]*>.*?</\1>',' ',s)
+ s=re.sub(r'(?is)<([a-zA-Z][\w-]*)\b[^>]*style="[^"]*(?:display\s*:\s*none|visibility\s*:\s*hidden)[^"]*"[^>]*>.*?</\1>',' ',s)
+ def sep(m):
+  name=m.group(2).lower();before=s[m.start()-1:m.start()];after=s[m.end():m.end()+1]
+  if name in inline_tags and re.match(r'[א-ת]',before or ' ') and re.match(r'[א-ת]',after or ' '):return ''
+  return ' '
+ s=re.sub(r'<(/?)([a-zA-Z][\w-]*)\b[^>]*>',sep,s)
+ return htmllib.unescape(s)
+loading_marks=('טוען את העמוד','טוען את הטקסט','טוען את דפי','טוען את הקטלוג')
+def assert_stored(id,where,obj):
+ s=obj if isinstance(obj,str) else json.dumps(obj,ensure_ascii=False)
+ for mark in loading_marks:
+  assert mark not in s,f'{id} {where}: stored page still holds the loading placeholder {mark!r}'
 def words(s):
- s=''.join(c for c in unicodedata.normalize('NFKD',s) if not unicodedata.combining(c));return re.findall(r'[א-תa-z]{2,}|[0-9]{1,4}',re.sub('[׳״\'\"]','',s).translate(trans).lower())
+ s=''.join(c for c in unicodedata.normalize('NFKD',s) if not unicodedata.combining(c));s=re.sub('[׳״\'\"]','',s).translate(trans).lower()
+ out=[]
+ for run in re.findall(r'[א-תa-z0-9]+',s):
+  if len(run)<2 and not run.isdigit():continue
+  out.append(run)
+  if re.search('[0-9]',run) and re.search('[א-תa-z]',run):out.extend(re.findall(r'[א-תa-z]{2,}|[0-9]{1,4}',run))
+ return out
 def texts(x):
  if isinstance(x,str):yield x
  if isinstance(x,list):
   for a in x:yield from texts(a)
  if isinstance(x,dict):
   for k,v in x.items():
-   if k not in {'id','to','back','src','scanUrl','scanPage','sourceLinks','pid','n','edition','kind','label','role'}:yield from texts(v)
-shards=defaultdict(lambda:defaultdict(list));pages=[];cards=[]
+   if k not in {'id','to','back','src','scanUrl','scanPage','sourceLinks','pid','n','edition','kind','label','role'}:
+    if k=='markup' and isinstance(v,str):yield visible(v)
+    else:yield from texts(v)
+shards=defaultdict(lambda:defaultdict(list));pages=[];cards=[];by_url={}
 def index(caption,label,url,obj):
- i=len(pages);pages.append([caption,label,url]);
- for word in sorted(set(words(' '.join(texts(obj))))):shards[f'{ord(word[0]):x}'][word].append(i)
+ i=by_url.get(url)
+ if i is None:i=len(pages);pages.append([caption,label,url]);by_url[url]=i
+ for word in sorted(set(words(' '.join(texts(obj))))):
+  ids=shards[f'{ord(word[0]):x}'][word]
+  if not ids or ids[-1]!=i:ids.append(i)
 for folder in sorted((C/'books').glob('*/')):
  id=folder.name; assert re.fullmatch(r'[a-z0-9-]+',id);card=read(folder/'card.json');assert card['id']==id
  reader=folder/'reader.json';card['available']=reader.is_file();cards.append(card)
@@ -74,11 +104,13 @@ for folder in sorted((C/'books').glob('*/')):
    index(card['name'],f'{title} · {pg}',f'/{id}?page={quote(pg)}'+('&part='+quote(part) if part else ''),{'t':texts_by_row[n]})
  for leaf in leaves:
   leaf_pages=lines(leaf);indexed={a['text'] for a in leaf_pages if a['key']}
+  for a in leaf_pages:assert_stored(id,leaf.stem,a)
   for a in leaf_pages:
    if not a['key'] and a['text'] in indexed:continue
    index(card['name'],a['heading'] or a['title'],f'/{id}/{leaf.stem}'+(f'?page={a["key"]}' if a['key'] else ''),a['text'])
  for q,arr in query_leaves.items():
   for r in arr:
+   if not r.get('unavailable'):assert_stored(id,f'{q}={r["key"]}',r)
    if not r.get('unavailable'):index(card['name'],r['heading'] or r['title'],f'/{id}?{q}={r["key"]}',r['text'])
  if (folder/'legacy-source.jsonl').exists():
   for j,a in enumerate(lines(folder/'legacy-source.jsonl'),1):
