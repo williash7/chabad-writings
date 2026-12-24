@@ -1,12 +1,14 @@
 import {useLayoutEffect,useRef} from 'react';
 import {useLocation,useNavigate} from 'react-router-dom';
 import {Book,position} from './readers';
-import {Header} from './kit';
+import {Header,Link} from './kit';
 import {element,safeStyle,trustedMedia,NodeData} from './legacy-leaf';
 
 export function CapturedPages({book,media}:{book:Book,media:(n:string)=>string}){
  const loc=useLocation(),navigate=useNavigate(),fragment=new URLSearchParams(loc.search),top=useRef<HTMLDivElement>(null),after=useRef<HTMLDivElement>(null),view=useRef<HTMLElement>(null),closing=useRef<HTMLDivElement>(null);
  const keys=['scan','pid','page'].filter(q=>fragment.has(q)), key=keys.length===1&&fragment.getAll(keys[0]).length===1?keys[0]:null, match=key?key+'='+fragment.get(key):null,n=match?book.records.findIndex(r=>r.legacyQuery===match||r.legacyAliases?.includes(match)):fragment.has('entry')?Number(fragment.get('entry'))-1:keys.length?-1:(book.reader.initialIndex??0),i=position(n,book.records.length),r=book.records[i];
+ const duplicateCopy=book.id==='orbereishitii'&&r.legacyQuery?.startsWith('scan=')&&r.pg.endsWith(' · עותק נוסף');
+ const printed=duplicateCopy?book.records.find(p=>p.pg===r.pg.slice(0,-' · עותק נוסף'.length)&&p.legacyQuery?.startsWith('page=')):undefined;
  const go=(j:number)=>{const row=book.records[j];if(row){navigate('/'+book.id+'?'+(row.legacyQuery??'entry='+(j+1)));window.scrollTo(0,0);}};
  const goRef=useRef(go);goRef.current=go;
  useLayoutEffect(()=>{
@@ -18,5 +20,5 @@ export function CapturedPages({book,media}:{book:Book,media:(n:string)=>string})
   if(i>0)step(i-1,'הקודם');else nav.append(document.createElement('span'));if(i+1<book.records.length)step(i+1,'הבא');else nav.append(document.createElement('span'));
   view.current.replaceChildren(make(r.prefix),nav,...r.layout.map(make));const end=r.bottom.map(make);if(book.reader.globalFooter){const foot=make(book.reader.globalFooter) as HTMLElement;foot.setAttribute('data-local-footer','');end.push(foot);}closing.current.replaceChildren(...end);
  },[book,i,r,media]);
- return <div className={book.reader.wrapper} data-captured-pages data-record={i}><div ref={top} style={{display:"contents"}}/>{book.reader.wrapper&&<Header title={book.reader.title}/>}<div ref={after} style={{display:"contents"}}/><div className="chs-reader-tools"><details className="chs-contents"><summary>תוכן עניינים</summary><div className="chs-jumps"><label>{book.reader.toc.labels[0]}<select value={r.sec} onChange={e=>go(book.records.findIndex(z=>z.sec===e.target.value))}>{book.reader.toc.options.map(([k,v]:[string,string])=><option key={k} value={k}>{v}</option>)}</select></label><label>{book.reader.toc.labels[1]}<select value={i} onChange={e=>go(Number(e.target.value))}>{book.records.map((p,j)=>p.sec===r.sec?<option value={j} key={j}>{p.pg}</option>:null)}</select></label></div></details><p className="chs-dim" data-proof>{r.proof}</p></div><section className="kit-group" ref={view}/><div ref={closing}/></div>;
+ return <div className={book.reader.wrapper} data-captured-pages data-record={i}><div ref={top} style={{display:"contents"}}/>{book.reader.wrapper&&<Header title={book.reader.title}/>}<div ref={after} style={{display:"contents"}}/>{printed&&<div className="ot2-old-copy">הקישור הישן פותח צילום נוסף של אותו דף. <Link to={`/${book.id}?${printed.legacyQuery}`}>לכתובת לפי הדפוס</Link></div>}<div className="chs-reader-tools"><details className="chs-contents"><summary>תוכן עניינים</summary><div className="chs-jumps"><label>{book.reader.toc.labels[0]}<select value={r.sec} onChange={e=>go(book.records.findIndex(z=>z.sec===e.target.value))}>{book.reader.toc.options.map(([k,v]:[string,string])=><option key={k} value={k}>{v}</option>)}</select></label><label>{book.reader.toc.labels[1]}<select value={i} onChange={e=>go(Number(e.target.value))}>{book.records.map((p,j)=>p.sec===r.sec?<option value={j} key={j}>{p.pg}</option>:null)}</select></label></div></details><p className="chs-dim" data-proof>{r.proof}</p></div><section className="kit-group" ref={view}/><div ref={closing}/></div>;
 }

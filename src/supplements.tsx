@@ -10,7 +10,7 @@ export function Supplements({book,card,asset}:{book:Book;card:Card;asset:(n:stri
  const names=['leaf','rear','catalog'].filter(k=>q.has(k));const kind=photo?'facsimiles':names.length===1&&!q.has('scan')&&!q.has('pid')?names[0]:'';
  const vals=q.getAll(photo?'page':kind),records=book.supplements.filter((x:any)=>x.kind===kind);
  const r=(vals.length===1&&records.find((x:any)=>String(x.page)===vals[0]))||(photo&&records.find((x:any)=>x.page===m.facsimileDefault));
- if(!r)return <><>{names.length>0&&<p role="status" className="chs-dim">{m.supplementFallback}</p>}</><PageReader book={book} card={card} bookLinks={<Nav book={book} kind="scan" n={Number(q.get('scan'))||m.scanFirst}/>}/></>;
+ if(!r)return <><>{names.length>0&&<p role="status" className="chs-dim">{m.supplementFallback}</p>}</><PageReader book={book} card={card} bookLinks={<p className="chs-reader-tools nach-iii-from-book"><Link to={route(book.id,'leaf',3)}>דפי הפתיחה ולוח המפתחות</Link> · <Link to={route(book.id,'rear',247)}>מפתח ענינים</Link> · <Link to={route(book.id,'catalog',271)}>רשימת המאמרים</Link> · <Link to={route(book.id,'facsimiles',m.facsimileDefault)}>פקסימיליות</Link></p>}/></>;
  const n=r.page,seq=kind==='leaf'?m.sequence:records.map((x:any)=>x.page),to=(k:string,p:number)=>route(book.id,k,p);
  const rule=m.parts?.[kind]??{},decor=r.decoration??{};
  const title=photo? r.folio?`דפוס ${r.folio} · PDF ${n}`:`${m.labels.unnumbered} · PDF ${n}`:r.title||m.labels[kind];

@@ -79,7 +79,7 @@ with sync_playwright() as pw:
   expect(t.get_by_role('link',name='הבא',exact=True)).to_have_attribute('href',re.compile(r'part=section-02&entry=1$'))
   t.get_by_role('link',name='הבא',exact=True).click();expect(t.get_by_role('heading',name=re.compile('ח"ב'))).to_be_visible();assert len({u for u in requests if '/dshalom/parts/' in u and '.jsonl.gz?' in u})==2,requests
   openat(t,local,'/dshalom?entry=16','.chs-body');expect(t.get_by_role('heading',name=re.compile('ח"ב'))).to_be_visible()
-  requests.clear();openat(t,local,'/','.chs-book');t.get_by_role('searchbox').fill('להתמסר');t.get_by_role('button',name='חיפוש',exact=True).click();t.get_by_role('link',name=re.compile('תורת מנחם.*ניסן')).first.wait_for();assert any('/search/pages/' in u for u in requests) and not any('/search/meta.json' in u for u in requests),requests
+  requests.clear();openat(t,local,'/','.chs-book');t.get_by_role('searchbox',name='חיפוש בטקסט של כל הספרים').fill('להתמסר');t.get_by_role('button',name='חיפוש',exact=True).click();t.get_by_role('link',name=re.compile('תורת מנחם.*ניסן')).first.wait_for();assert any('/search/pages/' in u for u in requests) and not any('/search/meta.json' in u for u in requests),requests
   assert all('?v=' in x for x in requests if any(k in x for k in ('/books/','/search/','/shared/'))),requests
   assert not errs,errs
   print(width,'all sampled live text, notes, links, source/proof, citations and anchors; navigation and asset versioning passed',flush=True)
