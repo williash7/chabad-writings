@@ -39,6 +39,8 @@ for folder in sorted((C/'books').glob('*/')):
   with target.open('wb') as out:
    with gzip.GzipFile(filename='',fileobj=out,mode='wb',mtime=0,compresslevel=6) as compressed:
     with file.open('rb') as original:shutil.copyfileobj(original,compressed)
+ folio_file=C/'folio-search'/f'{id}.json.gz'
+ folio=json.loads(gzip.decompress(folio_file.read_bytes())) if folio_file.exists() else None
  sources=[(a['id'],folder/a['records']) for a in (m.get('parts',[]) if m['kind']=='sectioned' else [])] or [(None,folder/'records.jsonl')]
  for part,file in sources:
   for i,r in enumerate(lines(file)):
@@ -60,7 +62,16 @@ for folder in sorted((C/'books').glob('*/')):
    if m['kind']=='siddur':url=f'/{id}?'+('index=' if r['source']['area']=='subject-index' else 'page=')+r['id']
    if m['kind']=='standalone':url=f'/{id}?page={r["id"]}'
    if m['kind']=='document':url=f'/{id}?page={r["anchor"]}'
-   index(card['name'],label,url,{k:r[k] for k in ('paras','notes','igNotes','looseNotes','body','title','biur') if k in r})
+   if not folio:index(card['name'],label,url,{k:r[k] for k in ('paras','notes','igNotes','looseNotes','body','title','biur') if k in r})
+ if folio:
+  # Folio-level destinations rebuilt from the published r587 search index; text is that folio's own term set.
+  from urllib.parse import quote
+  texts_by_row=['']*len(folio['rows'])
+  for term,ids in folio['post'].items():
+   for n in ids:
+    if 0<=n<len(texts_by_row):texts_by_row[n]+=' '+term
+  for n,(pg,title,part) in enumerate(folio['rows']):
+   index(card['name'],f'{title} · {pg}',f'/{id}?page={quote(pg)}'+('&part='+quote(part) if part else ''),{'t':texts_by_row[n]})
  for leaf in leaves:
   leaf_pages=lines(leaf);indexed={a['text'] for a in leaf_pages if a['key']}
   for a in leaf_pages:
