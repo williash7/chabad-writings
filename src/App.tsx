@@ -52,9 +52,9 @@ function Search(){const [q,setQ]=useState(''),[items,setItems]=useState<string[]
    for(const asset of assets)if(asset&&!pending.has(asset))pending.set(asset,load(asset));
    const lists=await Promise.all(assets.map(async (asset,i)=>{const data=asset?await pending.get(asset):undefined;return data&&Object.hasOwn(data,tokens[i])?data[tokens[i]]:[];}));
    const other=lists.slice(1).map(list=>new Set(list));
-   const hits=lists[0].filter(id=>other.every(ids=>ids.has(id))),top=hits.slice(0,50),chunk=(i:number)=>Math.floor(i/meta.pageChunkSize);
+   const hits=lists[0].filter(id=>other.every(ids=>ids.has(id))),top=hits.slice(0,60),chunk=(i:number)=>Math.floor(i/meta.pageChunkSize);
    const blocks=await Promise.all([...new Set(top.map(chunk))].map(async n=>[n,await load(`search/pages/${n}.json`)] as const)),byChunk=new Map(blocks);
-   setItems(top.map(i=>byChunk.get(chunk(i))[i%meta.pageChunkSize]));setState(hits.length?`${hits.length} תוצאות`:'לא נמצאו תוצאות.');
+   const rows=top.map(i=>byChunk.get(chunk(i))[i%meta.pageChunkSize]).sort((a,b)=>String(a[0]).localeCompare(String(b[0]),'he')||String(a[1]).localeCompare(String(b[1]),'he'));setItems(rows);setState(hits.length?`${new Intl.NumberFormat('he').format(hits.length)} תוצאות${hits.length>60?(', מוצגות 60 ראשונות:'):''}`:'לא נמצאו תוצאות.');
   }catch{setState('לא ניתן לטעון את מפתח החיפוש.');}}
  return <Group heading label="חיפוש בכל המאגר"><form onSubmit={find}><label className="chs-search"><span>חיפוש בטקסט של כל הספרים</span><input value={q} onChange={e=>setQ(e.target.value)} type="search" placeholder="מילה או כמה מילים, למשל: מאלמים אלומים"/></label><p><button type="submit" className="file-button is-compact">חיפוש</button></p></form><p role="status">{state}</p>{!!items.length&&<ul>{items.map(([n,p,u],i)=><li key={i}><Link to={u}>{n} · {p}</Link></li>)}</ul>}</Group>;
 }
