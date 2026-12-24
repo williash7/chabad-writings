@@ -53,8 +53,7 @@ def index(caption,label,url,obj):
  i=by_url.get(url)
  if i is None:i=len(pages);pages.append([caption,label,url]);by_url[url]=i
  for word in sorted(set(words(' '.join(texts(obj))))):
-  ids=shards[f'{ord(word[0]):x}'][word]
-  if not ids or ids[-1]!=i:ids.append(i)
+  shards[f'{ord(word[0]):x}'][word].append(i)
 for folder in sorted((C/'books').glob('*/')):
  id=folder.name; assert re.fullmatch(r'[a-z0-9-]+',id);card=read(folder/'card.json');assert card['id']==id
  reader=folder/'reader.json';card['available']=reader.is_file();cards.append(card)
@@ -123,6 +122,7 @@ for folder in sorted((C/'books').glob('*/')):
   for a in lines(folder/'supplements.jsonl'):
    k=a['kind'];n=a['page'];url=f'/{id}/facsimiles?page={n}' if k=='facsimiles' else f'/{id}?{k}={n}'
    index(card['name'],a.get('title') or a.get('folio') or f'PDF {n}',url,a)
+assert len(by_url)==len(pages),(len(by_url),len(pages))
 put(O/'catalog.json',sorted(cards,key=lambda c:c['order']))
 chunk=128; (O/'search/pages').mkdir();(O/'search/postings').mkdir()
 for i in range(0,len(pages),chunk):put(O/f'search/pages/{i//chunk}.json',pages[i:i+chunk])
@@ -137,6 +137,7 @@ for letter,postings in sorted(shards.items()):
   (O/f'search/postings/{letter}-{len(limits)}.json.gz').write_bytes(gzip.compress(raw,compresslevel=6,mtime=0))
   limits.append(entries[-1][0])
  for term,ids in sorted(postings.items()):
+  ids=sorted(set(ids));assert len(ids)==len(set(ids)),term
   prop=json.dumps(term,ensure_ascii=False).encode('utf8')+b':'+json.dumps(ids,separators=(',',':')).encode('ascii')
   n=len(prop)+(1 if entries else 0)
   if entries and size+n>max_postings_bytes:
