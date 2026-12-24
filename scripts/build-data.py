@@ -62,7 +62,7 @@ for folder in sorted((C/'books').glob('*/')):
    if m['kind']=='siddur':url=f'/{id}?'+('index=' if r['source']['area']=='subject-index' else 'page=')+r['id']
    if m['kind']=='standalone':url=f'/{id}?page={r["id"]}'
    if m['kind']=='document':url=f'/{id}?page={r["anchor"]}'
-   if not folio:index(card['name'],label,url,{k:r[k] for k in ('paras','notes','igNotes','looseNotes','body','title','biur') if k in r})
+   if not folio or folio.get('mode')!='replace':index(card['name'],label,url,{k:r[k] for k in ('paras','notes','igNotes','looseNotes','body','title','biur') if k in r})
  if folio:
   # Folio-level destinations rebuilt from the published r587 search index; text is that folio's own term set.
   from urllib.parse import quote
