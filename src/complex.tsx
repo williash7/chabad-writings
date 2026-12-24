@@ -3,6 +3,8 @@ import {useLocation,useNavigate} from 'react-router-dom';
 import {Group, Link, TextLink, Callout} from './kit';
 import {Book} from './readers';
 import {RichNote} from './notes';
+import {AlwaysVisiblePageNotes} from './page-notes';
+import {ReadingSource,ReadingProof} from './reading-source';
 type Load=(name:string)=>Promise<any>;
 const button={className:'file-button is-compact','data-variant':'secondary'};
 function PgNav({i,len,url,chapter=false}:{i:number;len:number;url:(n:number)=>string;chapter?:boolean}){return <p className="chs-nav"><span>{i>0&&<Link {...button} to={url(i-1)}>{chapter?'הפרק הקודם':'הקודם'}</Link>}</span><span>{i<len-1&&<Link {...button} to={url(i+1)}>{chapter?'הפרק הבא':'הבא'}</Link>}</span></p>;}
@@ -24,7 +26,7 @@ function saMarkers(row:any){const norm=(s:string)=>s.replace(/^[('\[\"]+|[)\",.:
  row.notes.forEach((note:string,k:number)=>{const label=heLabel(note);if(!label)return;for(let j=cursor;j<tokens.length;j++)if(tokens[j].c===label){tokens[j].v.k=k;cursor=j+1;break;}});return ps;}
 export function SectionedReader({book,asset,hasAsset}:{book:Book;asset:Load;hasAsset:(file:string)=>boolean}){
  const {search}=useLocation(),go=useNavigate(),q=new URLSearchParams(search),parts=book.reader.parts??[],requested=q.get('part'),sectionMode=book.reader.partMode==='sections',parted=book.reader.partMode==='volumes',globalEntry=Number(q.get('entry'))-1,legacyPart=sectionMode&&!requested&&globalEntry>=0?parts.find((p:any)=>globalEntry>=p.offset&&globalEntry<p.offset+p.count):undefined,part=parts.find((x:any)=>x.id===requested)||legacyPart||parts[0],partIndex=parts.indexOf(part);
- const [loaded,setLoaded]=useState<{file:string;records:any[]}>(),[failure,setFailure]=useState(''),[verses,setVerses]=useState<any>(),[refData,setRef]=useState<{file:string;data:any[]}>(),[refError,setRefError]=useState(false),[selected,setSelected]=useState<number|null>(null),[noteLinks,setNoteLinks]=useState<{file:string;data:any}>();
+ const [loaded,setLoaded]=useState<{file:string;records:any[]}>(),[failure,setFailure]=useState(''),[verses,setVerses]=useState<any>(),[refData,setRef]=useState<{file:string;data:any[]}>(),[refError,setRefError]=useState(false),[selected,setSelected]=useState<number|null>(null),[noteLinks,setNoteLinks]=useState<Record<string,any>>({});
  useEffect(()=>{let alive=true;if(part)asset(part.records).then(records=>{if(alive)setLoaded({file:part.records,records});}).catch(()=>{if(alive)setFailure(part.records);});return()=>{alive=false;};},[part?.records]);
  useEffect(()=>{if(hasAsset('verse-links.json'))asset('verse-links.json').then(setVerses).catch(()=>{});},[book.id]);
  const list=part?(loaded?.file===part.records?loaded?.records:undefined):book.records;
@@ -34,11 +36,13 @@ export function SectionedReader({book,asset,hasAsset}:{book:Book;asset:Load;hasA
  const row=list?.[i], sec=row?.sec??'', sections=useMemo(()=>list?[...new Set(list.map(r=>r.sec))]:[],[list]);
  const url=(n:number,key?:string)=>`/${book.id}?${key?'part='+key+'&':''}entry=${n+1}`;
  const file=part?.citations??'citations.jsonl',noteFile=part?.noteLinks??(part?part.records.replace('.jsonl','-note-links.json'):'note-links.json');
- const getNoteLinks=()=>{if(hasAsset(noteFile)&&noteLinks?.file!==noteFile)asset(noteFile).then(data=>setNoteLinks({file:noteFile,data})).catch(()=>{});};
- const linksFor=(j:number)=>noteLinks?.file===noteFile?noteLinks?.data[i]?.[j]:undefined;
+ const getNoteLinks=()=>{if(hasAsset(noteFile)&&!(noteFile in noteLinks))asset(noteFile).then(data=>setNoteLinks(files=>({...files,[noteFile]:data}))).catch(()=>{});};
+ const linksFor=(j:number)=>noteLinks[noteFile]?.[i]?.[j];
  useEffect(()=>{setSelected(null);setRefError(false);},[i,part?.id]);
  const references=()=>{if(refData?.file!==file)asset(file).then(data=>setRef({file,data})).catch(()=>setRefError(true));};
- const notes=row?.notes??[];const named=new Map<string,number>();notes.forEach((note:string,j:number)=>{const label=/^([0-9]+\*{0,2}|\*{1,2}|[א-ת׳״'"]{1,6})\.\s+/u.exec(note)?.[1];if(label&&!named.has(label))named.set(label,j);});
+ const notes=row?.notes??[];
+ useEffect(()=>{if(notes.length)getNoteLinks();},[noteFile,!!notes.length]);
+ const named=new Map<string,number>();notes.forEach((note:string,j:number)=>{const label=/^([0-9]+\*{0,2}|\*{1,2}|[א-ת׳״'"]{1,6})\.\s+/u.exec(note)?.[1];if(label&&!named.has(label))named.set(label,j);});
  const markers=parted&&row&&!row.segs?saMarkers(row):undefined;
  return <><div className="chs-reader-tools"><details className="chs-contents"><summary>תוכן עניינים</summary>{part&&<label className="chs-part">{sectionMode?'חלק בספר':'כרך'} <select value={part.id} onChange={e=>go(`/${book.id}?part=${e.target.value}`)}>{parts.map((x:any)=><option key={x.id} value={x.id}>{parts.filter((p:any)=>p.name===x.name).length>1?(x.pickerLabel||x.name):x.name}</option>)}</select></label>}
  {row&&list&&<>{!sectionMode&&<label className="chs-part">חלק בספר <select value={sec} onChange={e=>go(url(list.findIndex(r=>r.sec===e.target.value),part?.id))}>{sections.map(s=><option key={s}>{s}</option>)}</select></label>}<label className="chs-part">עמוד <select value={i} onChange={e=>go(url(Number(e.target.value),part?.id))}>{list.map((r,j)=>r.sec===sec&&<option value={j} key={j}>{r.pg}</option>)}</select></label></>}</details><span className="chs-dim" data-proof>{row?.proofStatus||book.reader.proof}</span></div>
@@ -52,9 +56,10 @@ export function SectionedReader({book,asset,hasAsset}:{book:Book;asset:Load;hasA
   return <React.Fragment key={j}><p className="chs-body">{chunks.map((t,k)=>{if(k%2===0)return t;const label=t.slice(1,-1),note=named.get(label);return note===undefined||(row.displayMarks&&!row.displayMarks.includes(label))?<sup className="chs-mark-missing" key={k}>{label}</sup>:<button className="chs-mark" key={k} type="button" aria-expanded={selected===note} aria-label={`הערה ${label}`} onClick={()=>{setSelected(selected===note?null:note);getNoteLinks();}}>{label}</button>;})}</p>{present&&selected!==null&&<aside className="chs-panel" aria-live="polite"><RichNote text={notes[selected]} links={linksFor(selected)}/></aside>}</React.Fragment>;
  })}
  </div></BodyDisclosure>
+ {notes.length>0&&<AlwaysVisiblePageNotes>{notes.map((s:string,j:number)=><p className="chs-footnote-text" key={j}><RichNote text={s} links={linksFor(j)}/></p>)}</AlwaysVisiblePageNotes>}
  {notes.length>0&&<details key={i+'notes'} onToggle={e=>{if(e.currentTarget.open)getNoteLinks();}}><summary>{parted?'כל ההערות':'כל הערות העמוד'} ({notes.length})</summary>{notes.map((s:string,j:number)=><p className="chs-footnote-text" key={j}><RichNote text={s} links={linksFor(j)}/></p>)}</details>}
  {hasAsset(file)&&<details key={file+i} onToggle={e=>{if(e.currentTarget.open)references();}}><summary>הפניות לעמוד זה מתוך פנימי ({row.cit})</summary>{refData?.file===file?(refData.data[i]||[]).map((r:any,j:number)=><div key={j}><p className="chs-panel-h">{r.h}</p>{r.l.map((t:string,k:number)=><p className="chs-dim" key={k}>{t}</p>)}</div>):<p className="chs-dim">{refError?'לא ניתן לטעון את ההפניות.':'טוען...'}</p>}</details>}
- {!!row.sourceLinks?.length?<p data-source data-source-name={row.sourceName}>{row.sourceLinks.map(([label,href]:[string,string],j:number)=><React.Fragment key={href}>{j>0?' · ':null}<TextLink href={href}>{label}</TextLink></React.Fragment>)}</p>:<p data-source>מקור: <TextLink href={book.reader.sourceLink?.href||'https://pnimi.org/page/'+row.pid}>{book.reader.sourceLink?.label||`${book.reader.source}, עמוד ${row.pid}`}</TextLink>. {book.reader.proof}.</p>}
- </Group>}</>;
+ <ReadingSource id={book.id} row={row}>{!!row.sourceLinks?.length?<p data-source data-source-name={row.sourceName}>{row.sourceLinks.map(([label,href]:[string,string],j:number)=><React.Fragment key={href}>{j>0?' · ':null}<TextLink href={href}>{label}</TextLink></React.Fragment>)}</p>:<p data-source>מקור: <TextLink href={book.reader.sourceLink?.href||'https://pnimi.org/page/'+row.pid}>{book.reader.sourceLink?.label||`${book.reader.source}, עמוד ${row.pid}`}</TextLink>. {book.reader.proof}.</p>}</ReadingSource>
+ </Group>}{row&&<ReadingProof id={book.id} row={row}/>}</>;
 }
 function BodyDisclosure({direct,children}:{direct:boolean;children:React.ReactNode}){return direct?<>{children}</>:<details className="chs-ocr-normal" open><summary hidden>הצגת טקסט OCR משובש (לא מוגה)</summary>{children}</details>;}
