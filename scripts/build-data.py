@@ -13,7 +13,7 @@ def read(p):return json.loads(p.read_text(encoding='utf8'))
 def lines(p):return [json.loads(l) for l in p.read_text(encoding='utf8').splitlines() if l]
 trans=str.maketrans('ךםןףץ','כמנפצ')
 def words(s):
- s=''.join(c for c in unicodedata.normalize('NFKD',s) if not unicodedata.combining(c));return re.findall(r'[א-תa-z0-9]{2,}',re.sub('[׳״\'\"]','',s).translate(trans).lower())
+ s=''.join(c for c in unicodedata.normalize('NFKD',s) if not unicodedata.combining(c));return re.findall(r'[א-תa-z]{2,}|[0-9]{1,4}',re.sub('[׳״\'\"]','',s).translate(trans).lower())
 def texts(x):
  if isinstance(x,str):yield x
  if isinstance(x,list):
@@ -62,7 +62,7 @@ for folder in sorted((C/'books').glob('*/')):
    if m['kind']=='siddur':url=f'/{id}?'+('index=' if r['source']['area']=='subject-index' else 'page=')+r['id']
    if m['kind']=='standalone':url=f'/{id}?page={r["id"]}'
    if m['kind']=='document':url=f'/{id}?page={r["anchor"]}'
-   if not folio or folio.get('mode')!='replace':index(card['name'],label,url,{k:r[k] for k in ('paras','notes','igNotes','looseNotes','body','title','biur') if k in r})
+   if not folio or folio.get('mode')!='replace':index(card['name'],label,url,{k:r[k] for k in ('paras','notes','igNotes','looseNotes','body','markup','title','biur') if k in r})
  if folio:
   # Folio-level destinations rebuilt from the published r587 search index; text is that folio's own term set.
   from urllib.parse import quote
