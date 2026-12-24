@@ -46,8 +46,10 @@ with sync_playwright() as pw:
  print('All 239 Nach body pages match live text, default disclosure, PDF anchors, notes and proof labels.',flush=True)
  for width in (1280,360):
   for p in (t,old):p.set_viewport_size({'width':width,'height':880})
-  requests=[];errs=[];t.on('request',lambda r:requests.append(r.url));t.on('pageerror',lambda e:errs.append(str(e)))
-  openat(t,local,'/','.chs-book');assert t.locator('.chs-book').count()==260;assert not any('/books/' in a or '/shared/' in a for a in requests)
+  errs=[];t.on('pageerror',lambda e:errs.append(str(e)))
+  # Record only the homepage's own requests; a request still in flight from the previous page must not count.
+  requests=[];t.on('request',lambda r:requests.append(r.url));t.goto('about:blank');requests.clear()
+  openat(t,local,'/','.chs-book');assert t.locator('.chs-book').count()==260;assert not any('/books/' in a or '/shared/' in a for a in requests),requests
   for slug in ['/tanya/1','/tanya/53','/tanya/119','/sa','/torahor','/dshalom']:
    a=t;b=old
    for p,base in [(a,local),(b,live)]:openat(p,base,slug,'.chs-body')
