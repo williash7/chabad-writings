@@ -6,6 +6,7 @@ import {Callout,Group, Link} from './kit';
 import {RichNote} from './notes';
 import {AlwaysVisiblePageNotes} from './page-notes';
 import {ReadingSource,ReadingProof} from './reading-source';
+import {scanFallbackText,showScanFallback,useBodyDefault} from './scan-fallback';
 export type Book={id:string;records:any[];[name:string]:any};
 export type Card={id:string;name:string;author:string;available:boolean;countLabel:string;source:string|null;proof:string|null;href:string;localLeaves?:string[];queryLeaves?:Record<string,string[]>};
 export function position(n:number,last:number){return Number.isInteger(n)&&n>=0&&n<last?n:0;}
@@ -20,7 +21,9 @@ function Steps({i,len,url}:{i:number;len:number;url:(i:number)=>string}){return 
 export function PageReader({book,card,bookLinks,loadNoteLinks}:{book:Book;card:Card;bookLinks?:React.ReactNode;loadNoteLinks?:()=>Promise<any>}){
  const {search}=useLocation();const query=new URLSearchParams(search),id=book.id,scan=book.reader.folioMode==='scan',pid=book.reader.folioMode==='pid';const list=book.records;
  const selected=pid&&query.has('pid')?(query.getAll('pid').length===1&&!query.has('scan')?list.findIndex(r=>r.pid===query.get('pid')):-1):scan&&query.getAll('scan').length===1?list.findIndex(r=>r.scanPage===num(query.get('scan'))):scan&&query.getAll('pid').length===1?list.findIndex(r=>r.pid&&r.pid===query.get('pid')):num(query.get('entry'))-1;
- const i=position(!query.has('entry')&&!query.has('scan')&&!query.has('pid')&&book.reader.initialIndex!==undefined?book.reader.initialIndex:selected,list.length), row=list[i]; const pageURL=(n:number)=>`/${id}?${scan?'scan='+list[n].scanPage:pid?'pid='+list[n].pid:'entry='+(n+1)}`;
+ const invalidSelection=!Number.isInteger(selected)||selected<0||selected>=list.length;
+ const useDefault=(!query.has('entry')&&!query.has('scan')&&!query.has('pid'))||(invalidSelection&&useBodyDefault(id,query));
+ const i=position(useDefault&&book.reader.initialIndex!==undefined?book.reader.initialIndex:selected,list.length), row=list[i]; const pageURL=(n:number)=>`/${id}?${scan?'scan='+list[n].scanPage:pid?'pid='+list[n].pid:'entry='+(n+1)}`;
  const [active,setActive]=useState<{j:number;k:number;note:number}|null>(null);useEffect(()=>setActive(null),[i]);
  const [links,setLinks]=useState<any>();const getNoteLinks=()=>{if(!links&&loadNoteLinks)loadNoteLinks().then(setLinks).catch(()=>{});};
  const notes=row.notes??[];useEffect(()=>{if(id==='lksy12'&&notes.length)getNoteLinks();},[id,!!notes.length]);
@@ -41,7 +44,7 @@ export function PageReader({book,card,bookLinks,loadNoteLinks}:{book:Book;card:C
   const ProofTag=book.reader.inlineProof?'span':'p';
   const go=(j:number)=>{window.location.hash='#'+pageURL(j);scroll();};
   return <>{bookLinks}{id==='hemshech5672iii'&&book.reader.publicSupplementLink&&<p className="chs-reader-tools ayin-routed-only"><Link className="chs-link" to="/hemshech5672iii/addition-5752/280" onClick={scroll}>{book.reader.publicSupplementLink}</Link></p>}<div className="chs-reader-tools"><details className="chs-contents"><summary>תוכן עניינים</summary><div className="chs-jumps"><label>חלק בספר<select value={row.sec} onChange={e=>go(list.findIndex(r=>r.sec===e.target.value))}>{sections.map(s=><option key={s}>{s}</option>)}</select></label><label>{pickerLabel}<select value={i} onChange={e=>go(Number(e.target.value))}>{list.map((r,j)=>r.sec===row.sec?<option value={j} key={j}>{label(r)}</option>:null)}</select></label></div></details><ProofTag className="chs-dim" data-proof>{chromeVariant?.proof??book.reader.proof}</ProofTag></div>
-  <Group heading label={book.reader.dedupeHeading&&row.sec===label(row)?label(row):<>{row.sec} · {label(row)}</>}><p className="chs-nav">{i>0?<button type="button" className="file-button is-compact" data-variant="secondary" onClick={()=>go(i-1)}>הקודם</button>:<span/>}{i<list.length-1?<button type="button" className="file-button is-compact" data-variant="secondary" onClick={()=>go(i+1)}>הבא</button>:<span/>}</p>{book.reader.scanPermalink&&id==='ornach3'&&permalink}{!book.reader.scanLinksBefore&&!hasOpen&&<Callout title="לקריאה, פתחו את הסריקה המקורית">{book.reader.scanWarning||`${book.reader.proof}. ה־OCR עשוי להיות משובש.`} <a href={scanHref} target="_blank" rel="noopener noreferrer">{book.reader.scanPageLabel} {row.scanPage}</a>. {row.edition}.</Callout>}
+  <Group heading label={book.reader.dedupeHeading&&row.sec===label(row)?label(row):<>{row.sec} · {label(row)}</>}><p className="chs-nav">{i>0?<button type="button" className="file-button is-compact" data-variant="secondary" onClick={()=>go(i-1)}>הקודם</button>:<span/>}{i<list.length-1?<button type="button" className="file-button is-compact" data-variant="secondary" onClick={()=>go(i+1)}>הבא</button>:<span/>}</p>{showScanFallback(id,query,invalidSelection)&&<p role="status">{scanFallbackText}</p>}{book.reader.scanPermalink&&id==='ornach3'&&permalink}{!book.reader.scanLinksBefore&&!hasOpen&&<Callout title="לקריאה, פתחו את הסריקה המקורית">{book.reader.scanWarning||`${book.reader.proof}. ה־OCR עשוי להיות משובש.`} <a href={scanHref} target="_blank" rel="noopener noreferrer">{book.reader.scanPageLabel} {row.scanPage}</a>. {row.edition}.</Callout>}
   {book.reader.scanPermalink&&id!=='ornach3'&&permalink}
   {book.reader.scanLinksBefore?.map(([t,u]:[string,string])=><p className="kit-p" key={u}><Link to={u.slice(1)}>{t}</Link></p>)}
   {book.reader.scanLinksBefore&&!hasOpen&&<Callout title="לקריאה, פתחו את הסריקה המקורית">{book.reader.scanWarning||`${book.reader.proof}. ה־OCR עשוי להיות משובש.`} <a href={scanHref} target="_blank" rel="noopener noreferrer">{book.reader.scanPageLabel} {row.scanPage}</a>. {row.edition}.</Callout>}
@@ -68,6 +71,7 @@ export function PageReader({book,card,bookLinks,loadNoteLinks}:{book:Book;card:C
  return <>{groupedToc&&<div className="chs-reader-tools">{toc}{proof}</div>}<Group heading label={row.heading||<>{row.sec} · {row.pg}</>}>
  {bookLinks}{!groupedToc&&toc}
  {groupedToc?<p className="chs-nav"><span>{i>0&&<Link className="file-button is-compact" data-variant="secondary" to={pageURL(i-1)} onClick={scroll}>הקודם</Link>}</span><span>{i<list.length-1&&<Link className="file-button is-compact" data-variant="secondary" to={pageURL(i+1)} onClick={scroll}>הבא</Link>}</span></p>:<Steps i={i} len={list.length} url={pageURL}/>}
+ {showScanFallback(id,query,invalidSelection)&&<p role="status">{scanFallbackText}</p>}
  {!groupedToc&&<p className="chs-dim" data-proof>{row.proofStatus||book.reader.proof||card.proof}</p>}
  {id!=='lksy12'&&source}
  {book.reader.bodyMode==='direct'?body:<details key={i} className="chs-ocr-normal" open={book.reader.bodyMode==='open'}><summary>הצגת טקסט OCR משובש (לא מוגה)</summary>{body}</details>}
