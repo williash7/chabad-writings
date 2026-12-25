@@ -15,7 +15,7 @@ export function Supplements({book,card,asset}:{book:Book;card:Card;asset:(n:stri
  const rule=m.parts?.[kind]??{},decor=r.decoration??{};
  const title=photo? r.folio?`דפוס ${r.folio} · PDF ${n}`:`${m.labels.unnumbered} · PDF ${n}`:r.title||m.labels[kind];
  function para(s:string){return s.split(/([¹²])/).map((a,i)=>a==='¹'||a==='²'?<sup key={i}><button id={`front-mark-${a==='¹'?1:2}`} type="button" aria-controls={`front-note-${a==='¹'?1:2}`} aria-label={`הערה ${a==='¹'?1:2}`} onClick={()=>focusId(`front-note-${a==='¹'?1:2}`)}>{a==='¹'?1:2}</button></sup>:a);}
- return <><Nav book={book} kind={kind} n={n}/><Group heading label={title}><article dir="rtl" className="pilot-supplement" data-part={kind} data-pdf={n}>
+ return <>{photo?<><p className="chs-reader-tools"><Link className="chs-link" to={to('leaf',m.facsimileReturn)}>חזרה למפתח הכללי</Link></p><nav className="nach-iii-dest-nav" aria-label="דפי הפקסימיליות והסיום">{records.map((leaf:any)=><Link className="chs-link" key={leaf.page} to={to('facsimiles',leaf.page)} aria-current={leaf.page===n?'page':undefined}>{leaf.folio?`דפוס ${leaf.folio}`:m.labels.unnumbered}</Link>)}</nav></>:<Nav book={book} kind={kind} n={n}/>}<Group heading label={title}><article dir="rtl" className="pilot-supplement" data-part={kind} data-pdf={n}>
  {photo?<><p className="chs-dim">{r.folio?m.photo.description:m.photo.emblemDescription}</p><figure><img src={asset(r.src)} width={r.width} height={r.height} alt={r.folio?m.photo.altPrefix+r.folio:m.photo.emblemAlt}/>{r.folio&&<figcaption>{m.photo.caption}<br/>– נדפס לעיל ע׳ <Link to={to('scan',r.target)} aria-label={`לטקסט שנדפס בעמוד ${r.ref}`}><bdi>{r.ref}</bdi></Link> –</figcaption>}</figure></>:<>
  <p className="chs-dim" data-source>{kind==='leaf'?<>{m.editionLine} · <bdi dir="ltr">{r.folio&&`${r.folio} · `}PDF {n}</bdi></>:<><bdi>{r.folio}</bdi> בדפוס · <bdi dir="ltr">PDF {n}</bdi></>}</p>
  {r.subtitle&&<p>{r.subtitle}</p>}{rule.picker&&<label>מעבר לעמוד <select aria-label={rule.picker} value={n} onChange={e=>go(to(kind,Number(e.target.value)))}>{records.map((x:any)=><option key={x.page} value={x.page}>{x.folio}</option>)}</select></label>}
@@ -28,6 +28,5 @@ export function Supplements({book,card,asset}:{book:Book;card:Card;asset:(n:stri
  {rule.disclaimer&&<p className="chs-dim">{rule.disclaimer}</p>}
  </>}
  <p><a href={m.scanRoot+`#page=${n}`} target="_blank" rel="noreferrer">{rule.scanLabel||`סריקת חב״דפדיה, עמוד PDF ${n}`}</a></p>
- {photo&&<Link to={to('leaf',m.facsimileReturn)}>חזרה למפתח הכללי</Link>}
  <Neighbors book={book} pages={seq} n={n} kind={kind}/></article></Group></>;
 }
