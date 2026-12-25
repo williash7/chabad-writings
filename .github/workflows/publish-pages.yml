@@ -1,0 +1,63 @@
+name: Publish Chabad writings (split or r587 rollback)
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Site to publish
+        required: true
+        type: choice
+        options: [split, rollback-r587]
+      confirmed_commit:
+        description: Full SHA of the approved main commit that will run this workflow
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/main' && github.event.inputs.confirmed_commit == github.sha
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - uses: actions/setup-node@v6
+        if: inputs.mode == 'split'
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Verify pinned r587 is in main history
+        run: git merge-base --is-ancestor 0395d3715525b6198915d9a8f4328f65b1d1f369 HEAD
+      - name: Build split site
+        if: inputs.mode == 'split'
+        run: |
+          npm ci
+          npm run check
+          npm run build
+      - name: Stage and verify one Pages artifact
+        env:
+          MODE: ${{ inputs.mode }}
+        run: python3 scripts/stage-pages.py "$MODE" --output _pages
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _pages
+  deploy:
+    needs: stage
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deploy
