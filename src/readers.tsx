@@ -56,7 +56,7 @@ export function PageReader({book,card,bookLinks,loadNoteLinks}:{book:Book;card:C
   {chromeVariant?.after.map(chromeBlock)}
   {!profile?.sourceBefore&&sourceParagraph}
   {openLine&&<p className="kit-p">{openLine[0].replace('{page}',row.pg).replace('{scan}',String(row.scanPage))}<a href={openLine[2].replace('{scan}',String(row.scanPage))} target="_blank" rel="noopener noreferrer">{openLine[1]}</a>{openLine[3]}</p>}
-  {notes.length>0&&<details key={'notes-'+i} id="page-notes"><summary>כל הערות העמוד ({notes.length})</summary><ul className="pilot-notes raw-note-labels">{notes.map((v:string,j:number)=><li id={`page-note-${j}`} tabIndex={-1} key={j}><RichNote text={v}/></li>)}</ul></details>}
+  {notes.length>0&&<details key={'notes-'+i} id="page-notes" onToggle={e=>{if(e.currentTarget.open)getNoteLinks();}}><summary>כל הערות העמוד ({notes.length})</summary><ul className="pilot-notes raw-note-labels">{notes.map((v:string,j:number)=><li id={`page-note-${j}`} tabIndex={-1} key={j}><RichNote text={v} links={links?.[i]?.[j]}/></li>)}</ul></details>}
   </>}
   {profile?.annotated&&!profile.sourceBefore&&sourceParagraph}
   {!profile?.annotated&&!!row.looseNotes?.length&&<details key={'loose-'+i}><summary>הערות ומראי מקומות במהדורה הדיגיטלית ({row.looseNotes.length})</summary>{row.looseNotes.map((v:string,j:number)=><p key={j} className="chs-dim">{v}</p>)}</details>}
