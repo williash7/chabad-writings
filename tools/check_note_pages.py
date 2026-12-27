@@ -1,0 +1,39 @@
+# בדיקת קישורים ללקו״ש, לתו״א ולאגרות קודש של הרבי מול שדות הרשומה ביעד (ק-33)
+# python3 check_note_pages.py <תיקיית הבנייה> <ספר>
+import json,re,sys
+tree,book=sys.argv[1:3]; B=f'{tree}/content/books/'
+rd=lambda b:[json.loads(l) for l in open(f'{B}{b}/records.jsonl',encoding='utf8') if l.strip()]
+G=dict(zip('אבגדהוזחטיכלמנסעפצקרשת',[*range(1,10),*range(10,100,10),100,200,300,400]))
+gem=lambda s:sum(G.get(c,0) for c in s)
+rows=rd(book); nl=json.load(open(f'{B}{book}/note-links.json',encoding='utf8')); C={}
+ok={}; bad=[]
+for r,v in nl.items():
+    for n,xs in v.items():
+        t=rows[int(r)]['notes'][int(n)]
+        for a,b,u in xs:
+            m=re.match(r'^/(lksy(\d+)|torahor|igscan(\d+))\?entry=(\d+)$',u)
+            if not m: continue
+            k=m.group(1); C.setdefault(k,rd(k)); q=C[k][int(m.group(4))-1]; s=t[a:b]; why=''
+            if k=='torahor':
+                f=lambda x:re.sub(r'[\s"״\'׳.]','',x)
+                want=f((q.get('sec') or '')+(q.get('pg') or ''))
+                got=f(re.sub(r'^\s*תו[״"]א','',s))
+                if want!=got: why='הדף ביעד: '+want
+                elif re.match(r'[א-ת]',t[b:b+1]): why='הקישור נגמר באמצע מילה'
+            else:
+                w=re.search(r'ח([א-ת]?[״"]?[א-ת])(?=[\s.,:;])(.*)$',s,re.S)
+                num=re.search(r'\d+',w.group(2)) if w else None
+                if not w or gem(w.group(1))!=int(m.group(2) or m.group(3)): why='הכרך לא תואם'
+                elif k.startswith('lksy'):
+                    if not num: why='אין מספר עמוד בקישור'
+                    elif re.match(r'\d',t[b:b+1]): why='מספר העמוד נחתך'
+                    elif int(num.group())!=int((re.search(r'\d+',q.get('pg') or '') or [0])[0]): why='העמוד ביעד: '+str(q.get('pg'))
+                else:
+                    p=re.findall(r'[א-ת]{1,4}',re.sub(r'ע[׳\']|ס[״"]ע','',w.group(2)))
+                    top=' '.join(map(str,q['paras']))[:40]
+                    if not p or p[0] not in re.findall(r'[א-ת]+',top): why='מספר העמוד לא נמצא בראש היעד (לבדוק ביד): '+top
+            fam=re.sub(r'\d','',k); ok.setdefault(fam,0)
+            if why: bad.append((int(r)+1,n,s.replace('\n',' ')+' | '+t[b:b+12].replace('\n',' '),u,why))
+            else: ok[fam]+=1
+print('תקינים:',ok); print('## לתיקון',len(bad))
+for x in bad: print(*x,sep=' | ')
