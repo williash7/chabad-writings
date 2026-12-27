@@ -22,11 +22,12 @@ for r,v in nl.items():
                 elif re.match(r'[א-ת]',t[b:b+1]): why='הקישור נגמר באמצע מילה'
             else:
                 w=re.search(r'ח([א-ת]?[״"]?[א-ת])(?=[\s.,:;])(.*)$',s,re.S)
-                num=re.search(r'\d+',w.group(2)) if w else None
+                num=re.search(r'\d+',re.sub(r'\b7(?=\s*\.\s*\d)','',w.group(2))) if w else None
                 if not w or gem(w.group(1))!=int(m.group(2) or m.group(3)): why='הכרך לא תואם'
                 elif k.startswith('lksy'):
                     if not num: why='אין מספר עמוד בקישור'
                     elif re.match(r'\d',t[b:b+1]): why='מספר העמוד נחתך'
+                    elif re.search(r'\s7$',s) and re.match(r'\s*\.\s*\d',t[b:]): why='ה־7 הוא סימן העמוד, והמספר בא אחריו'
                     elif int(num.group())!=int((re.search(r'\d+',q.get('pg') or '') or [0])[0]): why='העמוד ביעד: '+str(q.get('pg'))
                 else:
                     p=re.findall(r'[א-ת]{1,4}',re.sub(r'ע[׳\']|ס[״"]ע','',w.group(2)))

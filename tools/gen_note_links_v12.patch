@@ -1,0 +1,36 @@
+--- a/tools/gen_note_links.py
++++ b/tools/gen_note_links.py
+@@ -137,7 +137,7 @@
+     return out
+ LSY={n:build_page_index('lksy%d'%n) for n in range(2,40)}
+ LSY={k:v for k,v in LSY.items() if v}
+-LKS_RE=re.compile(r'לקו[״"]ש\s+ח((?:[יכל]|ט)?[״"][א-ל])\s*[.,]?\s*(?:(?:ס[״"]ע|ע[׳\']|[yY])\s*[.,]?\s*)?(\d{1,4})(?!\d)')
++LKS_RE=re.compile(r'לקו[״"]ש\s+ח((?:[יכל]|ט)?[״"][א-ל])\s*[.,]?\s*(?:(?:ס[״"]ע|ע[׳\']|[yY]|7(?=\s*\.\s*\d))\s*[.,]?\s*)?(\d{1,4})(?!\d|\s*\.\d)')
+ 
+ 
+ # ---- אגרות קודש: "אגרות־קודש ... אדמו״ר זי״ע ח״<כרך> <עמוד>" -> igscan<NN>, רק אם המספר מופיע בכותרת העמוד ----
+@@ -154,11 +154,12 @@
+         for t in toks:
+             idx.setdefault(t,[]).append(i+1)
+         if toks: idx.setdefault('^'+toks[0],[]).append(i+1)
++        if toks: idx.setdefault('$'+toks[-1],[]).append(i+1)
+     return idx
+ IGS={n:build_head_index('igscan%02d'%n) for n in range(3,33)}
+ IGS={k:v for k,v in IGS.items() if v}
+-AGK_RE2=re.compile(r'אדמו[״"]ר\s+זי[״"]ע\s+ב?(?:אגרות[־\- ]?קודש|אג[״"]ק)\s+ח[״"]\s*([א-ת]{1,3})\s*(?:ע[׳\']|[yY]|7)?\s*\.?\s*([א-ת]{1,4}|\d{1,3})(?![א-ת])')
+-AGK_RE=re.compile(r'(?:אגרות[־\- ]?קודש|אג[״"]ק)\s+(?:כ״ק\s+)?אדמו[״"]ר\s+זי[״"]ע\s+ח[״"]\s*([א-ת]{1,3})\s*(?:ע[׳\']|[yY]|7)?\s*\.?\s*([א-ת]{1,4}|\d{1,3})(?![א-ת])')
++AGK_RE2=re.compile(r'אדמו[״"]ר\s+זי[״"]ע\s+ב?(?:אגרות[־\- ]?קודש|אג[״"]ק)\s+ח([יכלט]?[״"][א-ת])\s*(?:ע[׳\']|[yY]|7)?\s*\.?\s*([א-ת]{1,4}|\d{1,3})(?![א-ת])')
++AGK_RE=re.compile(r'(?:אגרות[־\- ]?קודש|אג[״"]ק)\s+(?:כ״ק\s+)?אדמו[״"]ר\s+זי[״"]ע\s+ח([יכלט]?[״"][א-ת])\s*(?:ע[׳\']|[yY]|7)?\s*\.?\s*([א-ת]{1,4}|\d{1,3})(?![א-ת])')
+ 
+ rows=[json.loads(l) for l in open(sys.argv[1]) if l.strip()]
+ links={}; total=0; cont_hits=0
+@@ -195,7 +196,8 @@
+                 if not vol or not (3<=vol<=32): continue
+                 book=IGS.get(vol,{})
+                 first=book.get('^'+page) or []
+-                hits=first if len(first)==1 else (book.get(page) or [])
++                last=book.get('$'+page) or []
++                hits=first if len(first)==1 else last if len(last)==1 else (book.get(page) or [])
+                 if len(hits)==1: spans.append((idx[t.start()],idx[t.end()-1]+1,'/igscan%02d?entry=%d'%(vol,hits[0])))
+         for t in LKS_RE.finditer(s):
+             if strip_q(t.group(2)) in ('ע','עמ','עמוד','כרך','ח','סע'): continue
