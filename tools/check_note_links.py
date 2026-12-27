@@ -13,7 +13,7 @@ for i, notes in links.items():
             rec = (int(i) + 1, int(j), n[s:e], u, n[e:e + 14])
             if (i, j, e) in seen: out['כפול'].append(rec); continue
             seen.add((i, j, e))
-            if re.search(r"ע['׳]$", n[s:e]): out['סימן עמוד נקרא כמספר'].append(rec)
+            if re.search(r"(?:ע['׳]|ס[״\"]ע)$", n[s:e]): out['סימן עמוד נקרא כמספר'].append(rec)
             elif re.search(r'ח״[א-ד]$', n[s:e]): out['כרך נקרא כעמוד'].append(rec)
             if '?' not in u and u.count('/') == 1: out['לספר בלבד'].append(rec)
 print('קישורים שונים:', len(seen))
