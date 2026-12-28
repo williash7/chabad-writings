@@ -194,10 +194,32 @@ def col_of(tok):
     if len(t)==3 and t.startswith('רע'): return t[-1],'first'
     return t,None
 
+# ספרים שסוג הקורא שלהם annotated שומרים הערות כאובייקטים (paragraphs/back).
+# הטקסט לחישוב האופסטים = שרשור הקטעים הנראים בכל פסקה, פסקאות מופרדות ב-"\n".
+# חובה לשמור על אותה הגדרה ב-src/readers.tsx (AnnotatedReader) — אחרת האופסטים לא נופלים במקום.
+def piece_text(a):
+    if isinstance(a,str): return a
+    if a.get('br'): return ''
+    if a.get('to'): return a.get('label') or a.get('text') or ''
+    return a.get('text') or ''
+def flatten_note(n):
+    if isinstance(n,str): return n
+    paras=n.get('paragraphs') or []
+    out=[]
+    for para in paras:
+        stack=list(para) if isinstance(para,list) else [para]
+        buf=[]
+        while stack:
+            a=stack.pop(0)
+            if isinstance(a,list): stack=a+stack
+            else: buf.append(piece_text(a))
+        out.append(''.join(buf))
+    return '\n'.join(out)
 rows=[json.loads(l) for l in open(sys.argv[1]) if l.strip()]
 links={}; total=0; cont_hits=0
 for ri,row in enumerate(rows):
     for ni,note in enumerate(row.get('notes') or []):
+        if not isinstance(note,str): note=flatten_note(note)
         s,idx=norm_map(note); spans=[]
         for m in MARK.finditer(s):
             page=None; hit,ov=override(ri,ni,m.group(2))
@@ -272,6 +294,7 @@ bad=0; shown=0
 for ri,notes in links.items():
     for ni,spans in notes.items():
         raw=rows[int(ri)]['notes'][int(ni)]
+        if not isinstance(raw,str): raw=flatten_note(raw)
         for a,b,t in spans:
             frag=raw[a:b]
             if not frag.strip() or not re.search(r'[א-ת]',frag): bad+=1
