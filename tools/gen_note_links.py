@@ -185,7 +185,9 @@ LT_ALIAS=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 LT_NAMES=sorted(set(list(LT_ALIAS)+LT_SECS), key=len, reverse=True)
 # ק-41: צורות עמודה — „סע״ב” (סוף עמוד ב) ו„רע״א” (ראש עמוד א) נקראות כאות העמודה בלבד.
 # כשבעמודה יש יותר מרשומה אחת הקישור לא נוצר (אין ניחוש בין שתי רשומות)
-LT_RE=re.compile(r'לקו[״"]ת\s+(' + '|'.join(re.escape(x) for x in LT_NAMES) + r')\s+([א-ת]{1,4})\s*,\s*([א-ד]|סע[״"]?[א-ד]|רע[״"]?[א-ד])(?![א-ת])') if LT_SECS else None
+LT_RE=re.compile(r'לקו[״"]ת\s+(' + '|'.join(re.escape(x) for x in LT_NAMES) + r')(?:\s+שם)?\s+([א-ת]{1,4})\s*,\s*([א-ד]|סע[״"]?[א-ד]|רע[״"]?[א-ד])(?![א-ת])') if LT_SECS else None
+# ק-44 כלל ב: "שם" צמוד אחרי ציטוט לקו״ת מקושר — אותו מדור; ביניהם רק ואילך/וראה (גם) ופיסוק
+SHEM_CONT=re.compile(r'[\s.,;:()\[\]״"]{0,6}(?:(?:ואילך|וראה|גם)[\s.,;:()\[\]״"]{0,6})*(שם)\s+([א-ת]{1,4})\s*,\s*([א-ד]|סע[״"]?[א-ד]|רע[״"]?[א-ד])(?![א-ת])')
 def col_of(tok):
     t=strip_q(tok)
     if len(t)==3 and t.startswith('סע'): return t[-1],'last'
@@ -230,7 +232,13 @@ for ri,row in enumerate(rows):
                 sec=LT_ALIAS.get(t.group(1).strip(), t.group(1))
                 col,edge=col_of(t.group(3))
                 hits=LT_IDX.get((strip_q(sec), page, col)) if page else None
-                if hits and len(hits)==1: spans.append((idx[t.start()],idx[t.end()-1]+1,'/lt?entry=%d'%hits[0]))
+                if hits and len(hits)==1:
+                    spans.append((idx[t.start()],idx[t.end()-1]+1,'/lt?entry=%d'%hits[0]))
+                    c2=SHEM_CONT.match(s,t.end())
+                    if c2:
+                        p2=gem(c2.group(2)); col2,_=col_of(c2.group(3))
+                        h2=LT_IDX.get((strip_q(sec),p2,col2)) if p2 else None
+                        if h2 and len(h2)==1: spans.append((idx[c2.start(1)],idx[c2.end()-1]+1,'/lt?entry=%d'%h2[0]))
         for rex in (AGK_RE,AGK_RE2):
             for t in rex.finditer(s):
                 vol=gem(t.group(1)); page=strip_q(t.group(2))
