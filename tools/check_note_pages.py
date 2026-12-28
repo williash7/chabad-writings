@@ -1,4 +1,4 @@
-# בדיקת קישורים ללקו״ש, לתו״א ולאגרות קודש של הרבי מול שדות הרשומה ביעד (ק-33)
+# בדיקת קישורים ללקו״ש, לתו״א, ללקו״ת (ק-37) ולאגרות קודש של הרבי מול שדות הרשומה ביעד (ק-33)
 # python3 check_note_pages.py <תיקיית הבנייה> <ספר>
 import json,re,sys
 tree,book=sys.argv[1:3]; B=f'{tree}/content/books/'
@@ -11,7 +11,7 @@ for r,v in nl.items():
     for n,xs in v.items():
         t=rows[int(r)]['notes'][int(n)]
         for a,b,u in xs:
-            m=re.match(r'^/(lksy(\d+)|torahor|igscan(\d+))\?entry=(\d+)$',u)
+            m=re.match(r'^/(lksy(\d+)|torahor|lt|igscan(\d+))\?entry=(\d+)$',u)
             if not m: continue
             k=m.group(1); C.setdefault(k,rd(k)); q=C[k][int(m.group(4))-1]; s=t[a:b]; why=''
             if k=='torahor':
@@ -19,6 +19,13 @@ for r,v in nl.items():
                 want=f((q.get('sec') or '')+(q.get('pg') or ''))
                 got=f(re.sub(r'^\s*תו[״"]א','',s))
                 if want!=got: why='הדף ביעד: '+want
+                elif re.match(r'[א-ת]',t[b:b+1]): why='הקישור נגמר באמצע מילה'
+            elif k=='lt':
+                z=re.match(r'לקו[״"]ת\s+(.+?)\s+([א-ת]{1,4})\s*,\s*([א-ד])$',s,re.S); p=(q.get('pg') or '').split()
+                f=lambda x:re.sub(r'[\s"״\'׳.]','',x)
+                if not z or len(p)!=2 or gem(z[2])!=gem(p[0]) or z[3]!=p[1]: why='הדף ביעד: '+str(q.get('pg'))
+                elif f(z[1])!=f(q.get('sec') or ''): why='השם ביעד (לבדוק ביד): '+str(q.get('sec'))
+                elif z[2] in ('יה','יו'): why='טו וטז לא נכתבים יה ויו. כנראה טעות סריקה, למשל יח'
                 elif re.match(r'[א-ת]',t[b:b+1]): why='הקישור נגמר באמצע מילה'
             else:
                 w=re.search(r'ח([א-ת]?[״"]?[א-ת])(?=[\s.,:;])(.*)$',s,re.S)
