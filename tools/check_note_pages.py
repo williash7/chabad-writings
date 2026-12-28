@@ -1,4 +1,5 @@
 # בדיקת קישורים ללקו״ש, לתו״א, ללקו״ת (ק-37) ולאגרות קודש של הרבי מול שדות הרשומה ביעד (ק-33)
+# צורות העמודה סע״א ורע״א נקראות לפי האות האחרונה (ק-43)
 # python3 check_note_pages.py <תיקיית הבנייה> <ספר>
 import json,re,sys
 tree,book=sys.argv[1:3]; B=f'{tree}/content/books/'
@@ -28,7 +29,7 @@ for r,v in nl.items():
                 if want!=got: why='הדף ביעד: '+want
                 elif re.match(r'[א-ת]',t[b:b+1]): why='הקישור נגמר באמצע מילה'
             elif k=='lt':
-                z=re.match(r'לקו[״"]ת\s+(.+?)\s+([א-ת]{1,4})\s*,\s*([א-ד])$',s,re.S); p=(q.get('pg') or '').split()
+                z=re.match(r'לקו[״"]ת\s+(.+?)\s+([א-ת]{1,4})\s*,\s*(?:(?:סע|רע)[״"]?)?([א-ד])$',s,re.S); p=(q.get('pg') or '').split()
                 f=lambda x:re.sub(r'[\s"״\'׳.]','',x)
                 nm=re.sub(r'["״\'׳.]','',z[1]) if z else ''
                 if FIXED.get((book,int(r)+1,int(n)))==u: pass
