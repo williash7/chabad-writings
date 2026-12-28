@@ -177,7 +177,7 @@ def build_lt_index():
         idx.setdefault((strip_q(r.get('sec') or ''), parts[0], parts[1]), []).append(i+1)
     secs=sorted({k[0] for k in idx}, key=len, reverse=True)
     return idx, secs
-LT_FIX={(367,2):('יה',341),(298,1):('שמע״צ',1007)}   # ק-37: "במדבר יה,ג" הוא דף יח (ט״ו נכתב טו); הדף מוכח מהתוכן
+LT_FIX={(367,2):('יה',341),(298,1):('שמע״צ',1007),(707,7):('ברכה ק,סע״ב',1089)}   # ק-37: "במדבר יה,ג" הוא דף יח (ט״ו נכתב טו); הדף מוכח מהתוכן
 # ק-40: רשומה 299 הערה 1 — "דרושים לשמע״צ פא,א" מוצמד לדרושים לסוכות ושמ״ע (/lt?entry=1007)
 # ההצמדה חלה רק על הציטוט שמכיל את המחרוזת, לא על כל ההערה
 LT_IDX, LT_SECS = build_lt_index()
@@ -185,7 +185,7 @@ LT_ALIAS=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 LT_NAMES=sorted(set(list(LT_ALIAS)+LT_SECS), key=len, reverse=True)
 # ק-41: צורות עמודה — „סע״ב” (סוף עמוד ב) ו„רע״א” (ראש עמוד א) נקראות כאות העמודה בלבד.
 # כשבעמודה יש יותר מרשומה אחת הקישור לא נוצר (אין ניחוש בין שתי רשומות)
-LT_RE=re.compile(r'לקו[״"]ת\s+(' + '|'.join(re.escape(x) for x in LT_NAMES) + r')\s+([א-ת]{1,4})\s*,\s*([א-ד]|סע[״"]?[אב]|רע[״"]?[אב])(?![א-ת])') if LT_SECS else None
+LT_RE=re.compile(r'לקו[״"]ת\s+(' + '|'.join(re.escape(x) for x in LT_NAMES) + r')\s+([א-ת]{1,4})\s*,\s*([א-ד]|סע[״"]?[א-ד]|רע[״"]?[א-ד])(?![א-ת])') if LT_SECS else None
 def col_of(tok):
     t=strip_q(tok)
     if len(t)==3 and t.startswith('סע'): return t[-1],'last'
