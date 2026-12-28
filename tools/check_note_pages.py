@@ -5,6 +5,9 @@ tree,book=sys.argv[1:3]; B=f'{tree}/content/books/'
 rd=lambda b:[json.loads(l) for l in open(f'{B}{b}/records.jsonl',encoding='utf8') if l.strip()]
 G=dict(zip('אבגדהוזחטיכלמנסעפצקרשת',[*range(1,10),*range(10,100,10),100,200,300,400]))
 gem=lambda s:sum(G.get(c,0) for c in s)
+# שמות מקוצרים בהערות -> השם ברשומה (ק-37), ותיקונים שאומתו מול תוכן היעד: (רשומה מ־1, הערה מ־0) -> היעד (ק-38)
+ALIAS={'שהש':'שיר השירים','ואתחנן':'ואתחנו','פ ראה':'ראה','בחוקותי':'בחקותי','חוקת':'חקת','הוספות לויקרא':'ספר ויקרא - הוספות','ברכה':'וזאת הברכה','פינחס':'פנחס','תבוא':'תבא'}
+FIXED={('hemshech5666',368,2):'/lt?entry=341'}
 rows=rd(book); nl=json.load(open(f'{B}{book}/note-links.json',encoding='utf8')); C={}
 ok={}; bad=[]
 for r,v in nl.items():
@@ -23,8 +26,10 @@ for r,v in nl.items():
             elif k=='lt':
                 z=re.match(r'לקו[״"]ת\s+(.+?)\s+([א-ת]{1,4})\s*,\s*([א-ד])$',s,re.S); p=(q.get('pg') or '').split()
                 f=lambda x:re.sub(r'[\s"״\'׳.]','',x)
-                if not z or len(p)!=2 or gem(z[2])!=gem(p[0]) or z[3]!=p[1]: why='הדף ביעד: '+str(q.get('pg'))
-                elif f(z[1])!=f(q.get('sec') or ''): why='השם ביעד (לבדוק ביד): '+str(q.get('sec'))
+                nm=re.sub(r'["״\'׳.]','',z[1]) if z else ''
+                if FIXED.get((book,int(r)+1,int(n)))==u: pass
+                elif not z or len(p)!=2 or gem(z[2])!=gem(p[0]) or z[3]!=p[1]: why='הדף ביעד: '+str(q.get('pg'))
+                elif f(ALIAS.get(nm,nm))!=f(q.get('sec') or ''): why='השם ביעד (לבדוק ביד): '+str(q.get('sec'))
                 elif z[2] in ('יה','יו'): why='טו וטז לא נכתבים יה ויו. כנראה טעות סריקה, למשל יח'
                 elif re.match(r'[א-ת]',t[b:b+1]): why='הקישור נגמר באמצע מילה'
             else:
