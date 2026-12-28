@@ -21,6 +21,9 @@ const paraText=(p:any[]):string=>p.map(pieceText).join('');
 export function linkedParaNodes(paras:any[][],j:number,spans:NoteSpans|undefined,renderPiece:(p:any)=>React.ReactNode):React.ReactNode|null{
  if(!spans?.length)return null;
  const v=paras[j]; if(!Array.isArray(v))return null;
+ // A paragraph that also carries an inner reference keeps the reader's anchored-word wrapping
+ // (word, mark and punctuation in one run). Splitting it would break that, so it stays unlinked.
+ if(v.some((x:any)=>x&&typeof x==='object'&&x.to))return null;
  const base=paras.slice(0,j).reduce((n,p)=>n+paraText(p).length+1,0);
  const text=paraText(v);
  const local=spans.map(([a,b,t]):[number,number,string]=>[a-base,b-base,t]).filter(([a,b])=>b>a&&a>=0&&b<=text.length);
