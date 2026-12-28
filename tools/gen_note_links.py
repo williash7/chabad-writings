@@ -177,13 +177,9 @@ def build_lt_index():
         idx.setdefault((strip_q(r.get('sec') or ''), parts[0], parts[1]), []).append(i+1)
     secs=sorted({k[0] for k in idx}, key=len, reverse=True)
     return idx, secs
-LT_FIX={(367,2):341}   # ק-37: "במדבר יה,ג" הוא דף יח (ט״ו נכתב טו); הדף מוכח מהתוכן
+LT_FIX={(367,2):341,(298,1):1007}   # ק-37: "במדבר יה,ג" הוא דף יח (ט״ו נכתב טו); הדף מוכח מהתוכן
 LT_IDX, LT_SECS = build_lt_index()
-LT_ALIAS={'שה״ש':'שיר השירים','ואתחנן':'ואתחנו','דרושים לר״ה':'דרושים לר"ה','פ׳ ראה':'ראה','ראה':'ראה',
-          'בחוקותי':'בחקותי','חוקת':'חקת','פינחס':'פנחס','ברכה':'וזאת הברכה',
-          'הוספות לויקרא':'ספר ויקרא - הוספות','הוספות לשמות':'ספר שמות - הוספה','הוספות לבמדבר':'ספר במדבר - הוספה',
-          'הוספות לשיר השירים':'שיר השירים - הוספות','דרושים ליוה״כ':'דרושים ליוה"כ',
-          'דרושים לסוכות ושמ״ע':'דרושים לסוכות ושמ"ע'}
+LT_ALIAS=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'lt-aliases.json'),encoding='utf8'))
 LT_NAMES=sorted(set(list(LT_ALIAS)+LT_SECS), key=len, reverse=True)
 LT_RE=re.compile(r'לקו[״"]ת\s+(' + '|'.join(re.escape(x) for x in LT_NAMES) + r')\s+([א-ת]{1,4})\s*,\s*([א-ד])(?![א-ת])') if LT_SECS else None
 
