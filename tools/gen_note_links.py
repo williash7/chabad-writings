@@ -101,6 +101,66 @@ def resolve(year,page):
     hits=[(b,unit(b,page)) for b in ys]; hits=[(b,u) for b,u in hits if u]
     if len(hits)==1: return hits[0]
     return None
+
+# ---- תורה אור: פירוש + עמוד,עמודה -> יחידה (המיפוי נבנה מהספר עצמו) ----
+import os
+def _load_book(book):
+    path=os.path.join('content','books',book,'records.jsonl')
+    if not os.path.exists(path): return None
+    return [json.loads(l) for l in open(path,encoding='utf8') if l.strip()]
+def _pg_parts(pg):
+    m=re.match(r'^\s*([א-ת]{1,4})\s*[,.]\s*([א-ד])\s*$', pg or '')
+    if not m: return None
+    return (gem(m.group(1)), m.group(2))
+def build_folio_index(book):
+    rows_= _load_book(book)
+    if not rows_: return {}
+    idx={}
+    for i,r in enumerate(rows_):
+        parts=_pg_parts(r.get('pg'))
+        if not parts or not parts[0]: continue
+        idx[(strip_q(r.get('sec') or ''), parts[0], parts[1])]=i+1
+    return idx
+TO_IDX=build_folio_index('torahor')
+TO_PARSHA=sorted({k[0] for k in TO_IDX}, key=len, reverse=True)
+TO_RE2=re.compile(r'תו[״"]א\s+(' + '|'.join(re.escape(x) for x in TO_PARSHA) + r')\s+([א-ת]{1,4})\s*,\s*([א-ד])(?![א-ת])') if TO_PARSHA else None
+
+
+# ---- לקוטי שיחות: כרך + עמוד -> יחידה (המיפוי נבנה מהספר עצמו, pg="עמוד N") ----
+def build_page_index(book):
+    rows_=_load_book(book)
+    if not rows_: return {}
+    out={}
+    for i,r in enumerate(rows_):
+        m=re.match(r'^\s*עמוד\s*(\d{1,4})\s*$', r.get('pg') or '')
+        if m: out[int(m.group(1))]=i+1
+    return out
+LSY={n:build_page_index('lksy%d'%n) for n in range(2,40)}
+LSY={k:v for k,v in LSY.items() if v}
+LKS_RE=re.compile(r'לקו[״"]ש\s+ח((?:[יכל]|ט)?[״"][א-ל])\s*[.,]?\s*(?:(?:ס[״"]ע|ע[׳\']|[yY]|7(?=\s*\.\s*\d))\s*[.,]?\s*)?(\d{1,4})(?!\d|\s*\.\d)')
+
+
+# ---- אגרות קודש: "אגרות־קודש ... אדמו״ר זי״ע ח״<כרך> <עמוד>" -> igscan<NN>, רק אם המספר מופיע בכותרת העמוד ----
+def _tokens(txt):
+    return [strip_q(t) for t in re.findall(r'[א-ת]{1,5}', str(txt or ''))]
+def build_head_index(book):
+    rows_=_load_book(book)
+    if not rows_: return {}
+    idx={}
+    for i,r in enumerate(rows_):
+        paras=r.get('paras') or []
+        head=' '.join(str(x) for x in paras[:1])
+        toks=_tokens(head)
+        for t in toks:
+            idx.setdefault(t,[]).append(i+1)
+        if toks: idx.setdefault('^'+toks[0],[]).append(i+1)
+        if toks: idx.setdefault('$'+toks[-1],[]).append(i+1)
+    return idx
+IGS={n:build_head_index('igscan%02d'%n) for n in range(3,33)}
+IGS={k:v for k,v in IGS.items() if v}
+AGK_RE2=re.compile(r'אדמו[״"]ר\s+זי[״"]ע\s+ב?(?:אגרות[־\- ]?קודש|אג[״"]ק)\s+ח([יכלט]?[״"][א-ת])\s*(?:ע[׳\']|[yY]|7)?\s*\.?\s*([א-ת]{1,4}|\d{1,3})(?![א-ת])')
+AGK_RE=re.compile(r'(?:אגרות[־\- ]?קודש|אג[״"]ק)\s+(?:כ״ק\s+)?אדמו[״"]ר\s+זי[״"]ע\s+ח([יכלט]?[״"][א-ת])\s*(?:ע[׳\']|[yY]|7)?\s*\.?\s*([א-ת]{1,4}|\d{1,3})(?![א-ת])')
+
 rows=[json.loads(l) for l in open(sys.argv[1]) if l.strip()]
 links={}; total=0; cont_hits=0
 for ri,row in enumerate(rows):
@@ -130,6 +190,25 @@ for ri,row in enumerate(rows):
                     spans.append((idx[c.start(1)],idx[c.end()-1]+1,('/%s?entry=%d'%(r2[0],r2[1])) if r2[1] else '/%s'%r2[0]))
                     cont_hits+=1
                 pos=c.end()
+        for rex in (AGK_RE,AGK_RE2):
+            for t in rex.finditer(s):
+                vol=gem(t.group(1)); page=strip_q(t.group(2))
+                if not vol or not (3<=vol<=32): continue
+                book=IGS.get(vol,{})
+                first=book.get('^'+page) or []
+                last=book.get('$'+page) or []
+                hits=first if len(first)==1 else last if len(last)==1 else (book.get(page) or [])
+                if len(hits)==1: spans.append((idx[t.start()],idx[t.end()-1]+1,'/igscan%02d?entry=%d'%(vol,hits[0])))
+        for t in LKS_RE.finditer(s):
+            if strip_q(t.group(2)) in ('ע','עמ','עמוד','כרך','ח','סע'): continue
+            vol=gem(t.group(1)); page=int(t.group(2)) if t.group(2).isdigit() else gem(t.group(2))
+            u=LSY.get(vol,{}).get(page) if vol and page else None
+            if u: spans.append((idx[t.start()],idx[t.end()-1]+1,'/lksy%d?entry=%d'%(vol,u)))
+        if TO_RE2:
+            for t in TO_RE2.finditer(s):
+                page=gem(t.group(2))
+                u=TO_IDX.get((strip_q(t.group(1)), page, t.group(3))) if page else None
+                if u: spans.append((idx[t.start()],idx[t.end()-1]+1,'/torahor?entry=%d'%u))
         if spans:
             spans.sort(key=lambda x:(x[0],-(x[1]-x[0])))
             kept=[]
