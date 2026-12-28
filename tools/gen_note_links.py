@@ -183,7 +183,14 @@ LT_FIX={(367,2):('יה',341),(298,1):('שמע״צ',1007)}   # ק-37: "במדבר
 LT_IDX, LT_SECS = build_lt_index()
 LT_ALIAS=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'lt-aliases.json'),encoding='utf8'))
 LT_NAMES=sorted(set(list(LT_ALIAS)+LT_SECS), key=len, reverse=True)
-LT_RE=re.compile(r'לקו[״"]ת\s+(' + '|'.join(re.escape(x) for x in LT_NAMES) + r')\s+([א-ת]{1,4})\s*,\s*([א-ד])(?![א-ת])') if LT_SECS else None
+# ק-41: צורות עמודה — „סע״ב” (סוף עמוד ב) ו„רע״א” (ראש עמוד א) נקראות כאות העמודה בלבד.
+# כשבעמודה יש יותר מרשומה אחת הקישור לא נוצר (אין ניחוש בין שתי רשומות)
+LT_RE=re.compile(r'לקו[״"]ת\s+(' + '|'.join(re.escape(x) for x in LT_NAMES) + r')\s+([א-ת]{1,4})\s*,\s*([א-ד]|סע[״"]?[אב]|רע[״"]?[אב])(?![א-ת])') if LT_SECS else None
+def col_of(tok):
+    t=strip_q(tok)
+    if len(t)==3 and t.startswith('סע'): return t[-1],'last'
+    if len(t)==3 and t.startswith('רע'): return t[-1],'first'
+    return t,None
 
 rows=[json.loads(l) for l in open(sys.argv[1]) if l.strip()]
 links={}; total=0; cont_hits=0
@@ -221,7 +228,8 @@ for ri,row in enumerate(rows):
                     spans.append((idx[t.start()],idx[t.end()-1]+1,'/lt?entry=%d'%fix[1])); continue
                 page=gem(t.group(2))
                 sec=LT_ALIAS.get(t.group(1).strip(), t.group(1))
-                hits=LT_IDX.get((strip_q(sec), page, t.group(3))) if page else None
+                col,edge=col_of(t.group(3))
+                hits=LT_IDX.get((strip_q(sec), page, col)) if page else None
                 if hits and len(hits)==1: spans.append((idx[t.start()],idx[t.end()-1]+1,'/lt?entry=%d'%hits[0]))
         for rex in (AGK_RE,AGK_RE2):
             for t in rex.finditer(s):
