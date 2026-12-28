@@ -1,5 +1,6 @@
 # בדיקת קישורים ללקו״ש, לתו״א, ללקו״ת (ק-37) ולאגרות קודש של הרבי מול שדות הרשומה ביעד (ק-33)
 # צורות העמודה סע״א ורע״א נקראות לפי האות האחרונה (ק-43)
+# "שם" (ק-45): אחרי שם הפרשה הוא לא משנה דבר; "שם דף,עמודה" צמוד לציטוט לקו״ת מקושר נבדק מול הפרשה של אותו ציטוט
 # python3 check_note_pages.py <תיקיית הבנייה> <ספר>
 import json,re,sys
 tree,book=sys.argv[1:3]; B=f'{tree}/content/books/'
@@ -29,8 +30,19 @@ for r,v in nl.items():
                 if want!=got: why='הדף ביעד: '+want
                 elif re.match(r'[א-ת]',t[b:b+1]): why='הקישור נגמר באמצע מילה'
             elif k=='lt':
-                z=re.match(r'לקו[״"]ת\s+(.+?)\s+([א-ת]{1,4})\s*,\s*(?:(?:סע|רע)[״"]?)?([א-ד])$',s,re.S); p=(q.get('pg') or '').split()
+                z=re.match(r'לקו[״"]ת\s+(.+?)(?:\s+שם)?\s+([א-ת]{1,4})\s*,\s*(?:(?:סע|רע)[״"]?)?([א-ד])$',s,re.S); p=(q.get('pg') or '').split()
                 f=lambda x:re.sub(r'[\s"״\'׳.]','',x)
+                y=re.search(r'(שם)\s+([א-ת]{1,4})\s*,\s*(?:(?:סע|רע)[״"]?)?([א-ד])$',s) if not z else None
+                if y:
+                    pv=[(b0,u0) for a0,b0,u0 in xs if b0<=a and u0.startswith('/lt?')]
+                    b0,u0=max(pv) if pv else (0,'')
+                    if not pv or not re.fullmatch(r'(?:[\s.,;:()\[\]״"]|ואילך|וראה|גם)*',t[b0:a+y.start()]): why='"שם" בלי ציטוט לקו״ת מקושר צמוד לפניו'
+                    elif f(C['lt'][int(u0.split('=')[1])-1].get('sec') or '')!=f(q.get('sec') or ''): why='"שם" מוביל לפרשה אחרת: '+str(q.get('sec'))
+                    elif len(p)!=2 or gem(y[2])!=gem(p[0]) or y[3]!=p[1]: why='הדף ביעד: '+str(q.get('pg'))
+                    elif re.match(r'[א-ת]',t[b:b+1]): why='הקישור נגמר באמצע מילה'
+                    if why: bad.append((int(r)+1,n,s.replace('\n',' ')+' | '+t[b:b+12].replace('\n',' '),u,why))
+                    else: ok['lt']=ok.get('lt',0)+1
+                    continue
                 nm=re.sub(r'["״\'׳.]','',z[1]) if z else ''
                 if FIXED.get((book,int(r)+1,int(n)))==u: pass
                 elif not z or len(p)!=2 or gem(z[2])!=gem(p[0]) or z[3]!=p[1]: why='הדף ביעד: '+str(q.get('pg'))
