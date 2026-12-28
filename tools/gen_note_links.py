@@ -161,6 +161,24 @@ IGS={k:v for k,v in IGS.items() if v}
 AGK_RE2=re.compile(r'אדמו[״"]ר\s+זי[״"]ע\s+ב?(?:אגרות[־\- ]?קודש|אג[״"]ק)\s+ח([יכלט]?[״"][א-ת])\s*(?:ע[׳\']|[yY]|7)?\s*\.?\s*([א-ת]{1,4}|\d{1,3})(?![א-ת])')
 AGK_RE=re.compile(r'(?:אגרות[־\- ]?קודש|אג[״"]ק)\s+(?:כ״ק\s+)?אדמו[״"]ר\s+זי[״"]ע\s+ח([יכלט]?[״"][א-ת])\s*(?:ע[׳\']|[yY]|7)?\s*\.?\s*([א-ת]{1,4}|\d{1,3})(?![א-ת])')
 
+
+# ---- לקוטי תורה: פירוש + עמוד,עמודה (pg בפורמט "א א") -> יחידה ----
+def _pg_parts_space(pg):
+    m=re.match(r'^\s*([א-ת]{1,4})\s+([א-ד])\s*$', pg or '')
+    return (gem(m.group(1)), m.group(2)) if m else None
+def build_lt_index():
+    rows_=_load_book('lt')
+    if not rows_: return {}, []
+    idx={}
+    for i,r in enumerate(rows_):
+        parts=_pg_parts_space(r.get('pg'))
+        if not parts or not parts[0]: continue
+        idx.setdefault((strip_q(r.get('sec') or ''), parts[0], parts[1]), []).append(i+1)
+    secs=sorted({k[0] for k in idx}, key=len, reverse=True)
+    return idx, secs
+LT_IDX, LT_SECS = build_lt_index()
+LT_RE=re.compile(r'לקו[״"]ת\s+(' + '|'.join(re.escape(x) for x in LT_SECS) + r')\s+([א-ת]{1,4})\s*,\s*([א-ד])(?![א-ת])') if LT_SECS else None
+
 rows=[json.loads(l) for l in open(sys.argv[1]) if l.strip()]
 links={}; total=0; cont_hits=0
 for ri,row in enumerate(rows):
@@ -190,6 +208,11 @@ for ri,row in enumerate(rows):
                     spans.append((idx[c.start(1)],idx[c.end()-1]+1,('/%s?entry=%d'%(r2[0],r2[1])) if r2[1] else '/%s'%r2[0]))
                     cont_hits+=1
                 pos=c.end()
+        if LT_RE:
+            for t in LT_RE.finditer(s):
+                page=gem(t.group(2))
+                hits=LT_IDX.get((strip_q(t.group(1)), page, t.group(3))) if page else None
+                if hits and len(hits)==1: spans.append((idx[t.start()],idx[t.end()-1]+1,'/lt?entry=%d'%hits[0]))
         for rex in (AGK_RE,AGK_RE2):
             for t in rex.finditer(s):
                 vol=gem(t.group(1)); page=strip_q(t.group(2))
