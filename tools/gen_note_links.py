@@ -11,6 +11,7 @@ ALLOW=set(['עדר','ערה','טו','טז'])
 def gem(s):
     t=strip_q(s)
     if t in FIX: t=FIX[t]
+    if t in ('יה','יו'): return None
     if any(c in FINAL for c in t): return None
     if not t or any(c not in V for c in t): return None
     vals=[V[c] for c in t]
@@ -176,8 +177,11 @@ def build_lt_index():
         idx.setdefault((strip_q(r.get('sec') or ''), parts[0], parts[1]), []).append(i+1)
     secs=sorted({k[0] for k in idx}, key=len, reverse=True)
     return idx, secs
+LT_FIX={(367,2):341}   # ק-37: "במדבר יה,ג" הוא דף יח (ט״ו נכתב טו); הדף מוכח מהתוכן
 LT_IDX, LT_SECS = build_lt_index()
-LT_RE=re.compile(r'לקו[״"]ת\s+(' + '|'.join(re.escape(x) for x in LT_SECS) + r')\s+([א-ת]{1,4})\s*,\s*([א-ד])(?![א-ת])') if LT_SECS else None
+LT_ALIAS={'שה״ש':'שיר השירים','ואתחנן':'ואתחנו','דרושים לר״ה':'דרושים לר"ה','פ׳ ראה':'ראה','ראה':'ראה'}
+LT_NAMES=sorted(set(list(LT_ALIAS)+LT_SECS), key=len, reverse=True)
+LT_RE=re.compile(r'לקו[״"]ת\s+(' + '|'.join(re.escape(x) for x in LT_NAMES) + r')\s+([א-ת]{1,4})\s*,\s*([א-ד])(?![א-ת])') if LT_SECS else None
 
 rows=[json.loads(l) for l in open(sys.argv[1]) if l.strip()]
 links={}; total=0; cont_hits=0
@@ -211,7 +215,10 @@ for ri,row in enumerate(rows):
         if LT_RE:
             for t in LT_RE.finditer(s):
                 page=gem(t.group(2))
-                hits=LT_IDX.get((strip_q(t.group(1)), page, t.group(3))) if page else None
+                if page is None and (ri,ni) in LT_FIX and strip_q(t.group(2))=='יה':
+                    spans.append((idx[t.start()],idx[t.end()-1]+1,'/lt?entry=%d'%LT_FIX[(ri,ni)])); continue
+                sec=LT_ALIAS.get(t.group(1).strip(), t.group(1))
+                hits=LT_IDX.get((strip_q(sec), page, t.group(3))) if page else None
                 if hits and len(hits)==1: spans.append((idx[t.start()],idx[t.end()-1]+1,'/lt?entry=%d'%hits[0]))
         for rex in (AGK_RE,AGK_RE2):
             for t in rex.finditer(s):
