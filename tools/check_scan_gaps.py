@@ -8,7 +8,7 @@ a=int(sys.argv[3]) if len(sys.argv)>3 else min(R); z=int(sys.argv[4]) if len(sys
 C={}
 for p in range(a,z+1):
     if p in R and R[p]['paras']: C[p]={sum(V.get(c,0) for c in t)-p for t in (re.sub('[^א-ת]','',t) for t in R[p]['paras'][0].split()) if 0<len(t)<=4}
-T=collections.Counter(o for s in C.values() for o in s); m=T.most_common(1)[0][0]; ok={o for o,n in T.items() if n>=4 and abs(o-m)<=12} # רק הפרשים קרובים לנפוץ ביותר
+T=collections.Counter(o for s in C.values() for o in s); m=T.most_common(1)[0][0]; ok={o for o,n in T.items() if n>=4 and abs(o-m)<=12 or n>=20 and abs(o-m)<=60} # רק הפרשים קרובים לנפוץ ביותר (עד 60: בכרך ז׳ חסרים 16 ברצף)
 prev=None
 for p in sorted(C):
     for o in sorted(C[p]&ok):
